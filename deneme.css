@@ -1,0 +1,118 @@
+@font-face {
+  font-family: "Sumeyra Piksel";
+  src: url("fonts/sumeyra-piksel.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/instrument-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+2000-206F;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/instrument-sans-latin-ext.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-02BA;
+}
+
+:root {
+  --murekkep: #17343d;
+  --gok: #bfe5fb;
+  --cimen: #9bdb72;
+  --cimen-koyu: #2f7a3c;
+  --krem: #fff6df;
+  --kenar: clamp(1.25rem, 5vw, 5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--krem);
+  color: var(--murekkep);
+  font: 1.125rem/1.55 "Instrument Sans", system-ui, sans-serif;
+}
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+/* Font 12 piksel yüksek: 24, 36, 48, 72px gibi katlarda pikseller net durur. */
+h1, h2, h3, .harfler { font-family: "Sumeyra Piksel", system-ui, sans-serif; font-weight: 400; line-height: 1.1; }
+h1 { font-size: 72px; }
+h2 { font-size: 48px; }
+h3 { font-size: 36px; }
+canvas { display: block; image-rendering: pixelated; }
+:focus-visible { outline: 4px solid var(--murekkep); outline-offset: 4px; }
+
+.metin { padding-inline: var(--kenar); }
+.metin p { max-width: 36rem; margin-top: 0.6rem; }
+main > section { padding-block: 72px; }
+
+/* Sahne */
+.sahne { position: relative; background: var(--gok); overflow: hidden; }
+.sahne-yazi { position: absolute; inset: 40px var(--kenar) auto; }
+.sahne-yazi p { max-width: 26rem; margin-top: 0.75rem; font-weight: 500; }
+button {
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  border: 4px solid var(--murekkep);
+  background: var(--krem);
+  color: inherit;
+  font: 600 1rem/1.2 "Instrument Sans", system-ui, sans-serif;
+  cursor: pointer;
+}
+button:hover { background: #fff; }
+
+/* Ördek sahnede çizilir; bu görünmez düğme tıklama ve klavye içindir. */
+#ordek { position: absolute; margin: 0; padding: 0; border: 0; background: none; }
+#sahne { cursor: pointer; }
+#balon {
+  position: absolute;
+  width: max-content;
+  max-width: min(20rem, calc(100vw - 32px));
+  padding: 12px 16px;
+  border: 4px solid var(--murekkep);
+  background: var(--krem);
+  font: 24px/1.25 "Sumeyra Piksel", system-ui, sans-serif;
+  pointer-events: none;
+}
+#balon:empty { visibility: hidden; }
+/* Balonun ucu: iki basamaklı piksel ok */
+#balon::before, #balon::after { content: ""; position: absolute; left: var(--uc, 50%); }
+#balon::before { top: 100%; width: 20px; height: 8px; margin-left: -10px; background: var(--murekkep); box-shadow: 0 4px 0 -4px var(--murekkep); }
+#balon::after { top: calc(100% - 4px); width: 12px; height: 8px; margin-left: -6px; background: var(--krem); }
+
+/* Hareketler aynı çimende yan yana durur */
+.serit {
+  display: flex;
+  gap: 8px;
+  margin-top: 28px;
+  padding: 20px var(--kenar) 0;
+  overflow-x: auto;
+  background: linear-gradient(var(--gok) 0 200px, var(--cimen-koyu) 200px 204px, var(--cimen) 204px);
+}
+.serit:focus-visible { outline-offset: -4px; }
+.serit figure { flex: none; }
+.serit figcaption { padding: 4px 0 14px; text-align: center; font-size: 1rem; font-weight: 600; }
+
+.cicekler { background: var(--gok); }
+.cizimler { display: flex; flex-wrap: wrap; align-items: end; gap: 48px 96px; padding: 48px var(--kenar) 0; overflow-x: auto; }
+
+#renkler { display: grid; grid-template-columns: repeat(12, 1fr); margin-top: 36px; list-style: none; }
+#renkler li { min-height: 150px; padding: 16px; font-weight: 600; line-height: 1.3; }
+#renkler li span { display: block; font-weight: 400; }
+#renkler .genis { grid-column: span 3; }
+#renkler .orta { grid-column: span 2; }
+
+.yazi { background: var(--cimen); }
+.harfler { font-size: 36px; }
+
+@media (max-width: 700px) {
+  h1 { font-size: 48px; }
+  h2 { font-size: 36px; }
+  .sahne-yazi { position: static; padding: 28px var(--kenar) 16px; background: var(--gok); }
+  .harfler { font-size: 24px; }
+  main > section { padding-block: 48px; }
+  #renkler { grid-template-columns: repeat(2, 1fr); }
+  #renkler .genis, #renkler .orta { grid-column: span 1; }
+  #renkler li { min-height: 104px; }
+}

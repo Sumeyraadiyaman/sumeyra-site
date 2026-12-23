@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Deneme: piksel dünya</title>
+  <link rel="stylesheet" href="deneme.css">
+</head>
+<body>
+  <header class="sahne">
+    <canvas id="sahne" role="img" aria-label="Deniz kıyısında çimenlik. TermiMind tabelalı, mavi çatılı atölyenin yanında mavi gözlüklü, şallı sarı bir ördek duruyor."></canvas>
+    <button type="button" id="ordek" aria-label="Ördekle konuş"></button>
+    <p id="balon" role="status"></p>
+    <div class="sahne-yazi">
+      <h1>Sümeyra Adıyaman</h1>
+      <p>Ördeği sağ ve sol ok tuşlarıyla yürüt ya da gideceği yere dokun. Konuşmak için ördeğe tıkla.</p>
+      <button type="button" id="hareket">Hareketi durdur</button>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="k-baslik">
+      <div class="metin">
+        <h2 id="k-baslik">Ördeğin hareketleri</h2>
+        <p>Duran ördek 40 × 40, yürüyen ördek 48 × 48 piksel.</p>
+      </div>
+      <div class="serit" tabindex="0" role="group" aria-label="Ördeğin hareketleri: duruş, göz kırpma, sola ve sağa yürüme, kanat sallama, laptop açma"></div>
+    </section>
+
+    <section class="cicekler" aria-labelledby="c-baslik">
+      <div class="metin">
+        <h2 id="c-baslik">Çiçekler</h2>
+        <p>Ördeğin şalındaki mavi çiçek sitenin imzası. Şifre önce 0 ve 1’lere dağılacak, sonra bu sırayla açacak. Lale, papatya ve balçiçeği yalnızca çimende.</p>
+      </div>
+      <div class="cizimler">
+      <canvas id="acilis" role="img" aria-label="Sıfır ve bir rakamlarından sonra mavi çiçeğin filizden açmış hâline dokuz karesi"></canvas>
+      <canvas id="bahce" role="img" aria-label="Kırmızı lale, krem papatya ve bal sarısı çiçek"></canvas>
+      </div>
+    </section>
+
+    <section class="renkler" aria-labelledby="r-baslik">
+      <div class="metin">
+        <h2 id="r-baslik">Renkler</h2>
+        <p>Gökyüzü, çimen ve krem büyük alanları kaplar. Sarı ve kırmızı yalnızca küçük noktalarda görünür.</p>
+      </div>
+      <ul id="renkler"></ul>
+    </section>
+
+    <section class="yazi" aria-labelledby="y-baslik">
+      <div class="metin">
+        <h2 id="y-baslik">Işık, çiğdem, gökyüzü</h2>
+        <p class="harfler" lang="tr">ÇĞIİÖŞÜ çğıiöşü 0123456789</p>
+        <p>Başlık fontu bu site için çizildi, Türkçe harflerin hepsi var. Uzun metinler bu paragraftaki gibi normal bir fontla yazılır ve rahat okunur.</p>
+      </div>
+    </section>
+  </main>
+
+  <noscript><p class="metin">Çizimler için JavaScript gerekiyor.</p></noscript>
+  <script src="piksel/palet.js"></script>
+  <script src="piksel/dunya.js"></script>
+  <script src="piksel/yuruyus.js"></script>
+  <script src="piksel/acilma.js"></script>
+  <script src="piksel/ordek.js"></script>
+  <script src="deneme.js"></script>
+</body>
+</html>
