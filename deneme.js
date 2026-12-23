@@ -15,10 +15,22 @@ const ordekCizimi = (...a) => cizim("ordek " + a.join(), () => ordek(...a));
 const yuruyusCizimi = (kare, sag) => cizim("yuru " + kare + sag, () => yuruyen(kare, sag));
 
 // --- Sahne ---
+const UFUK_HIZ = 0.15, DENIZ_HIZ = 0.4; // uzak katmanların kayma hızı, çimene göre
 const KARE_MS = 80, ADIM = 3; // yürüyüş: her 80 ms'de bir kare ve aynı anda tam 3 piksel
-const tuval = sec("#sahne"), dugmeOrdek = sec("#ordek"), balon = sec("#balon");
-let sahne, x = null, sag = false, hedef = null, tus = 0, kare = 0, yuruMs = 0, anMs = 0;
-let durus = "dur", basla = 0, sonIs = 0, balonSon = 0;
+const tuval = sec("#sahne"), dugmeOrdek = sec("#ordek"), balon = sec("#balon"), dugmeTepe = sec("#tepe"), dugmeIceri = sec("#iceri");
+let sahne, x = 14, sag = false, hedef = null, tus = 0, kare = 0, yuruMs = 0, anMs = 0;
+let durus = "dur", basla = 0, sonIs = 0, balonSon = 0, kam = 0, hava = 0;
+
+// Dünyadaki yerler, soldan sağa. x: sol kenar, kapi: kapının ya da merdivenin aralığı.
+const YERLER = [
+  { ad: "TermiMind atölyesi", x: 70, en: 116, kapi: [137, 161], ciz: atolye },
+  { ad: "gorev-botu postanesi", x: 320, en: 120, kapi: [384, 406], ciz: postane },
+  { ad: "Hava tepesi", x: 570, en: TEPE_EN, kapi: [640, 664] },
+];
+const TEPE = YERLER[2], DUNYA_EN = 830;
+// Sabit çiçekler. Arka sıra ördeğin gövdesinin hizasında biter, ön sıra ayaklarının altında başlar.
+const ARKA_SIRA = [[LALE, 3], [PAPATYA, 46], [MAVI_CICEK, 206], [LALE, 238], [BALCICEK, 262], [PAPATYA, 298], [BALCICEK, 456], [MAVI_CICEK, 484], [LALE, 518], [PAPATYA, 548], [LALE, 746], [MAVI_CICEK, 778], [BALCICEK, 812]];
+const ON_SIRA = [[BALCICEK, 12], [MAVI_CICEK, 58], [LALE, 104], [PAPATYA, 184], [MAVI_CICEK, 222], [LALE, 280], [BALCICEK, 336], [PAPATYA, 428], [LALE, 470], [MAVI_CICEK, 530], [BALCICEK, 590], [LALE, 700], [PAPATYA, 762], [MAVI_CICEK, 800]];
 
 // Yazıların sahnede kapladığı yerler, sahne pikseli olarak.
 function yaziAlanlari(kat) {
@@ -32,45 +44,92 @@ function yaziAlanlari(kat) {
 
 function sahneKur() {
   const en = document.documentElement.clientWidth, kat = en < 700 ? 2 : en < 1500 ? 3 : 4;
-  const w = Math.ceil(en / kat), h = en < 700 ? 150 : 180, zemin = h - 34;
-  // Önce boyut verilir, çünkü telefonda yazının yeri sahnenin boyuna bağlıdır.
+  const w = Math.ceil(en / kat), W = Math.max(DUNYA_EN, w);
+  // Geniş ekranda yazı gökyüzünde durur; çatılar ona değmesin diye zemin gerektiği kadar aşağı iner.
+  const yaziAlt = en < 700 ? 0 : Math.max(...yaziAlanlari(kat).map((k) => k[3]));
+  const zemin = Math.max(en < 700 ? 116 : 146, Math.ceil(yaziAlt) + 91), h = zemin + (en < 700 ? 41 : 34); // telefonda alttaki düğmeye yer kalsın
   tuval.width = w; tuval.height = h; tuval.style.width = w * kat + "px"; tuval.style.height = h * kat + "px";
-  const g = manzara(w, h, zemin, en < 700 ? 6 : Math.round(w * 0.56), yaziAlanlari(kat));
-  const bina = atolye(), bx = Math.max(4, w - bina.w - Math.round(w * (en < 700 ? 0.02 : 0.07)));
-  g.bas(bx, zemin - bina.h + 7, bina);
-  // Çiçekler iki sırada durur, ikisi de ördeğin ayaklarına değmez:
-  // arkadakiler gövdenin hizasında biter, öndekiler ayak çizgisinin altında başlar. Kapının önü boştur.
-  const ek = [[LALE, 0.05, 0], [MAVI_CICEK, 0.12, 1], [BALCICEK, 0.19, 1], [PAPATYA, 0.27, 0], [MAVI_CICEK, 0.35, 0], [LALE, 0.43, 1], [BALCICEK, 0.52, 0], [MAVI_CICEK, 0.71, 1], [PAPATYA, 0.86, 1], [LALE, 0.95, 0]];
-  ek.forEach(([c, o, onde], i) => {
-    const cx = Math.round(w * o), son = cx + c[0].length;
-    if (son > bx + 62 && cx < bx + 97) return; // kapı
-    if (!onde && son > bx && cx < bx + bina.w) return; // arka sıra binaya girmez
-    g.damga(cx, zemin + (onde ? 29 + (i % 3) : 5) - c.length, c);
-  });
-  const arka = document.createElement("canvas"); g.ciz(arka);
+  const enKam = W - w, yasak = yaziAlanlari(kat), hazirla = (g) => { const c = document.createElement("canvas"); g.ciz(c); return c; };
+
+  const gok = gokyuzu(w, h, en < 700 ? 6 : Math.round(w * 0.56), yasak);
+  const ufuk = ufukBulutlari(w + Math.ceil(enKam * UFUK_HIZ), h, zemin, yasak);
+  const yer = cimen(W, h, zemin);
+  ARKA_SIRA.forEach(([c, a]) => yer.damga(a, zemin + 5 - c.length, c));
+  ON_SIRA.forEach(([c, a], i) => yer.damga(a, zemin + 29 + (i % 3) - c.length, c));
+  YERLER.forEach((y) => y.ciz && yer.bas(y.x, zemin - 85, y.ciz()));
+
   hedef = null;
-  sahne = { arka, w, h, kat, zemin, y: zemin + 14 - 38, bulutlar: g.bulutlar };
+  sahne = { w, W, h, kat, zemin, enKam, y: zemin + 14 - 38, gok: hazirla(gok), ufuk: hazirla(ufuk), deniz: hazirla(deniz(w + Math.ceil(enKam * DENIZ_HIZ), h, zemin)), yer: hazirla(yer), bulutlar: gok.bulutlar, ufukBulut: ufuk.bulutlar };
   dugmeOrdek.style.width = dugmeOrdek.style.height = 40 * kat + "px"; dugmeOrdek.style.top = sahne.y * kat + "px";
-  x = Math.max(0, Math.min(enSag(), x === null ? bx - 46 : x));
+  Object.assign(dugmeTepe.style, { width: TEPE_EN * kat + "px", height: 85 * kat + "px", top: (zemin - 85) * kat + "px" });
+  dugmeIceri.style.top = (zemin + 17) * kat + "px";
+  x = Math.max(0, Math.min(enSag(), x));
+  kam = kamHedef();
   sahneCiz();
 }
-const enSag = () => sahne.w - 43; // yürürken gaga da ekranda kalsın
+const enSag = () => sahne.W - 43; // yürürken gaga da ekranda kalsın
+// Görüntü ördeği ortada tutmaya çalışır, dünyanın uçlarında durur.
+const kamHedef = () => Math.max(0, Math.min(sahne.enKam, x + 20 - sahne.w / 2));
+function kameraIlerle(ms) {
+  const eski = Math.round(kam), fark = kamHedef() - kam;
+  kam = Math.abs(fark) < 0.5 ? kamHedef() : kam + fark * (1 - Math.exp(-ms / 220));
+  return Math.round(kam) !== eski;
+}
+
+// Hava: tepeye her tıklamada güneş, yağmur, kar sırasıyla değişir.
+const tepeIzgarasi = (isin = 0) => { const ad = "g" + hava + isin; return tepeler[ad] || (tepeler[ad] = tepe(hava, isin)); }, tepeler = {};
+function havaAdi() { dugmeTepe.setAttribute("aria-label", "Hava tepesi, şimdi " + HAVALAR[hava] + ". Havayı değiştir"); }
+function havaDegistir() { hava = (hava + 1) % 3; sec("#hava").textContent = "Hava " + HAVALAR[hava] + "."; havaAdi(); sahneCiz(); }
+dugmeTepe.addEventListener("click", havaDegistir); havaAdi();
+
+// Yağmur damlaları ve kar taneleri, bulutla tepenin arasında düşer.
+function yagisCiz(ctx, ox, oy) {
+  if (!hava) return;
+  const t = durdu ? 3 : Math.floor(saat / KARE_MS);
+  ctx.fillStyle = hava === 1 ? RENK.z : RENK.W;
+  for (let i = 0; i < 46; i++) {
+    const a = 6 + ((i * 53) % 150), boy = tepeUst(a) - 18;
+    let y = (i * 31 + t * (hava === 1 ? 4 : 1)) % boy;
+    if (hava === 1) ctx.fillRect(ox + a, oy + 16 + y, 1, 3);
+    else ctx.fillRect(ox + a + [0, 1, 1, 0][((t >> 2) + i) % 4], oy + 16 + y, i % 3 ? 1 : 2, i % 3 ? 1 : 2);
+  }
+}
+const tepeGorunur = () => TEPE.x - kam < sahne.w - 40 && TEPE.x + TEPE_EN - kam > 40;
+
 
 function sahneCiz() {
-  const ctx = tuval.getContext("2d"), gecen = an - basla;
-  ctx.drawImage(sahne.arka, 0, 0);
+  const ctx = tuval.getContext("2d"), gecen = an - basla, K = Math.round(kam), tepeY = sahne.zemin - 85;
+  ctx.drawImage(sahne.gok, 0, 0);
+  ctx.drawImage(sahne.ufuk, -Math.round(kam * UFUK_HIZ), 0);
+  ctx.drawImage(sahne.deniz, -Math.round(kam * DENIZ_HIZ), 0);
+  ctx.drawImage(sahne.yer, -K, 0);
+  const isin = !durdu && hava === 0 ? (an >> 3) % 2 : 0;
+  ctx.drawImage(cizim("tepe " + hava + isin, () => tepeIzgarasi(isin)), TEPE.x - K, tepeY);
+  yagisCiz(ctx, TEPE.x - K, tepeY);
   if (durus === "yuru") {
     // 48'lik karede taban 45. satırda, duran ördekte 37. satırda: 8 piksel yukarıdan çizilir.
-    ctx.drawImage(yuruyusCizimi(kare, sag), x - 4, sahne.y - 8);
+    ctx.drawImage(yuruyusCizimi(kare, sag), x - 4 - K, sahne.y - 8);
   } else {
     const kirp = !durdu && an % 38 < 2;
     let o;
     if (durus === "kanat") o = ordekCizimi("kanat", durdu ? 0 : (gecen >> 2) % 2, sag);
     else if (durus === "laptop") o = ordekCizimi("laptop", durdu || gecen > 5 ? (durdu ? 2 : 2 + ((gecen >> 2) % 5 === 0 ? 1 : 0)) : gecen >> 1, sag, kirp);
     else o = ordekCizimi(kirp ? "kirp" : "dur", 0, sag);
-    ctx.drawImage(o, x, sahne.y);
+    ctx.drawImage(o, x - K, sahne.y);
   }
-  dugmeOrdek.style.left = x * sahne.kat + "px";
+  dugmeOrdek.style.left = (x - K) * sahne.kat + "px";
+  dugmeTepe.style.left = (TEPE.x - K) * sahne.kat + "px";
+  dugmeTepe.hidden = !tepeGorunur(); // ekranda değilken klavyeyle de seçilmesin
+  iceriGuncelle(K);
+  if (balon.textContent) balonYerlestir();
+}
+// Ördek bir kapının önündeyse "İçeri bak" düğmesi ayaklarının altında görünür.
+function iceriGuncelle(K) {
+  const orta = x + 20, y = YERLER.find(({ kapi: [a, b] }) => orta > a - 16 && orta < b + 16);
+  dugmeIceri.hidden = !y;
+  if (!y) return;
+  if (dugmeIceri.dataset.yer !== y.ad) { dugmeIceri.dataset.yer = y.ad; dugmeIceri.setAttribute("aria-label", "İçeri bak: " + y.ad); }
+  dugmeIceri.style.left = ((y.kapi[0] + y.kapi[1]) / 2 - K) * sahne.kat + "px";
 }
 function durusSec(d) { durus = d; basla = an; }
 
@@ -86,7 +145,7 @@ function konus() {
 }
 // Balonu ördeğin üstüne koyar, ekran kenarından taşırmaz.
 function balonYerlestir() {
-  const k = sahne.kat, orta = (x + 19) * k, en = balon.offsetWidth, sol = Math.max(16, Math.min(document.documentElement.clientWidth - en - 16, orta - en / 2));
+  const k = sahne.kat, orta = (x + 19 - Math.round(kam)) * k, en = balon.offsetWidth, sol = Math.max(16, Math.min(document.documentElement.clientWidth - en - 16, orta - en / 2));
   balon.style.left = sol + "px";
   balon.style.top = sahne.y * k - balon.offsetHeight - 14 + "px";
   balon.style.setProperty("--uc", Math.max(16, Math.min(en - 24, orta - sol)) + "px");
@@ -95,10 +154,13 @@ dugmeOrdek.addEventListener("click", konus);
 
 // Çimene dokununca ördek oraya yürür. Hareket kapalıysa yürümeden oraya geçer.
 tuval.addEventListener("click", (e) => {
-  const v = Math.max(0, Math.min(enSag(), Math.round((e.clientX - tuval.getBoundingClientRect().left) / sahne.kat) - 20));
+  const t = tuval.getBoundingClientRect(), dx = Math.floor((e.clientX - t.left) / sahne.kat) + Math.round(kam), dy = Math.floor((e.clientY - t.top) / sahne.kat);
+  // Tepenin kendisine dokunmak havayı değiştirir; önündeki çimene dokunmak ördeği yürütür.
+  if (dy < sahne.zemin + 4 && tepeIzgarasi().al(dx - TEPE.x, dy - (sahne.zemin - 85)) !== ".") { havaDegistir(); return; }
+  const v = Math.max(0, Math.min(enSag(), dx - 20));
   // Hedef, tam 3 piksellik adımlarla varılacak en yakın yerdir.
   if (!durdu) { hedef = x + Math.trunc((v - x) / ADIM) * ADIM; if (hedef === x) hedef = null; return; }
-  if (v !== x) { tasi(Math.sign(v - x), Math.abs(v - x)); durusSec("dur"); sahneCiz(); }
+  if (v !== x) { tasi(Math.sign(v - x), Math.abs(v - x)); durusSec("dur"); kam = kamHedef(); sahneCiz(); }
 });
 const YON = { ArrowLeft: -1, ArrowRight: 1 };
 addEventListener("keydown", (e) => {
@@ -109,7 +171,7 @@ addEventListener("keydown", (e) => {
   if (!durdu) { tus = y; return; }
   const uzak = Math.min(9, y > 0 ? enSag() - x : x);
   if (uzak > 0) tasi(y, uzak);
-  durusSec("dur"); sahneCiz();
+  durusSec("dur"); kam = kamHedef(); sahneCiz();
 });
 addEventListener("keyup", (e) => { if (YON[e.key] === tus) tus = 0; });
 addEventListener("blur", () => (tus = 0));
@@ -180,7 +242,7 @@ cicekleriCiz();
 // --- Hareketi durdurma ve zamanlayıcı ---
 const dugme = sec("#hareket");
 function hareketAyarla(v) {
-  durdu = v; hedef = null; tus = 0; sonIs = an; durusSec("dur");
+  durdu = v; hedef = null; tus = 0; sonIs = an; durusSec("dur"); kam = kamHedef();
   dugme.textContent = v ? "Hareketi başlat" : "Hareketi durdur";
   sahneCiz(); seritCiz();
 }
@@ -198,8 +260,11 @@ requestAnimationFrame(function dongu(t) {
   if (durdu) return;
   const eskiKare = Math.floor(saat / KARE_MS);
   saat += ms; anMs += ms;
+  const yeniKare = Math.floor(saat / KARE_MS) !== eskiKare;
   let ciz = yuruyusIlerle(ms);
+  if (kameraIlerle(ms)) ciz = true;
+  if (hava && yeniKare && tepeGorunur()) ciz = true;
   if (anMs >= 100) { anMs -= 100; sayacIlerle(); ciz = true; }
   if (ciz) sahneCiz();
-  if (ciz || Math.floor(saat / KARE_MS) !== eskiKare) seritCiz();
+  if (yeniKare) seritCiz();
 });

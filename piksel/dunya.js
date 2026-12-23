@@ -70,31 +70,51 @@ function bulut(g, x, y, k, ust, alt) {
   g.kutu(x + Math.round(4 * k), y + Math.round(8 * k), x + Math.round(36 * k), y + Math.round(10 * k), alt);
 }
 
-// Sahnenin arka planı: gökyüzü, üç kat bulut, ufukta deniz, çimen.
+// Sahne dört katmandır; uzaktaki katman, ördek yürüdükçe yakındakinden yavaş kayar.
 // yasak: adın ve yazıların kapladığı alanlar [x0, y0, x1, y1]. Bulutlar bunlara değmez.
-function manzara(w, h, zemin, bulutBas, yasak = []) {
-  const bulutlar = [], bosta = (x, y, k) => !yasak.some(([a, b, c, d]) => x - 5 < c && x + 40 * k + 5 > a && y - 4 < d && y + 10 * k + 4 > b);
-  const koy = (x, y, k, ust, alt) => { bulut(g, x, y, k, ust, alt); bulutlar.push([x, y, x + Math.round(40 * k), y + Math.round(10 * k)]); };
-  const g = new Izgara(w, h), ufuk = zemin - 26;
-  g.kutu(0, 0, w, h, "u"); 
-  for (let x = -20, i = 0; x < w; x += 62, i++) {
-    const y = ufuk - 15 - (i % 2) * 4;
-    if (bosta(x + 8, y, 1)) koy(x + 8, y, 1, "x", "u");
-  }
+
+// 1. Gökyüzü ve yakın bulutlar: hiç kaymaz, bu yüzden bulutlar yazının arkasına giremez.
+function gokyuzu(w, h, bulutBas, yasak = []) {
+  const g = new Izgara(w, h), k = 1.25;
+  const bosta = (x, y) => !yasak.some(([a, b, c, d]) => x - 5 < c && x + 40 * k + 5 > a && y - 4 < d && y + 10 * k + 4 > b);
+  g.bulutlar = [];
+  g.kutu(0, 0, w, h, "u");
   for (let x = bulutBas, i = 0; x < w; x += 96, i++) {
     // Yer doluysa önce biraz aşağıyı, sonra biraz sağı dener; hiç yer yoksa o bulut çizilmez.
     let yer = null;
-    for (let dx = 0; dx <= 44 && !yer; dx += 4) for (const y of [26 + (i % 3) * 9, 35, 44, 48]) if (!yer && bosta(x + dx, y, 1.25)) yer = [x + dx, y];
-    if (yer) koy(yer[0], yer[1], 1.25, "W", "x");
+    for (let dx = 0; dx <= 44 && !yer; dx += 4) for (const y of [26 + (i % 3) * 9, 35, 44, 48]) if (!yer && bosta(x + dx, y)) yer = [x + dx, y];
+    if (yer) { bulut(g, yer[0], yer[1], k, "W", "x"); g.bulutlar.push([yer[0], yer[1], yer[0] + 50, yer[1] + 13]); }
   }
+  return g;
+}
+
+// 2. Ufuktaki bulutlar: kaydıkları için, yazıyla aynı yükseklikteyse hiç çizilmez.
+function ufukBulutlari(w, h, zemin, yasak = []) {
+  const g = new Izgara(w, h);
+  g.bulutlar = [];
+  for (let x = -20, i = 0; x < w; x += 62, i++) {
+    const y = zemin - 41 - (i % 2) * 4;
+    if (yasak.some(([, b, , d]) => y - 2 < d && y + 12 > b)) continue;
+    bulut(g, x + 8, y, 1, "x", "u"); g.bulutlar.push([x + 8, y, x + 48, y + 10]);
+  }
+  return g;
+}
+
+// 3. Deniz
+function deniz(w, h, zemin) {
+  const g = new Izgara(w, h), ufuk = zemin - 26;
   g.kutu(0, ufuk, w, zemin + 4, "z"); g.kutu(0, ufuk, w, ufuk, "Z");
   for (let y = ufuk + 3, i = 0; y < zemin; y += 4, i++) for (let x = (i * 17) % 23; x < w; x += 23 + i * 3) g.kutu(x, y, x + 4 + i * 2, y, i % 2 ? "x" : "Z");
-  // çimen tepesi hafifçe dalgalanır
+  return g;
+}
+
+// 4. Çimen: tepesi hafifçe dalgalanır
+function cimen(w, h, zemin) {
+  const g = new Izgara(w, h);
   for (let x = 0; x < w; x++) {
     const t = zemin - Math.round(2 * Math.sin(x / 21) + 1.5 * Math.sin(x / 9));
     g.kutu(x, t, x, h, "G"); g.koy(x, t, "R"); g.koy(x, t + 1, "r");
   }
   for (let y = zemin + 7, i = 0; y < h; y += 6, i++) for (let x = (i * 29) % 37; x < w; x += 37) g.damga(x, y, ["r...r", ".r.r.", "..r.."]);
-  g.bulutlar = bulutlar;
   return g;
 }

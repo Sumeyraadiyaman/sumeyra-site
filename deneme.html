@@ -9,12 +9,15 @@
 </head>
 <body>
   <header class="sahne">
-    <canvas id="sahne" role="img" aria-label="Deniz kıyısında çimenlik. TermiMind tabelalı, mavi çatılı atölyenin yanında mavi gözlüklü, şallı sarı bir ördek duruyor."></canvas>
+    <canvas id="sahne" role="img" aria-label="Deniz kıyısında uzun bir çimenlik. Sırayla TermiMind atölyesi, gorev-botu postanesi ve Hava tepesi var. Mavi gözlüklü, şallı sarı bir ördek aralarında yürüyor."></canvas>
+    <button type="button" id="tepe"></button>
+    <p id="hava" class="gizli" role="status"></p>
     <button type="button" id="ordek" aria-label="Ördekle konuş"></button>
+    <button type="button" id="iceri" hidden>İçeri bak</button>
     <p id="balon" role="status"></p>
     <div class="sahne-yazi">
       <h1>Sümeyra Adıyaman</h1>
-      <p>Ördeği sağ ve sol ok tuşlarıyla yürüt ya da gideceği yere dokun. Konuşmak için ördeğe tıkla.</p>
+      <p>Ördeği sağ ve sol ok tuşlarıyla yürüt ya da gideceği yere dokun. Konuşmak için ördeğe, havayı değiştirmek için ileride tepeye tıkla.</p>
       <button type="button" id="hareket">Hareketi durdur</button>
     </div>
   </header>
@@ -59,6 +62,7 @@
   <noscript><p class="metin">Çizimler için JavaScript gerekiyor.</p></noscript>
   <script src="piksel/palet.js"></script>
   <script src="piksel/dunya.js"></script>
+  <script src="piksel/yerler.js"></script>
   <script src="piksel/yuruyus.js"></script>
   <script src="piksel/acilma.js"></script>
   <script src="piksel/ordek.js"></script>

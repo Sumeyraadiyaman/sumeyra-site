@@ -48,7 +48,7 @@ canvas { display: block; image-rendering: pixelated; }
 main > section { padding-block: 72px; }
 
 /* Sahne */
-.sahne { position: relative; background: var(--gok); overflow: hidden; }
+.sahne { position: relative; background: var(--gok); overflow: clip; }
 .sahne-yazi { position: absolute; inset: 40px var(--kenar) auto; }
 .sahne-yazi p { max-width: 26rem; margin-top: 0.75rem; font-weight: 500; }
 button {
@@ -65,6 +65,10 @@ button:hover { background: #fff; }
 /* Ördek sahnede çizilir; bu görünmez düğme tıklama ve klavye içindir. */
 #ordek { position: absolute; margin: 0; padding: 0; border: 0; background: none; }
 #sahne { cursor: pointer; }
+/* Tepe düğmesi klavye içindir; fareyle tıklamayı tepenin şeklini bilen tuval yakalar. */
+#tepe { position: absolute; margin: 0; padding: 0; border: 0; background: none; pointer-events: none; }
+#iceri { position: absolute; margin: 0; padding: 0 14px; min-height: 44px; transform: translateX(-50%); white-space: nowrap; }
+.gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #balon {
   position: absolute;
   width: max-content;
