@@ -78,19 +78,8 @@ function tepeUst(x) {
   return d <= 25 ? 50 : Math.round(50 + 41 * (0.5 - 0.5 * Math.cos((Math.PI * (d - 25)) / 57)));
 }
 
-function tepe(hava, isin = 0) {
+function tepe(hava) {
   const g = new Izgara(TEPE_EN, 92), yagmur = hava === 1, kar = hava === 2;
-  // gökyüzü: güneş ya da bulutlar
-  if (hava === 0) {
-    const cx = 25, cy = 24;
-    for (let y = -10; y <= 10; y++) for (let x = -10; x <= 10; x++) if (x * x + y * y <= 104) g.koy(cx + x, cy + y, x * x + y * y > 72 ? "Y" : x + y < -2 ? "y" : "c");
-    [[0, -1], [1, 0], [0, 1], [-1, 0]].forEach(([a, b]) => g.kutu(Math.min(cx + a * (13 + isin), cx + a * (16 + isin)), Math.min(cy + b * (13 + isin), cy + b * (16 + isin)), Math.max(cx + a * (13 + isin), cx + a * (16 + isin)) + (a ? 0 : 1), Math.max(cy + b * (13 + isin), cy + b * (16 + isin)) + (b ? 0 : 1), "Y"));
-    [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([a, b]) => { for (let i = 10; i < 13; i++) g.kutu(cx + a * (i + 1 - isin), cy + b * (i + 1 - isin), cx + a * (i + 1 - isin) + 1, cy + b * (i + 1 - isin), "Y"); });
-    bulut(g, 118, 16, 1, "W", "x");
-  } else {
-    const [a, b] = yagmur ? ["A", "S"] : ["W", "x"];
-    bulut(g, 4, 10, 1.1, a, b); bulut(g, 116, 8, 1.1, a, b); bulut(g, 34, 3, 1, a, b); bulut(g, 90, 2, 1, a, b);
-  }
   // çimen gövde
   for (let x = 0; x < TEPE_EN; x++) {
     const t = tepeUst(x); if (t > 84) continue;
@@ -108,9 +97,8 @@ function tepe(hava, isin = 0) {
 
   // eşyalar ayrı ızgarada, dış çizgileri çimene karışmasın
   const e = new Izgara(TEPE_EN, 92);
-  // rüzgâr tulumu: güneşte sarkar, yağmurda dikleşir
-  const ry = tepeUst(46); e.kutu(45, 22, 46, ry + 2, "A");
-  for (let i = 0; i < 5; i++) { const dy = 23 + i * [2, 0, 1][hava], en = 5 - (i >> 1); e.kutu(47 + i * 3, dy, 49 + i * 3, dy + en, i % 2 ? "W" : "V"); }
+  // tulumun direği (tulumun kendisi hareketlidir: gok.js)
+  e.kutu(40, 21, 41, tepeUst(41) + 2, "A");
   // ölçüm kutusu: beyaz panjurlu dolap
   const oy = tepeUst(124); e.kutu(118, oy - 6, 119, oy + 3, "A"); e.kutu(130, oy - 6, 131, oy + 6, "A");
   e.kutu(116, oy - 20, 133, oy - 6, "W"); for (let y = oy - 17; y < oy - 6; y += 3) e.kutu(118, y, 131, y, "A");
@@ -128,8 +116,8 @@ function tepe(hava, isin = 0) {
   }
   e.kutu(84, 12, 90, 23, "K"); e.kutu(85, 13, 89, 23, "d"); e.cizgi(86, 19, 91, 13, 3, "a"); e.kutu(92, 12, 94, 14, "Z");
   e.kutu(62, 24, 102, 26, "T"); e.kutu(62, 24, 102, 24, "h");
-  // kubbenin tepesinde rüzgâr ölçer
-  e.kutu(82, 3, 82, 9, "K"); e.kutu(76, 4, 88, 4, "K"); e.kutu(75, 3, 77, 5, "V"); e.kutu(87, 3, 89, 5, "V"); e.kutu(81, 3, 83, 5, "Y");
+  // kubbenin tepesindeki direk (dönen kepçeler: gok.js)
+  e.kutu(82, 5, 82, 9, "K");
   // kapı
   e.kutu(74, 32, 90, 52, "K"); e.kutu(75, 33, 89, 52, "W"); e.kutu(77, 35, 87, 52, "Y"); e.kutu(85, 35, 87, 52, "O");
   e.kutu(79, 37, 84, 42, "K"); e.kutu(80, 38, 83, 41, "Z"); e.kutu(84, 45, 85, 46, "K");

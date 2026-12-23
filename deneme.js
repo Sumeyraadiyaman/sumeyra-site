@@ -19,7 +19,7 @@ const UFUK_HIZ = 0.15, DENIZ_HIZ = 0.4; // uzak katmanların kayma hızı, çime
 const KARE_MS = 80, ADIM = 3; // yürüyüş: her 80 ms'de bir kare ve aynı anda tam 3 piksel
 const tuval = sec("#sahne"), dugmeOrdek = sec("#ordek"), balon = sec("#balon"), dugmeTepe = sec("#tepe"), dugmeIceri = sec("#iceri");
 let sahne, x = 14, sag = false, hedef = null, tus = 0, kare = 0, yuruMs = 0, anMs = 0;
-let durus = "dur", basla = 0, sonIs = 0, balonSon = 0, kam = 0, hava = 0;
+let durus = "dur", basla = 0, sonIs = 0, balonSon = 0, kam = 0;
 
 // Dünyadaki yerler, soldan sağa. x: sol kenar, kapi: kapının ya da merdivenin aralığı.
 const YERLER = [
@@ -51,15 +51,15 @@ function sahneKur() {
   tuval.width = w; tuval.height = h; tuval.style.width = w * kat + "px"; tuval.style.height = h * kat + "px";
   const enKam = W - w, yasak = yaziAlanlari(kat), hazirla = (g) => { const c = document.createElement("canvas"); g.ciz(c); return c; };
 
-  const gok = gokyuzu(w, h, en < 700 ? 6 : Math.round(w * 0.56), yasak);
-  const ufuk = ufukBulutlari(w + Math.ceil(enKam * UFUK_HIZ), h, zemin, yasak);
+  gokKur(yasak, w, zemin, enKam);
+  const ufuk = ufukBulutlari(w, h, zemin, yasak);
   const yer = cimen(W, h, zemin);
   ARKA_SIRA.forEach(([c, a]) => yer.damga(a, zemin + 5 - c.length, c));
   ON_SIRA.forEach(([c, a], i) => yer.damga(a, zemin + 29 + (i % 3) - c.length, c));
   YERLER.forEach((y) => y.ciz && yer.bas(y.x, zemin - 85, y.ciz()));
 
   hedef = null;
-  sahne = { w, W, h, kat, zemin, enKam, y: zemin + 14 - 38, gok: hazirla(gok), ufuk: hazirla(ufuk), deniz: hazirla(deniz(w + Math.ceil(enKam * DENIZ_HIZ), h, zemin)), yer: hazirla(yer), bulutlar: gok.bulutlar, ufukBulut: ufuk.bulutlar };
+  sahne = { w, W, h, kat, zemin, enKam, y: zemin + 14 - 38, ufuk: hazirla(ufuk), deniz: hazirla(deniz(w + Math.ceil(enKam * DENIZ_HIZ), h, zemin)), yer: hazirla(yer) };
   dugmeOrdek.style.width = dugmeOrdek.style.height = 40 * kat + "px"; dugmeOrdek.style.top = sahne.y * kat + "px";
   Object.assign(dugmeTepe.style, { width: TEPE_EN * kat + "px", height: 85 * kat + "px", top: (zemin - 85) * kat + "px" });
   dugmeIceri.style.top = (zemin + 17) * kat + "px";
@@ -76,36 +76,16 @@ function kameraIlerle(ms) {
   return Math.round(kam) !== eski;
 }
 
-// Hava: tepeye her tıklamada güneş, yağmur, kar sırasıyla değişir.
-const tepeIzgarasi = (isin = 0) => { const ad = "g" + hava + isin; return tepeler[ad] || (tepeler[ad] = tepe(hava, isin)); }, tepeler = {};
-function havaAdi() { dugmeTepe.setAttribute("aria-label", "Hava tepesi, şimdi " + HAVALAR[hava] + ". Havayı değiştir"); }
-function havaDegistir() { hava = (hava + 1) % 3; sec("#hava").textContent = "Hava " + HAVALAR[hava] + "."; havaAdi(); sahneCiz(); }
 dugmeTepe.addEventListener("click", havaDegistir); havaAdi();
-
-// Yağmur damlaları ve kar taneleri, bulutla tepenin arasında düşer.
-function yagisCiz(ctx, ox, oy) {
-  if (!hava) return;
-  const t = durdu ? 3 : Math.floor(saat / KARE_MS);
-  ctx.fillStyle = hava === 1 ? RENK.z : RENK.W;
-  for (let i = 0; i < 46; i++) {
-    const a = 6 + ((i * 53) % 150), boy = tepeUst(a) - 18;
-    let y = (i * 31 + t * (hava === 1 ? 4 : 1)) % boy;
-    if (hava === 1) ctx.fillRect(ox + a, oy + 16 + y, 1, 3);
-    else ctx.fillRect(ox + a + [0, 1, 1, 0][((t >> 2) + i) % 4], oy + 16 + y, i % 3 ? 1 : 2, i % 3 ? 1 : 2);
-  }
-}
 const tepeGorunur = () => TEPE.x - kam < sahne.w - 40 && TEPE.x + TEPE_EN - kam > 40;
 
 
 function sahneCiz() {
   const ctx = tuval.getContext("2d"), gecen = an - basla, K = Math.round(kam), tepeY = sahne.zemin - 85;
-  ctx.drawImage(sahne.gok, 0, 0);
-  ctx.drawImage(sahne.ufuk, -Math.round(kam * UFUK_HIZ), 0);
+  gokCiz(ctx);
   ctx.drawImage(sahne.deniz, -Math.round(kam * DENIZ_HIZ), 0);
   ctx.drawImage(sahne.yer, -K, 0);
-  const isin = !durdu && hava === 0 ? (an >> 3) % 2 : 0;
-  ctx.drawImage(cizim("tepe " + hava + isin, () => tepeIzgarasi(isin)), TEPE.x - K, tepeY);
-  yagisCiz(ctx, TEPE.x - K, tepeY);
+  tepeCiz(ctx, TEPE.x - K, tepeY);
   if (durus === "yuru") {
     // 48'lik karede taban 45. satırda, duran ördekte 37. satırda: 8 piksel yukarıdan çizilir.
     ctx.drawImage(yuruyusCizimi(kare, sag), x - 4 - K, sahne.y - 8);
@@ -243,6 +223,7 @@ cicekleriCiz();
 const dugme = sec("#hareket");
 function hareketAyarla(v) {
   durdu = v; hedef = null; tus = 0; sonIs = an; durusSec("dur"); kam = kamHedef();
+  if (v) havaTamamla(); // güneş, bulut ve rüzgâr da durur
   dugme.textContent = v ? "Hareketi başlat" : "Hareketi durdur";
   sahneCiz(); seritCiz();
 }
@@ -263,6 +244,7 @@ requestAnimationFrame(function dongu(t) {
   const yeniKare = Math.floor(saat / KARE_MS) !== eskiKare;
   let ciz = yuruyusIlerle(ms);
   if (kameraIlerle(ms)) ciz = true;
+  if (havaIlerle(ms)) ciz = true;
   if (hava && yeniKare && tepeGorunur()) ciz = true;
   if (anMs >= 100) { anMs -= 100; sayacIlerle(); ciz = true; }
   if (ciz) sahneCiz();
