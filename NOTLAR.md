@@ -1,0 +1,84 @@
+# Notlar
+
+Sümeyra Adıyaman'ın portfolyo sitesi: ördeğin gezdiği küçük bir piksel dünya. Hedef kitle, staj ve iş için bakan kişiler.
+Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `deneme.html` dosyasına çift tıkla.
+
+## Ne yapıldı?
+
+- **Ördek:** yürüme, göz kırpma, kanat sallama, laptop açma. Ok tuşları, dokunma ve tıklamayla çalışır.
+- **Dünya:** TermiMind atölyesi, gorev-botu postanesi, Hava tepesi. Görüntü ördeği yumuşakça izler.
+- **Hava:** tepeye tıklayınca güneş, yağmur, kar. Güneş denizin arkasından doğar; tulum, rüzgârölçer ve bulutlar aynı rüzgârla hareket eder.
+- **"İçeri bak" düğmesi:** ördek bir yerin önüne gelince çıkar, şimdilik bir şey yapmaz.
+- **Erişim:** mobil, klavye, hareket azaltma ayarı ve "Hareketi durdur" düğmesi.
+
+## Hangi dosya ne işe yarıyor?
+
+| Dosya | Görevi |
+|---|---|
+| `deneme.html`, `deneme.css` | Deneme sayfasının yazıları ve görünümü |
+| `deneme.js` | Sahne, ördeğin hareketi, görüntünün takibi, düğmeler |
+| `hava.js` | Hava, güneş ve rüzgâr. Rüzgârın gücü baştaki `RUZGAR` satırında |
+| `piksel/palet.js` | Bütün çizim renkleri ve çizim araçları |
+| `piksel/dunya.js` | Çiçekler, atölye, bulut, deniz, çimen |
+| `piksel/yerler.js` | Postane ve Hava tepesi |
+| `piksel/gok.js` | Güneş, bulut, rüzgâr tulumu, rüzgârölçer çizimleri |
+| `piksel/ordek.js` | Duran ördek ve duruşları |
+| `piksel/yuruyus.js` | Yürüyüşün 8 karesi. Görselden birebir, elle değiştirme |
+| `piksel/acilma.js` | Çiçek açılma kareleri. Birebir; şifre denemesi için saklanıyor |
+| `araclar/font-yap.mjs` | Piksel başlık fontunu üretir (`fonts/sumeyra-piksel.ttf`) |
+| `fonts/` | Fontlar ve lisansları |
+| `index.html`, `style.css` | Eski "Yıldız" tasarımı; yeni ana sayfa bunların yerine geçecek |
+| `eski-yildiz/` | Eski tasarımın yedeği |
+
+## Tasarım kuralları
+
+**Renkler** (tamamı `piksel/palet.js` içinde; yeni renk eklemeden önce oraya bak)
+
+| Renk | Kod |
+|---|---|
+| Yazı ve dış çizgi | `#17343d` |
+| Gökyüzü | `#bfe5fb` |
+| Deniz | `#57a9da` |
+| Çimen, koyu çimen | `#9bdb72`, `#2f7a3c` |
+| Krem | `#fff6df` |
+| Bal sarısı, lale kırmızısı (az kullanılır) | `#f6b93b`, `#cf3440` |
+| Ördek, şalı | `#ffd35c`, `#8fb4dc` |
+
+**Font:** başlıklar Sumeyra Piksel (12'nin katı boylarda net durur), uzun metinler Instrument Sans.
+
+**Piksel boyutu**
+- Sahnedeki her şey aynı büyüklükte piksellerle çizilir: 700 px'ten dar ekranda 2, 1500 px'ten dar ekranda 3, daha genişte 4 kat.
+- Duran ördek 40×40, yürüyüş karesi 48×48, çiçek açılma karesi 15×22 piksel.
+- Her hareket tam piksel adımlarla olur.
+
+**Kare hızları**
+
+| Hareket | Hız |
+|---|---|
+| Yürüyüş | 8 kare, kare başına 80 ms ve aynı anda tam 3 piksel |
+| Çiçek açılması | 9 kare, 80 ms, son karede durur |
+| Güneş ışınları | 2 kare, 700 ms |
+| Rüzgâr tulumu, 4 kare | güneşte 316, yağmurda 140, karda 412 ms |
+| Rüzgârölçer, 4 kare | güneşte 311, yağmurda 80, karda 437 ms |
+
+**Katman hızları** (çimen 1 ise): deniz 0,4; ufuk bulutları 0,15; güneş 0,03.
+
+**Her zaman geçerli**
+- Çizimler özgün; marka logosu, sahte istatistik, yetenek yüzdesi ve emoji ikon yok.
+- Bulutlar ve güneş hiçbir genişlikte yazılara değmez. Kapıların önünde çiçek olmaz.
+- Bütün bilgiler oyun oynamadan, normal kaydırmayla okunabilir.
+- Sümeyra hakkında bilgi uydurulmaz, eksikse sorulur.
+- Küçük adımlarla ilerlenir, her adımda onay beklenir.
+
+## Kalan adımlar
+
+Sıra öneridir.
+
+1. Ördeğe tıklayınca açılan eski bilgisayar tarzı menü: Projelerim, Hakkımda, GitHub, İletişim (klavyeyle de çalışır)
+2. Proje bilgileri ve "İçeri bak" düğmesinin işlevi
+3. Şifre denemesi: yazılan şifre önce 0 ve 1'lere, sonra çiçeklere dönüşür. Hazır sahte örnek ve "gerçek şifreni yazma" notu olur. Yazılan hiçbir şey kaydedilmez, tarayıcıdan çıkmaz.
+4. Teknolojiler (tohum paketleri), başarı (ALTAYSEC DataHunter, takımca 1.lik), hakkımda ve iletişim
+5. Deneme sayfasını gerçek ana sayfaya (`index.html`) dönüştürmek, son erişilebilirlik kontrolü
+6. Vercel'de yayın. Notlar, `araclar/` ve `eski-yildiz/` yayına girmesin.
+
+**Sümeyra'dan gerekenler:** proje bağlantıları, TermiMind'ın teknolojileri, hackathonun adı ve tarihi, ekip arkadaşının adı yazılsın mı, yarışmanın tarihi ve takım adı, yayınlanacak e-posta, LinkedIn bağlantısı.
