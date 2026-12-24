@@ -5,10 +5,10 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `deneme.html
 
 ## Ne yapıldı?
 
-- **Ördek:** yürüme, göz kırpma, kanat sallama, laptop açma. Ok tuşları, dokunma ve tıklamayla çalışır.
+- **Ördek (adı Bitty):** yürüme, göz kırpma, kanat sallama, laptop açma. Ok tuşları, dokunma ve tıklamayla çalışır.
 - **Dünya:** TermiMind atölyesi, gorev-botu postanesi, Hava tepesi. Görüntü ördeği yumuşakça izler.
 - **Hava:** tepeye tıklayınca güneş, yağmur, kar. Güneş denizin arkasından doğar; tulum, rüzgârölçer ve bulutlar aynı rüzgârla hareket eder.
-- **"İçeri bak" düğmesi:** ördek bir yerin önüne gelince çıkar, şimdilik bir şey yapmaz.
+- **"İçeri bak" düğmesi:** ördek bir yerin önüne gelince çıkar, projenin yazısını piksel çerçeveli pencerede açar. Yazılar `deneme.html` içinde tek yerdedir, sahnenin altında da okunur.
 - **Erişim:** mobil, klavye, hareket azaltma ayarı ve "Hareketi durdur" düğmesi.
 
 ## Hangi dosya ne işe yarıyor?
@@ -75,10 +75,9 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `deneme.html
 Sıra öneridir.
 
 1. Ördeğe tıklayınca açılan eski bilgisayar tarzı menü: Projelerim, Hakkımda, GitHub, İletişim (klavyeyle de çalışır)
-2. Proje bilgileri ve "İçeri bak" düğmesinin işlevi
-3. Şifre denemesi: yazılan şifre önce 0 ve 1'lere, sonra çiçeklere dönüşür. Hazır sahte örnek ve "gerçek şifreni yazma" notu olur. Yazılan hiçbir şey kaydedilmez, tarayıcıdan çıkmaz.
-4. Teknolojiler (tohum paketleri), başarı (ALTAYSEC DataHunter, takımca 1.lik), hakkımda ve iletişim
-5. Deneme sayfasını gerçek ana sayfaya (`index.html`) dönüştürmek, son erişilebilirlik kontrolü
-6. Vercel'de yayın. Notlar, `araclar/` ve `eski-yildiz/` yayına girmesin.
+2. Şifre denemesi: yazılan şifre önce 0 ve 1'lere, sonra çiçeklere dönüşür. Hazır sahte örnek ve "gerçek şifreni yazma" notu olur. Yazılan hiçbir şey kaydedilmez, tarayıcıdan çıkmaz.
+3. Teknolojiler (tohum paketleri), başarı (ALTAYSEC DataHunter, takımca 1.lik), hakkımda ve iletişim
+4. Deneme sayfasını gerçek ana sayfaya (`index.html`) dönüştürmek, son erişilebilirlik kontrolü
+5. Vercel'de yayın. Notlar, `araclar/` ve `eski-yildiz/` yayına girmesin.
 
-**Sümeyra'dan gerekenler:** proje bağlantıları, TermiMind'ın teknolojileri, hackathonun adı ve tarihi, ekip arkadaşının adı yazılsın mı, yarışmanın tarihi ve takım adı, yayınlanacak e-posta, LinkedIn bağlantısı.
+**Sümeyra'dan gerekenler:** gorev-botu'nun bağlantısı, yarışmanın tarihi ve takım adı, yayınlanacak e-posta, LinkedIn bağlantısı.

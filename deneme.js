@@ -17,15 +17,15 @@ const yuruyusCizimi = (kare, sag) => cizim("yuru " + kare + sag, () => yuruyen(k
 // --- Sahne ---
 const UFUK_HIZ = 0.15, DENIZ_HIZ = 0.4; // uzak katmanların kayma hızı, çimene göre
 const KARE_MS = 80, ADIM = 3; // yürüyüş: her 80 ms'de bir kare ve aynı anda tam 3 piksel
-const tuval = sec("#sahne"), dugmeOrdek = sec("#ordek"), balon = sec("#balon"), dugmeTepe = sec("#tepe"), dugmeIceri = sec("#iceri");
+const tuval = sec("#sahne"), dugmeOrdek = sec("#ordek"), balon = sec("#balon"), dugmeTepe = sec("#tepe"), dugmeIceri = sec("#iceri"), pencere = sec("#pencere");
 let sahne, x = 14, sag = false, hedef = null, tus = 0, kare = 0, yuruMs = 0, anMs = 0;
 let durus = "dur", basla = 0, sonIs = 0, balonSon = 0, kam = 0;
 
-// Dünyadaki yerler, soldan sağa. x: sol kenar, kapi: kapının ya da merdivenin aralığı.
+// Dünyadaki yerler, soldan sağa. x: sol kenar, kapi: kapının ya da merdivenin aralığı, proje: sayfadaki yazısı.
 const YERLER = [
-  { ad: "TermiMind atölyesi", x: 70, en: 116, kapi: [137, 161], ciz: atolye },
-  { ad: "gorev-botu postanesi", x: 320, en: 120, kapi: [384, 406], ciz: postane },
-  { ad: "Hava tepesi", x: 570, en: TEPE_EN, kapi: [640, 664] },
+  { ad: "TermiMind atölyesi", proje: "termimind", x: 70, en: 116, kapi: [137, 161], ciz: atolye },
+  { ad: "gorev-botu postanesi", proje: "gorev-botu", x: 320, en: 120, kapi: [384, 406], ciz: postane },
+  { ad: "Hava tepesi", proje: "hava", x: 570, en: TEPE_EN, kapi: [640, 664] },
 ];
 const TEPE = YERLER[2], DUNYA_EN = 830;
 // Sabit çiçekler. Arka sıra ördeğin gövdesinin hizasında biter, ön sıra ayaklarının altında başlar.
@@ -108,9 +108,20 @@ function iceriGuncelle(K) {
   const orta = x + 20, y = YERLER.find(({ kapi: [a, b] }) => orta > a - 16 && orta < b + 16);
   dugmeIceri.hidden = !y;
   if (!y) return;
-  if (dugmeIceri.dataset.yer !== y.ad) { dugmeIceri.dataset.yer = y.ad; dugmeIceri.setAttribute("aria-label", "İçeri bak: " + y.ad); }
+  if (dugmeIceri.dataset.yer !== y.ad) { dugmeIceri.dataset.yer = y.ad; dugmeIceri.dataset.proje = y.proje; dugmeIceri.setAttribute("aria-label", "İçeri bak: " + y.ad); }
   dugmeIceri.style.left = ((y.kapi[0] + y.kapi[1]) / 2 - K) * sahne.kat + "px";
 }
+// Pencere, sayfadaki proje yazısının kopyasını gösterir. Esc'i ve klavye odağını <dialog> kendisi yönetir.
+dugmeIceri.addEventListener("click", () => {
+  const yazi = sec("#proje-" + dugmeIceri.dataset.proje);
+  sec("#pencere-baslik").textContent = yazi.querySelector("h2").textContent;
+  sec("#pencere-yazi").replaceChildren(yazi.querySelector(".proje-yazi").cloneNode(true));
+  hedef = null; tus = 0; balonKapat(); // ördek kapının önünde beklesin
+  pencere.showModal();
+  sec(".pencere-ic").scrollTop = 0;
+});
+sec("#kapat").addEventListener("click", () => pencere.close());
+pencere.addEventListener("click", (e) => { if (e.target === pencere) pencere.close(); }); // pencerenin dışına dokunma
 function durusSec(d) { durus = d; basla = an; }
 
 function tasi(yon, uzak) { sag = yon > 0; x += yon * uzak; sonIs = an; balonKapat(); }
@@ -119,7 +130,7 @@ const gidebilir = (yon) => x + yon * ADIM >= 0 && x + yon * ADIM <= enSag();
 function balonKapat() { balon.textContent = ""; }
 function konus() {
   hedef = null; tus = 0; sonIs = an; durusSec("kanat");
-  balon.textContent = "Hatanı bana anlat, dinliyorum.";
+  balon.textContent = "Ben Bitty! Hatanı bana anlat, dinliyorum.";
   balonSon = Date.now() + 8000;
   balonYerlestir(); sahneCiz();
 }
@@ -144,6 +155,7 @@ tuval.addEventListener("click", (e) => {
 });
 const YON = { ArrowLeft: -1, ArrowRight: 1 };
 addEventListener("keydown", (e) => {
+  if (pencere.open) return; // pencere açıkken tuşlar pencerenindir
   const y = YON[e.key];
   if (e.key === "Escape") balonKapat();
   if (!y || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest(".serit, input, textarea")) return;

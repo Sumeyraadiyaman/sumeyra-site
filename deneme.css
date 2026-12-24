@@ -85,6 +85,47 @@ button:hover { background: #fff; }
 #balon::before { top: 100%; width: 20px; height: 8px; margin-left: -10px; background: var(--murekkep); box-shadow: 0 4px 0 -4px var(--murekkep); }
 #balon::after { top: calc(100% - 4px); width: 12px; height: 8px; margin-left: -6px; background: var(--krem); }
 
+/* Projeler: sahnenin altındaki normal yazılar */
+.projeler { display: grid; gap: 64px; padding-inline: var(--kenar); }
+.projeler article { display: grid; grid-template-columns: 18rem minmax(0, 36rem); gap: 12px 32px; }
+.proje-yazi p + p { margin-top: 0.75rem; }
+.proje-yazi a { color: inherit; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+.proje-yazi a:hover { text-decoration-thickness: 3px; }
+.teknoloji { font-weight: 600; }
+
+/* "İçeri bak" penceresi: köşeleri 4 piksellik basamaklarla kesilir. Dıştaki koyu kutu çerçevedir. */
+#pencere, .pencere-ic {
+  clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
+    calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px,
+    100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%,
+    8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px));
+}
+#pencere {
+  width: min(40rem, calc(100vw - 32px));
+  max-width: none;
+  max-height: none;
+  padding: 4px;
+  border: 0;
+  background: var(--murekkep);
+  color: inherit;
+}
+#pencere::backdrop { background: rgb(23 52 61 / 0.55); }
+.pencere-ic { max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; overscroll-behavior: contain; background: var(--krem); }
+.pencere-ust {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-bottom: 4px solid var(--murekkep);
+  background: var(--gok);
+}
+#pencere h2 { font-size: 36px; }
+#kapat { margin: 0; min-height: 44px; }
+#pencere-yazi { padding: 20px 20px 28px; }
+
 /* Hareketler aynı çimende yan yana durur */
 .serit {
   display: flex;
@@ -110,11 +151,13 @@ button:hover { background: #fff; }
 .yazi { background: var(--cimen); }
 .harfler { font-size: 36px; }
 
+@media (max-width: 900px) { .projeler article { grid-template-columns: minmax(0, 36rem); } }
 @media (max-width: 700px) {
   h1 { font-size: 48px; }
   h2 { font-size: 36px; }
   .sahne-yazi { position: static; padding: 28px var(--kenar) 16px; background: var(--gok); }
-  .harfler { font-size: 24px; }
+  .harfler, #pencere h2 { font-size: 24px; }
+  .projeler { gap: 48px; }
   main > section { padding-block: 48px; }
   #renkler { grid-template-columns: repeat(2, 1fr); }
   #renkler .genis, #renkler .orta { grid-column: span 1; }

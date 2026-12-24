@@ -9,11 +9,11 @@
 </head>
 <body>
   <header class="sahne">
-    <canvas id="sahne" role="img" aria-label="Deniz kıyısında uzun bir çimenlik. Sırayla TermiMind atölyesi, gorev-botu postanesi ve Hava tepesi var. Mavi gözlüklü, şallı sarı bir ördek aralarında yürüyor."></canvas>
+    <canvas id="sahne" role="img" aria-label="Deniz kıyısında uzun bir çimenlik. Sırayla TermiMind atölyesi, gorev-botu postanesi ve Hava tepesi var. Mavi gözlüklü, şallı sarı ördek Bitty aralarında yürüyor."></canvas>
     <button type="button" id="tepe"></button>
     <p id="hava" class="gizli" role="status"></p>
-    <button type="button" id="ordek" aria-label="Ördekle konuş"></button>
-    <button type="button" id="iceri" hidden>İçeri bak</button>
+    <button type="button" id="ordek" aria-label="Bitty ile konuş"></button>
+    <button type="button" id="iceri" aria-haspopup="dialog" hidden>İçeri bak</button>
     <p id="balon" role="status"></p>
     <div class="sahne-yazi">
       <h1>Sümeyra Adıyaman</h1>
@@ -22,7 +22,36 @@
     </div>
   </header>
 
+  <!-- Proje yazılarının tek kaynağı burası; "İçeri bak" penceresi de bu metinleri gösterir. -->
   <main>
+    <section class="projeler" aria-label="Projeler">
+      <article id="proje-termimind">
+        <h2>TermiMind</h2>
+        <div class="proje-yazi">
+          <p>Terminal hatalarını Türkçe açıklayan, bilgisayarında yerel çalışan asistan. Şifreleri modele gitmeden önce gizler, tehlikeli komutları yakalar. Hacktoberfest Elazığ 2026’da Nisanur Eltekin ile tek gecede geliştirdik.</p>
+          <p>Benim kısmım: bağlam toplama, maskeleme, güvenlik kontrolü ve testler.</p>
+          <p class="teknoloji">Python, Ollama, Gemma 4, pytest</p>
+          <p>Kod: <a href="https://github.com/nisaeltekin/TermiMind">https://github.com/nisaeltekin/TermiMind</a></p>
+          <p>Nisanur: <a href="https://github.com/nisaeltekin">https://github.com/nisaeltekin</a></p>
+        </div>
+      </article>
+      <article id="proje-gorev-botu">
+        <h2>gorev-botu</h2>
+        <div class="proje-yazi">
+          <p>“Yarın 14:00 sunum” yazınca tarihi ve saati anlayıp görevi kaydeden Telegram botu. Hatırlatma yapar, günlük özet gönderir, üst üste çalıştığım günleri sayar.</p>
+          <p class="teknoloji">Python, PostgreSQL, Railway</p>
+        </div>
+      </article>
+      <article id="proje-hava">
+        <h2>Hava</h2>
+        <div class="proje-yazi">
+          <p>Havaya göre arka planı canlanan, ne giyeceğini öneren Android uygulaması. 15 güne kadar tahmin ve 10 üzerinden spor puanı verir. KAMP+ Bilişim Kampı’nda geliştirdim.</p>
+          <p class="teknoloji">Kotlin, Jetpack Compose, Open-Meteo</p>
+          <p>Kod: <a href="https://github.com/Sumeyraadiyaman/hava-kampplus-app">https://github.com/Sumeyraadiyaman/hava-kampplus-app</a></p>
+        </div>
+      </article>
+    </section>
+
     <section aria-labelledby="k-baslik">
       <div class="metin">
         <h2 id="k-baslik">Ördeğin hareketleri</h2>
@@ -58,6 +87,16 @@
       </div>
     </section>
   </main>
+
+  <dialog id="pencere" aria-labelledby="pencere-baslik">
+    <div class="pencere-ic">
+      <div class="pencere-ust">
+        <h2 id="pencere-baslik"></h2>
+        <button type="button" id="kapat">Kapat</button>
+      </div>
+      <div id="pencere-yazi"></div>
+    </div>
+  </dialog>
 
   <noscript><p class="metin">Çizimler için JavaScript gerekiyor.</p></noscript>
   <script src="piksel/palet.js"></script>
