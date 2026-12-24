@@ -46,11 +46,19 @@ canvas { display: block; image-rendering: pixelated; }
 .metin { padding-inline: var(--kenar); }
 .metin p { max-width: 36rem; margin-top: 0.6rem; }
 main > section { padding-block: 72px; }
+main > #projeler { padding-bottom: 0; }
+
+/* Sayfanın üstündeki küçük bağlantılar */
+.ust { display: flex; flex-wrap: wrap; gap: 0 24px; padding-inline: var(--kenar); border-bottom: 4px solid var(--murekkep); }
+.ust a { display: flex; align-items: center; min-height: 44px; color: inherit; font-size: 1rem; font-weight: 600; text-underline-offset: 0.25em; }
+.ust a:hover { text-decoration-thickness: 3px; }
+.ust a:focus-visible { outline-offset: -4px; }
 
 /* Sahne */
 .sahne { position: relative; background: var(--gok); overflow: clip; }
-.sahne-yazi { position: absolute; inset: 40px var(--kenar) auto; }
-.sahne-yazi p { max-width: 26rem; margin-top: 0.75rem; font-weight: 500; }
+.sahne-yazi { position: absolute; inset: 28px var(--kenar) auto; }
+.sahne-yazi p { max-width: 26rem; margin-top: 0.75rem; font-weight: 600; }
+.sahne-yazi .ipucu { max-width: 34rem; margin-top: 0.5rem; font-size: 1rem; font-weight: 400; }
 button {
   margin-top: 1rem;
   padding: 0.6rem 1rem;
@@ -89,6 +97,7 @@ button:hover { background: #fff; }
 /* Projeler: sahnenin altındaki normal yazılar */
 .projeler { display: grid; gap: 64px; padding-inline: var(--kenar); }
 .projeler article { display: grid; grid-template-columns: 18rem minmax(0, 36rem); gap: 12px 32px; }
+#hakkimda, #iletisim { scroll-margin-top: 32px; }
 .proje-yazi p + p { margin-top: 0.75rem; }
 /* Bağlantı düğmeleri: dört kenarın gölgesi, köşeleri eksik piksel çerçeveyi oluşturur. */
 .baglar { display: flex; flex-wrap: wrap; gap: 20px; padding: 8px 4px 4px; }
@@ -140,6 +149,36 @@ button:hover { background: #fff; }
 #pencere h2 { font-size: 36px; }
 #kapat { margin: 0; min-height: 44px; }
 #pencere-yazi { padding: 20px 20px 28px; }
+
+/* Bitty'nin menüsü: eski bilgisayar menüsü gibi, seçili satır ters renkte. Çerçevesi bağlantı düğmeleriyle aynı. */
+#menu {
+  position: absolute;
+  width: 192px;
+  background: var(--krem);
+  box-shadow: 0 -4px var(--murekkep), 0 4px var(--murekkep), -4px 0 var(--murekkep), 4px 0 var(--murekkep);
+  font: 24px/1 "Sumeyra Piksel", system-ui, sans-serif;
+}
+#menu-baslik { padding: 8px 12px; border-bottom: 4px solid var(--murekkep); background: var(--gok); }
+#menu [role="menuitem"] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 8px 0 32px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#menu [role="menuitem"]:focus { outline: none; background: var(--murekkep); color: var(--krem); }
+#menu [role="menuitem"]:focus::before { content: ">"; content: ">" / ""; position: absolute; left: 12px; }
+.eposta { overflow-wrap: anywhere; }
+@media (max-width: 360px) { .eposta { font-size: 1rem; } } /* adres tek satıra sığsın */
 
 /* Hareketler aynı çimende yan yana durur */
 .serit {

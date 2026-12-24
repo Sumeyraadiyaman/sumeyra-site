@@ -8,6 +8,7 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `deneme.html
 - **Ördek (adı Bitty):** yürüme, göz kırpma, kanat sallama, laptop açma. Ok tuşları, dokunma ve tıklamayla çalışır.
 - **Dünya:** TermiMind atölyesi, gorev-botu postanesi, Hava tepesi, Kernel Bank ve yolun sonunda kupa. Görüntü ördeği yumuşakça izler.
 - **Hava:** tepeye tıklayınca güneş, yağmur, kar. Güneş denizin arkasından doğar; tulum, rüzgârölçer ve bulutlar aynı rüzgârla hareket eder.
+- **Bitty'nin menüsü:** Bitty'ye tıklayınca açılır: Projelerim, Hakkımda, GitHub, İletişim. Projeyi seçince Bitty oraya koşar, varınca pencere açılır. Aynı yazılara sayfanın üstündeki bağlantılarla da inilir.
 - **"İçeri bak" düğmesi:** ördek bir yerin önüne gelince çıkar, projenin yazısını piksel çerçeveli pencerede açar. Kupaya tıklayınca da aynı pencere açılır. Yazılar `deneme.html` içinde tek yerdedir, sahnenin altında da okunur.
 - **Erişim:** mobil, klavye, hareket azaltma ayarı ve "Hareketi durdur" düğmesi.
 
@@ -56,6 +57,7 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `deneme.html
 | Hareket | Hız |
 |---|---|
 | Yürüyüş | 8 kare, kare başına 80 ms ve aynı anda tam 3 piksel |
+| Menüden seçilen yere koşu | aynı kareler, kare başına 40 ms ve 3 piksel (`KOSU_MS`) |
 | Çiçek açılması | 9 kare, 80 ms, son karede durur |
 | Güneş ışınları | 2 kare, 700 ms |
 | Rüzgâr tulumu, 4 kare | güneşte 316, yağmurda 140, karda 412 ms |
@@ -74,10 +76,9 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `deneme.html
 
 Sıra öneridir.
 
-1. Ördeğe tıklayınca açılan eski bilgisayar tarzı menü: Projelerim, Hakkımda, GitHub, İletişim (klavyeyle de çalışır)
-2. Şifre denemesi: yazılan şifre önce 0 ve 1'lere, sonra çiçeklere dönüşür. Hazır sahte örnek ve "gerçek şifreni yazma" notu olur. Yazılan hiçbir şey kaydedilmez, tarayıcıdan çıkmaz.
-3. Teknolojiler (tohum paketleri), hakkımda ve iletişim
-4. Deneme sayfasını gerçek ana sayfaya (`index.html`) dönüştürmek, son erişilebilirlik kontrolü
-5. Vercel'de yayın. Notlar, `araclar/` ve `eski-yildiz/` yayına girmesin.
+1. Şifre denemesi: yazılan şifre önce 0 ve 1'lere, sonra çiçeklere dönüşür. Hazır sahte örnek ve "gerçek şifreni yazma" notu olur. Yazılan hiçbir şey kaydedilmez, tarayıcıdan çıkmaz.
+2. Teknolojiler (tohum paketleri)
+3. Deneme sayfasını gerçek ana sayfaya (`index.html`) dönüştürmek, son erişilebilirlik kontrolü
+4. Vercel'de yayın. Notlar, `araclar/` ve `eski-yildiz/` yayına girmesin.
 
-**Sümeyra'dan gerekenler:** gorev-botu'nun bağlantısı, yayınlanacak e-posta, LinkedIn bağlantısı.
+**Sümeyra'dan gerekenler:** gorev-botu'nun bağlantısı.

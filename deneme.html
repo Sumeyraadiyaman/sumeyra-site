@@ -8,24 +8,46 @@
   <link rel="stylesheet" href="deneme.css">
 </head>
 <body>
+  <nav class="ust" aria-label="Sayfa">
+    <a href="#projeler">Projeler</a>
+    <a href="#hakkimda">Hakkımda</a>
+    <a href="#iletisim">İletişim</a>
+  </nav>
   <header class="sahne">
     <canvas id="sahne" role="img" aria-label="Deniz kıyısında uzun bir çimenlik. Sırayla TermiMind atölyesi, gorev-botu postanesi, Hava tepesi ve Kernel Bank var; yolun sonunda bir kupa duruyor. Mavi gözlüklü, şallı sarı ördek Bitty aralarında yürüyor."></canvas>
     <button type="button" id="tepe"></button>
     <button type="button" id="kupa" aria-haspopup="dialog" aria-label="Kupa: DataHunter OSINT/CTF Yarışması"></button>
     <p id="hava" class="gizli" role="status"></p>
-    <button type="button" id="ordek" aria-label="Bitty ile konuş"></button>
+    <button type="button" id="ordek" aria-haspopup="menu" aria-expanded="false" aria-label="Bitty ile konuş"></button>
     <button type="button" id="iceri" aria-haspopup="dialog" hidden>İçeri bak</button>
     <p id="balon" role="status"></p>
+    <div id="menu" hidden>
+      <p id="menu-baslik">Bitty</p>
+      <div role="menu" id="menu-ana" aria-label="Bitty">
+        <button type="button" role="menuitem" tabindex="-1" id="menu-projelerim" aria-haspopup="menu">Projelerim</button>
+        <button type="button" role="menuitem" tabindex="-1" data-pencere="hakkimda">Hakkımda</button>
+        <a role="menuitem" tabindex="-1" href="https://github.com/Sumeyraadiyaman" target="_blank" rel="noopener">GitHub<span class="gizli"> (yeni sekmede açılır)</span></a>
+        <button type="button" role="menuitem" tabindex="-1" data-pencere="iletisim">İletişim</button>
+      </div>
+      <div role="menu" id="menu-projeler" aria-label="Projelerim" hidden>
+        <button type="button" role="menuitem" tabindex="-1" data-proje="termimind">TermiMind</button>
+        <button type="button" role="menuitem" tabindex="-1" data-proje="gorev-botu">gorev-botu</button>
+        <button type="button" role="menuitem" tabindex="-1" data-proje="hava">Hava</button>
+        <button type="button" role="menuitem" tabindex="-1" data-proje="kernel-bank">Kernel Bank</button>
+        <button type="button" role="menuitem" tabindex="-1" id="menu-geri">Geri</button>
+      </div>
+    </div>
     <div class="sahne-yazi">
       <h1>Sümeyra Adıyaman</h1>
-      <p>Ördeği sağ ve sol ok tuşlarıyla yürüt ya da gideceği yere dokun. Konuşmak için ördeğe, havayı değiştirmek için ileride tepeye tıkla.</p>
+      <p>Yazılım mühendisliği öğrencisiyim. Yapay zekâ ve siber güvenlikle ilgileniyorum.</p>
+      <p class="ipucu">Ördeği sağ ve sol ok tuşlarıyla yürüt ya da gideceği yere dokun. Konuşmak için ördeğe, havayı değiştirmek için ileride tepeye tıkla.</p>
       <button type="button" id="hareket">Hareketi durdur</button>
     </div>
   </header>
 
   <!-- Proje yazılarının tek kaynağı burası; "İçeri bak" penceresi de bu metinleri gösterir. -->
   <main>
-    <section class="projeler" aria-label="Projeler ve yarışma">
+    <section class="projeler" id="projeler" aria-label="Projeler ve yarışma">
       <article id="proje-termimind">
         <h2>TermiMind</h2>
         <div class="proje-yazi">
@@ -65,6 +87,26 @@
         <h2>DataHunter OSINT/CTF Yarışması</h2>
         <div class="proje-yazi">
           <p>Okul kulübünün düzenlediği yarışmada takım arkadaşımla birinci olduk. 10 Mayıs 2026.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="projeler" aria-label="Hakkımda ve iletişim">
+      <article id="hakkimda">
+        <h2>Hakkımda</h2>
+        <div class="proje-yazi">
+          <p>Merhaba, ben Sümeyra. Fırat Üniversitesi’nde 2. sınıf yazılım mühendisliği öğrencisiyim. Yapay zekâ ve siber güvenlikle ilgileniyorum. En sevdiğim projeler, insanların gerçekten kullanabileceği küçük araçlar.</p>
+        </div>
+      </article>
+      <article id="iletisim">
+        <h2>İletişim</h2>
+        <div class="proje-yazi">
+          <p class="eposta">E-posta: sumeyraadiyamann@gmail.com</p>
+          <p class="baglar">
+            <a href="mailto:sumeyraadiyamann@gmail.com">E-posta</a>
+            <a href="https://www.linkedin.com/in/sumeyra-adiyaman/" target="_blank" rel="noopener">LinkedIn<span class="gizli"> (yeni sekmede açılır)</span></a>
+            <a href="https://github.com/Sumeyraadiyaman" target="_blank" rel="noopener">GitHub<span class="gizli"> (yeni sekmede açılır)</span></a>
+          </p>
         </div>
       </article>
     </section>
