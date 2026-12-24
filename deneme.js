@@ -7,20 +7,23 @@ function kur(tuval, g, kat) { g.ciz(tuval); tuval.style.width = g.w * kat + "px"
 
 // Her çizim bir kez hazırlanır, sonra hep o kopya kullanılır.
 const hazir = new Map();
-function cizim(ad, yap) {
-  if (!hazir.has(ad)) { const c = document.createElement("canvas"); yap().ciz(c); hazir.set(ad, c); }
-  return hazir.get(ad);
-}
+function cizimHazir(ad, yap) { if (!hazir.has(ad)) hazir.set(ad, yap()); return hazir.get(ad); }
+const cizim = (ad, yap) => cizimHazir(ad, () => { const c = document.createElement("canvas"); yap().ciz(c); return c; });
 const ordekCizimi = (...a) => cizim("ordek " + a.join(), () => ordek(...a));
 const yuruyusCizimi = (kare, sag) => cizim("yuru " + kare + sag, () => yuruyen(kare, sag));
 
 // --- Sahne ---
 const UFUK_HIZ = 0.15, DENIZ_HIZ = 0.4; // uzak katmanların kayma hızı, çimene göre
-const KOSU_MS = 40; // menüden seçilen yere giderken aynı kareler ve adımlar iki kat hızlı
-const KARE_MS = 80, ADIM = 3; // yürüyüş: her 80 ms'de bir kare ve aynı anda tam 3 piksel
+// Yürüyüşün ve koşunun bir karesi. Her karede tam 3 piksel ilerler, ayaklar bu yüzden kaymaz.
+const YURU_MS = 55, KOSU_MS = 40, ADIM = 3;
+const KOSU_BASLA_MS = 1000; // ok tuşu bu kadar basılı kalınca koşar
+const KARE_MS = 80; // yağmur, kar gibi diğer hareketlerin karesi
+// Menüden uzak bir yere giderken: önce koşar, bulut ekranı kaplar, Bitty hedefin yakınında belirir.
+const KOSU_EN_COK = 70; // en çok bu kadar adım (2,8 saniye) koşarak gidilir, daha uzağı bulutla
+const BULUT = { basla: 500, gel: 600, dur: 150, git: 600, yuru: 1700, adim: 8 };
 const tuval = sec("#sahne"), dugmeOrdek = sec("#ordek"), balon = sec("#balon"), dugmeTepe = sec("#tepe"), dugmeIceri = sec("#iceri"), dugmeKupa = sec("#kupa"), pencere = sec("#pencere"), menu = sec("#menu"), menuAna = sec("#menu-ana"), menuProje = sec("#menu-projeler");
 let sahne, x = 14, sag = false, hedef = null, tus = 0, kare = 0, yuruMs = 0, anMs = 0;
-let varinca = null, durus = "dur", basla = 0, sonIs = 0, balonSon = 0, kam = 0;
+let varinca = null, tusMs = 0, gecis = null, durus = "dur", basla = 0, sonIs = 0, balonSon = 0, kam = 0;
 
 // Dünyadaki yerler, soldan sağa. x: sol kenar, kapi: kapının ya da merdivenin aralığı, proje: sayfadaki yazısı.
 const YERLER = [
@@ -108,13 +111,14 @@ function sahneCiz() {
   dugmeKupa.style.left = (KUPA.x - K) * sahne.kat + "px";
   dugmeKupa.hidden = KUPA.x - K > sahne.w - 18 || KUPA.x + KUPA.en - K < 18;
   iceriGuncelle(K);
+  bulutGecisiCiz(ctx);
   if (balon.textContent) balonYerlestir();
 }
 // Ördek bir kapının önündeyse "İçeri bak" düğmesi ayaklarının altında görünür.
 function iceriGuncelle(K) {
   const orta = x + 20, y = YERLER.find(({ kapi: [a, b] }) => orta > a - 16 && orta < b + 16);
-  dugmeIceri.hidden = !y;
-  if (!y) return;
+  dugmeIceri.hidden = !y || !!gecis;
+  if (dugmeIceri.hidden) return;
   if (dugmeIceri.dataset.yer !== y.ad) { dugmeIceri.dataset.yer = y.ad; dugmeIceri.dataset.proje = y.proje; dugmeIceri.setAttribute("aria-label", "İçeri bak: " + y.ad); }
   dugmeIceri.style.left = ((y.kapi[0] + y.kapi[1]) / 2 - K) * sahne.kat + "px";
 }
@@ -170,11 +174,31 @@ function menuTus(e) {
 }
 // Bitty projenin kapısına gider, varınca penceresi açılır. Hareket kapalıysa hemen oradadır.
 function git(proje) {
+  birak(); gecis = null;
   const [a, b] = YERLER.find((y) => y.proje === proje).kapi, v = Math.floor((a + b) / 2) - 20, ad = "proje-" + proje;
   const h = x + Math.trunc((v - x) / ADIM) * ADIM;
   if (durdu && v !== x) { tasi(Math.sign(v - x), Math.abs(v - x)); kam = kamHedef(); sahneCiz(); }
   if (durdu || h === x) return pencereAc(ad);
   hedef = h; varinca = ad;
+  if (Math.abs(h - x) / ADIM > KOSU_EN_COK) gecis = { ms: 0, h, tasindi: false, bitti: false };
+}
+// Bulut geçişi. Bitty'nin gidişi yarıda bırakılırsa bulut yalnızca geçip gider.
+function gecisIlerle(ms) {
+  if (!gecis) return false;
+  const g = gecis; g.ms += ms;
+  if (!g.tasindi && g.ms >= BULUT.basla + BULUT.gel) {
+    g.tasindi = true;
+    if (varinca) { x = g.h - Math.sign(g.h - x) * ADIM * BULUT.adim; hedef = null; durusSec("dur"); sonIs = an; kam = kamHedef(); }
+  }
+  if (!g.bitti && g.ms >= BULUT.yuru) { g.bitti = true; if (varinca) hedef = g.h; }
+  if (g.ms >= BULUT.basla + BULUT.gel + BULUT.dur + BULUT.git) gecis = null;
+  return true;
+}
+function bulutGecisiCiz(ctx) {
+  if (!gecis || gecis.ms < BULUT.basla) return;
+  const { w, h } = sahne, t = gecis.ms - BULUT.basla, b = cizimHazir("perde " + w + " " + h, () => bulutPerdesi(w, h));
+  const gelen = Math.min(1, t / BULUT.gel), giden = Math.max(0, (t - BULUT.gel - BULUT.dur) / BULUT.git);
+  ctx.drawImage(b, Math.round(-PERDE_PAY - (1 - gelen) * (w + PERDE_PAY) + giden * (w + PERDE_PAY)), 0);
 }
 sec("#kapat").addEventListener("click", () => pencere.close());
 pencere.addEventListener("click", (e) => { if (e.target === pencere) pencere.close(); }); // pencerenin dışına dokunma
@@ -232,7 +256,7 @@ addEventListener("keydown", (e) => {
   const y = YON[e.key];
   if (e.key === "Escape") balonKapat();
   if (!y || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest(".serit, input, textarea")) return;
-  e.preventDefault(); birak();
+  e.preventDefault(); if (y !== tus) tusMs = 0; birak();
   if (!durdu) { tus = y; return; }
   const uzak = Math.min(9, y > 0 ? enSag() - x : x);
   if (uzak > 0) tasi(y, uzak);
@@ -243,9 +267,15 @@ addEventListener("blur", () => (tus = 0));
 
 // Yürüyüş: kare değişimi ile 3 piksellik ilerleme hep aynı anda olur.
 function yuruyusIlerle(ms) {
+  tusMs = tus ? tusMs + ms : 0;
+  let degisti = false;
+  for (let m = ms; yuruyusAdimi(m); m = 0) degisti = true; // yavaş ekranda bir seferde iki adım gerekebilir
+  return degisti;
+}
+function yuruyusAdimi(ms) {
   let yon = tus || (hedef === null ? 0 : Math.sign(hedef - x));
   if (yon && !gidebilir(yon)) { yon = 0; hedef = null; varinca = null; }
-  const sure = varinca ? KOSU_MS : KARE_MS;
+  const kosuyor = varinca ? !(gecis && gecis.tasindi) : tusMs > KOSU_BASLA_MS, sure = kosuyor ? KOSU_MS : YURU_MS;
   if (yon && durus !== "yuru") { durusSec("yuru"); kare = 7; yuruMs = sure; } // ilk adım hemen 1. kareyle başlar
   else if (durus === "yuru") yuruMs += ms;
   else return false;
@@ -278,7 +308,7 @@ function seritCiz() {
   canli.forEach(({ c, sec_, yon, sabit }) => {
     const ctx = c.getContext("2d"); ctx.clearRect(0, 0, 48, 48);
     if (sec_) ctx.drawImage(ordekCizimi(...(durdu ? sabit : sec_(an))), 4, 8);
-    else ctx.drawImage(yuruyusCizimi(durdu ? 0 : Math.floor(saat / KARE_MS) % 8, yon), 0, 0);
+    else ctx.drawImage(yuruyusCizimi(durdu ? 0 : Math.floor(saat / YURU_MS) % 8, yon), 0, 0);
   });
 }
 
@@ -308,7 +338,7 @@ cicekleriCiz();
 // --- Hareketi durdurma ve zamanlayıcı ---
 const dugme = sec("#hareket");
 function hareketAyarla(v) {
-  durdu = v; birak(); sonIs = an; durusSec("dur"); kam = kamHedef();
+  durdu = v; birak(); gecis = null; sonIs = an; durusSec("dur"); kam = kamHedef();
   if (v) havaTamamla(); // güneş, bulut ve rüzgâr da durur
   dugme.textContent = v ? "Hareketi başlat" : "Hareketi durdur";
   sahneCiz(); seritCiz();
@@ -325,14 +355,15 @@ requestAnimationFrame(function dongu(t) {
   const ms = Math.max(0, Math.min(t - once, KARE_MS)); once = t; // sekme uykudan dönünce sıçramasın
   if (balon.textContent && Date.now() > balonSon) { balonKapat(); if (durdu) { durusSec("dur"); sahneCiz(); } }
   if (durdu) return;
-  const eskiKare = Math.floor(saat / KARE_MS);
+  const eskiKare = Math.floor(saat / KARE_MS), eskiAdim = Math.floor(saat / YURU_MS);
   saat += ms; anMs += ms;
   const yeniKare = Math.floor(saat / KARE_MS) !== eskiKare;
-  let ciz = yuruyusIlerle(ms);
+  let ciz = gecisIlerle(ms);
+  if (yuruyusIlerle(ms)) ciz = true;
   if (kameraIlerle(ms)) ciz = true;
   if (havaIlerle(ms)) ciz = true;
   if (hava && yeniKare && tepeGorunur()) ciz = true;
   if (anMs >= 100) { anMs -= 100; sayacIlerle(); ciz = true; }
   if (ciz) sahneCiz();
-  if (yeniKare) seritCiz();
+  if (Math.floor(saat / YURU_MS) !== eskiAdim) seritCiz();
 });

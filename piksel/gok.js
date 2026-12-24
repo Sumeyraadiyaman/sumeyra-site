@@ -18,6 +18,26 @@ function bulutKumesi(ust, alt, s) {
   return seyrelt(g, s);
 }
 
+// Menüden uzağa giderken ekranı kaplayıp geçen bulut. İki yanı yumuşak yığınlarla biter;
+// yığınların girintisi PERDE_PAY'dan küçüktür, bu yüzden ortadayken ekranda açık yer kalmaz.
+const PERDE_PAY = 40;
+function bulutPerdesi(w, h) {
+  const c = document.createElement("canvas"), en = w + PERDE_PAY * 2, ctx = c.getContext("2d");
+  c.width = en; c.height = h;
+  ctx.fillStyle = RENK.W;
+  for (let ust = -8, i = 0; ust < h; i++) {
+    const r = [17, 25, 14, 21][i % 4], girinti = [6, 0, 10, 3][i % 4];
+    for (let y = 0; y <= r * 2; y++) { const d = girinti + r - Math.floor(Math.sqrt(r * r - (y - r) ** 2)); ctx.fillRect(d, ust + y, en - d * 2, 1); }
+    ust += r * 2 - 6;
+  }
+  // içindeki yığınların açık mavi gölgeleri
+  ctx.fillStyle = RENK.x;
+  for (let y = 18, i = 0; y < h; y += 34, i++) for (let x = 52 + (i % 2) * 44; x < en - 50; x += 88) {
+    for (let a = -20; a <= 20; a++) ctx.fillRect(x + a, y + Math.round(Math.sqrt(400 - a * a) * 0.5), 1, 4);
+  }
+  return c;
+}
+
 // Güneş: 37x37, orta noktası (18, 18). isin 0-1: ışınların iki sakin karesi.
 function gunesCiz(isin) {
   const g = new Izgara(37, 37), c = 18;

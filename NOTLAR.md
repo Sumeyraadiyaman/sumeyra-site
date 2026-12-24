@@ -56,8 +56,9 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `deneme.html
 
 | Hareket | Hız |
 |---|---|
-| Yürüyüş | 8 kare, kare başına 80 ms ve aynı anda tam 3 piksel |
-| Menüden seçilen yere koşu | aynı kareler, kare başına 40 ms ve 3 piksel (`KOSU_MS`) |
+| Yürüyüş | 8 kare, kare başına 55 ms ve aynı anda tam 3 piksel (`YURU_MS`) |
+| Koşu: tuş 1 saniyeden uzun basılıyken ve menüden giderken | aynı kareler, kare başına 40 ms ve 3 piksel (`KOSU_MS`) |
+| Menüden uzağa gidiş | koşu, geçen bulut, son 8 adım; en fazla 3 saniye (`BULUT`) |
 | Çiçek açılması | 9 kare, 80 ms, son karede durur |
 | Güneş ışınları | 2 kare, 700 ms |
 | Rüzgâr tulumu, 4 kare | güneşte 316, yağmurda 140, karda 412 ms |
