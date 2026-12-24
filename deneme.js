@@ -127,6 +127,9 @@ function pencereAc(ad) {
   const yazi = sec("#" + ad);
   sec("#pencere-baslik").textContent = yazi.querySelector("h2").textContent;
   sec("#pencere-yazi").replaceChildren(yazi.querySelector(".proje-yazi").cloneNode(true));
+  if (ad === "proje-termimind") { // şifre denemesinin pencereye ait ayrı bir kopyası
+    const d = document.createElement("div"); d.className = "deneme"; sec("#pencere-yazi").append(d); sifreDenemesi(d);
+  }
   birak(); balonKapat(); // ördek kapının önünde beklesin
   pencere.showModal();
   sec(".pencere-ic").scrollTop = 0;
@@ -201,6 +204,7 @@ function bulutGecisiCiz(ctx) {
   ctx.drawImage(b, Math.round(-PERDE_PAY - (1 - gelen) * (w + PERDE_PAY) + giden * (w + PERDE_PAY)), 0);
 }
 sec("#kapat").addEventListener("click", () => pencere.close());
+pencere.addEventListener("close", () => sec("#pencere-yazi").replaceChildren()); // denemeye yazılanlar da silinir
 pencere.addEventListener("click", (e) => { if (e.target === pencere) pencere.close(); }); // pencerenin dışına dokunma
 function durusSec(d) { durus = d; basla = an; }
 
