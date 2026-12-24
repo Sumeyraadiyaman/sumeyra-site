@@ -1,4 +1,4 @@
-// gorev-botu postanesi ve Hava tepesi. Atölye gibi 92 satır yüksekliğinde, aynı renklerle çizilir.
+// gorev-botu postanesi, Hava tepesi, Kernel Bank ve kupa. Atölye gibi 92 satır yüksekliğinde, aynı renklerle çizilir.
 
 Object.assign(KUCUK, {
   g: ["....", "....", ".###", "#..#", "#..#", "#..#", ".###", "...#", "###."],
@@ -9,6 +9,11 @@ Object.assign(KUCUK, {
   u: ["....", "....", "#..#", "#..#", "#..#", "#..#", ".###"],
   a: ["....", "....", ".##.", "...#", ".###", "#..#", ".###"],
   H: ["#...#", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
+  K: ["#...#", "#..#.", "#.#..", "##...", "#.#..", "#..#.", "#...#"],
+  B: ["####.", "#...#", "#...#", "####.", "#...#", "#...#", "####."],
+  l: ["#", "#", "#", "#", "#", "#", "#"],
+  k: ["#...", "#...", "#..#", "#.#.", "##..", "#.#.", "#..#"],
+  " ": ["..", "..", "..", "..", "..", "..", ".."],
   "-": ["...", "...", "...", "...", "###", "...", "..."],
 });
 
@@ -66,6 +71,77 @@ function postane() {
     g.damga(105, y, i < 2 ? ["..R", "R.R", ".R."] : ["AAA", "A.A", "AAA"]);
     g.kutu(110, y + 1, 115 - i, y + 1, "S");
   });
+  return g.disCizgi("K");
+}
+
+// Kernel Bank: krem sütunlu, girişi yuvarlak kasa kapısı olan küçük banka. Çatısında mikroçip durur.
+function banka() {
+  const g = new Izgara(112, 92), Y = 91, m = 56;
+  const daire = (cx, cy, r, c) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r + r * 0.6) g.koy(cx + x, cy + y, c); };
+  // arka duvar: mavi gri taş
+  g.kutu(10, 48, 102, 84, "h");
+  for (let y = 54, i = 0; y < 85; y += 6, i++) { g.kutu(10, y, 102, y, "s"); for (let x = 16 + (i % 2) * 7; x < 102; x += 14) g.kutu(x, y - 5, x, y, "s"); }
+  // çatı: basık üçgen alınlık
+  for (let y = 17; y <= 34; y++) {
+    const dis = Math.round((y - 17) * 2.6) + 7;
+    g.kutu(m - dis, y, m + dis, y, "T");
+    if (y < 33 && dis > 14) g.kutu(m - dis + 10, y, m + dis - 10, y, "b");
+    if (y > 21 && y < 33 && dis > 14) { g.koy(m - dis + 10, y, "o"); g.koy(m + dis - 10, y, "o"); }
+    g.kutu(m - dis, y, m - dis + 2, y, "S");
+  }
+  // alınlıkta mavi çiçekli madalyon
+  daire(m, 28, 4, "O"); daire(m, 28, 3, "W"); g.damga(m - 1, 27, CICEK3);
+  // çatının tepesindeki mikroçip: altın bacaklar, koyu gövde, parlayan çekirdek
+  [3, 7, 11].forEach((i) => { g.kutu(m - 10, i, m + 10, i + 1, "Y"); g.kutu(m - 5 + (i - 3), 0, m - 4 + (i - 3), 16, "Y"); });
+  g.kutu(m - 7, 2, m + 7, 14, "K"); g.kutu(m - 6, 3, m + 6, 13, "f"); g.kutu(m - 6, 3, m + 6, 3, "S");
+  g.kutu(m - 3, 5, m + 3, 11, "K"); g.kutu(m - 2, 6, m + 2, 10, "Z"); g.kutu(m - 2, 6, m - 1, 7, "x"); g.koy(m - 5, 4, "W");
+  // saçak ve tabela
+  g.kutu(4, 34, 108, 36, "O"); g.kutu(4, 34, 108, 34, "o"); g.kutu(8, 37, 104, 47, "b"); g.kutu(6, 47, 106, 49, "O"); g.kutu(6, 47, 106, 47, "o");
+  g.kutu(21, 36, 91, 48, "K"); g.kutu(22, 37, 90, 47, "O"); g.kutu(22, 37, 90, 37, "o");
+  yaz(g, "Kernel Bank", 26, 39, "K");
+  // sütun aralarındaki pencereler: solda çiçek, sağda bozuk paralar
+  [21, 82].forEach((x) => { g.kutu(x, 57, x + 9, 76, "K"); g.kutu(x + 1, 58, x + 8, 75, "d"); g.kutu(x + 1, 58, x + 8, 59, "W"); g.kutu(x - 1, 77, x + 10, 78, "O"); });
+  g.kutu(24, 72, 27, 75, "V"); g.kutu(25, 67, 25, 71, "R"); g.koy(26, 70, "G"); g.damga(24, 65, CICEK3);
+  [[83, 71], [83, 73], [83, 75], [87, 73], [87, 75]].forEach(([x, y]) => { g.kutu(x, y, x + 3, y, "Y"); g.koy(x, y, "y"); });
+  // kasa kapısı: çelik halka, perçinler ve dümen
+  daire(m, 70, 16, "K"); daire(m, 70, 15, "S"); daire(m, 70, 13, "a"); daire(m, 70, 11, "K"); daire(m, 70, 10, "A");
+  for (let i = -7; i <= 7; i++) for (let j = -7; j <= 7; j++) if (i + j < -5 && i * i + j * j <= 72) g.koy(m + i, 70 + j, "a");
+  for (let i = 0; i < 8; i++) { const a = (Math.PI / 4) * i + Math.PI / 8; g.koy(Math.round(m + 12 * Math.cos(a)), Math.round(70 + 12 * Math.sin(a)), "T"); }
+  g.kutu(m - 7, 70, m + 7, 70, "K"); g.kutu(m, 63, m, 77, "K");
+  for (let i = -5; i <= 5; i++) { g.koy(m + i, 70 + i, "K"); g.koy(m + i, 70 - i, "K"); }
+  daire(m, 70, 3, "K"); daire(m, 70, 2, "Y"); g.koy(m - 1, 69, "y");
+  g.kutu(m + 14, 62, m + 16, 65, "T"); g.kutu(m + 14, 75, m + 16, 78, "T");
+  // sütunlar
+  [11, 32, 73, 94].forEach((x) => {
+    g.kutu(x - 1, 50, x + 8, 52, "b"); g.kutu(x - 1, 52, x + 8, 52, "O");
+    g.kutu(x, 53, x + 7, 82, "b"); g.kutu(x, 53, x, 82, "W"); g.kutu(x + 3, 53, x + 3, 82, "o"); g.kutu(x + 6, 53, x + 7, 82, "o"); g.kutu(x + 7, 53, x + 7, 82, "O");
+    g.kutu(x - 1, 82, x + 8, 84, "b"); g.kutu(x - 1, 84, x + 8, 84, "O");
+  });
+  // basamaklar
+  g.kutu(7, 85, 105, 87, "a"); g.kutu(7, 87, 105, 87, "S"); g.kutu(4, 88, 108, Y, "A"); g.kutu(4, 88, 108, 88, "a");
+  return g.disCizgi("K");
+}
+
+// Yolun sonundaki kupa: taş kaide üstünde, 53 satır yüksekliğinde.
+function kupa() {
+  const g = new Izgara(36, 92), m = 17, Y = 91;
+  // kulplar
+  [[4, 9], [26, 31]].forEach(([a, b]) => { g.kutu(a, 43, b, 53, "Y"); g.kutu(a + 2, 45, b - 2, 51, "."); });
+  g.kutu(30, 44, 31, 52, "O"); g.koy(4, 53, "."); g.koy(31, 53, "."); g.koy(4, 43, "."); g.koy(31, 43, ".");
+  // hazne: aşağı doğru daralır
+  for (let y = 40; y <= 58; y++) {
+    const h = y < 51 ? 9 : 9 - Math.round((y - 50) * 0.85);
+    g.kutu(m - h, y, m + 1 + h, y, "Y"); g.kutu(m - h + 1, y, m - h + 2, y, "y"); g.kutu(m - 1 + h, y, m + 1 + h, y, "O");
+  }
+  g.kutu(7, 40, 28, 41, "y"); g.kutu(26, 40, 28, 41, "Y");
+  g.damga(m - 1, 44, [".KK.", "KKK.", ".KK.", ".KK.", ".KK.", "KKKK"]);
+  // boyun ve ayak
+  g.kutu(16, 59, 19, 62, "Y"); g.kutu(19, 59, 19, 62, "O"); g.kutu(12, 63, 23, 65, "Y"); g.kutu(12, 63, 14, 63, "y"); g.kutu(12, 65, 23, 65, "O");
+  // kaide ve üstündeki mavi çiçekli levha
+  g.kutu(6, 67, 29, 70, "a"); g.kutu(6, 70, 29, 70, "S");
+  g.kutu(8, 71, 27, 86, "A"); g.kutu(8, 71, 9, 86, "a"); g.kutu(26, 71, 27, 86, "S");
+  g.kutu(12, 74, 23, 82, "K"); g.kutu(13, 75, 22, 81, "b"); g.damga(16, 77, CICEK3);
+  g.kutu(4, 87, 31, Y, "A"); g.kutu(4, 87, 31, 87, "a"); g.kutu(4, Y, 31, Y, "S");
   return g.disCizgi("K");
 }
 

@@ -6,9 +6,9 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `deneme.html
 ## Ne yapıldı?
 
 - **Ördek (adı Bitty):** yürüme, göz kırpma, kanat sallama, laptop açma. Ok tuşları, dokunma ve tıklamayla çalışır.
-- **Dünya:** TermiMind atölyesi, gorev-botu postanesi, Hava tepesi. Görüntü ördeği yumuşakça izler.
+- **Dünya:** TermiMind atölyesi, gorev-botu postanesi, Hava tepesi, Kernel Bank ve yolun sonunda kupa. Görüntü ördeği yumuşakça izler.
 - **Hava:** tepeye tıklayınca güneş, yağmur, kar. Güneş denizin arkasından doğar; tulum, rüzgârölçer ve bulutlar aynı rüzgârla hareket eder.
-- **"İçeri bak" düğmesi:** ördek bir yerin önüne gelince çıkar, projenin yazısını piksel çerçeveli pencerede açar. Yazılar `deneme.html` içinde tek yerdedir, sahnenin altında da okunur.
+- **"İçeri bak" düğmesi:** ördek bir yerin önüne gelince çıkar, projenin yazısını piksel çerçeveli pencerede açar. Kupaya tıklayınca da aynı pencere açılır. Yazılar `deneme.html` içinde tek yerdedir, sahnenin altında da okunur.
 - **Erişim:** mobil, klavye, hareket azaltma ayarı ve "Hareketi durdur" düğmesi.
 
 ## Hangi dosya ne işe yarıyor?
@@ -20,7 +20,7 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `deneme.html
 | `hava.js` | Hava, güneş ve rüzgâr. Rüzgârın gücü baştaki `RUZGAR` satırında |
 | `piksel/palet.js` | Bütün çizim renkleri ve çizim araçları |
 | `piksel/dunya.js` | Çiçekler, atölye, bulut, deniz, çimen |
-| `piksel/yerler.js` | Postane ve Hava tepesi |
+| `piksel/yerler.js` | Postane, Hava tepesi, Kernel Bank ve kupa |
 | `piksel/gok.js` | Güneş, bulut, rüzgâr tulumu, rüzgârölçer çizimleri |
 | `piksel/ordek.js` | Duran ördek ve duruşları |
 | `piksel/yuruyus.js` | Yürüyüşün 8 karesi. Görselden birebir, elle değiştirme |
@@ -76,8 +76,8 @@ Sıra öneridir.
 
 1. Ördeğe tıklayınca açılan eski bilgisayar tarzı menü: Projelerim, Hakkımda, GitHub, İletişim (klavyeyle de çalışır)
 2. Şifre denemesi: yazılan şifre önce 0 ve 1'lere, sonra çiçeklere dönüşür. Hazır sahte örnek ve "gerçek şifreni yazma" notu olur. Yazılan hiçbir şey kaydedilmez, tarayıcıdan çıkmaz.
-3. Teknolojiler (tohum paketleri), başarı (ALTAYSEC DataHunter, takımca 1.lik), hakkımda ve iletişim
+3. Teknolojiler (tohum paketleri), hakkımda ve iletişim
 4. Deneme sayfasını gerçek ana sayfaya (`index.html`) dönüştürmek, son erişilebilirlik kontrolü
 5. Vercel'de yayın. Notlar, `araclar/` ve `eski-yildiz/` yayına girmesin.
 
-**Sümeyra'dan gerekenler:** gorev-botu'nun bağlantısı, yarışmanın tarihi ve takım adı, yayınlanacak e-posta, LinkedIn bağlantısı.
+**Sümeyra'dan gerekenler:** gorev-botu'nun bağlantısı, yayınlanacak e-posta, LinkedIn bağlantısı.

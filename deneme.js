@@ -17,7 +17,7 @@ const yuruyusCizimi = (kare, sag) => cizim("yuru " + kare + sag, () => yuruyen(k
 // --- Sahne ---
 const UFUK_HIZ = 0.15, DENIZ_HIZ = 0.4; // uzak katmanların kayma hızı, çimene göre
 const KARE_MS = 80, ADIM = 3; // yürüyüş: her 80 ms'de bir kare ve aynı anda tam 3 piksel
-const tuval = sec("#sahne"), dugmeOrdek = sec("#ordek"), balon = sec("#balon"), dugmeTepe = sec("#tepe"), dugmeIceri = sec("#iceri"), pencere = sec("#pencere");
+const tuval = sec("#sahne"), dugmeOrdek = sec("#ordek"), balon = sec("#balon"), dugmeTepe = sec("#tepe"), dugmeIceri = sec("#iceri"), dugmeKupa = sec("#kupa"), pencere = sec("#pencere");
 let sahne, x = 14, sag = false, hedef = null, tus = 0, kare = 0, yuruMs = 0, anMs = 0;
 let durus = "dur", basla = 0, sonIs = 0, balonSon = 0, kam = 0;
 
@@ -26,11 +26,12 @@ const YERLER = [
   { ad: "TermiMind atölyesi", proje: "termimind", x: 70, en: 116, kapi: [137, 161], ciz: atolye },
   { ad: "gorev-botu postanesi", proje: "gorev-botu", x: 320, en: 120, kapi: [384, 406], ciz: postane },
   { ad: "Hava tepesi", proje: "hava", x: 570, en: TEPE_EN, kapi: [640, 664] },
+  { ad: "Kernel Bank", proje: "kernel-bank", x: 790, en: 112, kapi: [832, 860], ciz: banka },
 ];
-const TEPE = YERLER[2], DUNYA_EN = 830;
+const TEPE = YERLER[2], KUPA = { x: 948, en: 36, boy: 53 }, DUNYA_EN = 1030;
 // Sabit çiçekler. Arka sıra ördeğin gövdesinin hizasında biter, ön sıra ayaklarının altında başlar.
-const ARKA_SIRA = [[LALE, 3], [PAPATYA, 46], [MAVI_CICEK, 206], [LALE, 238], [BALCICEK, 262], [PAPATYA, 298], [BALCICEK, 456], [MAVI_CICEK, 484], [LALE, 518], [PAPATYA, 548], [LALE, 746], [MAVI_CICEK, 778], [BALCICEK, 812]];
-const ON_SIRA = [[BALCICEK, 12], [MAVI_CICEK, 58], [LALE, 104], [PAPATYA, 184], [MAVI_CICEK, 222], [LALE, 280], [BALCICEK, 336], [PAPATYA, 428], [LALE, 470], [MAVI_CICEK, 530], [BALCICEK, 590], [LALE, 700], [PAPATYA, 762], [MAVI_CICEK, 800]];
+const ARKA_SIRA = [[LALE, 3], [PAPATYA, 46], [MAVI_CICEK, 206], [LALE, 238], [BALCICEK, 262], [PAPATYA, 298], [BALCICEK, 456], [MAVI_CICEK, 484], [LALE, 518], [PAPATYA, 548], [LALE, 746], [MAVI_CICEK, 772], [BALCICEK, 912], [PAPATYA, 932], [LALE, 992], [MAVI_CICEK, 1010]];
+const ON_SIRA = [[BALCICEK, 12], [MAVI_CICEK, 58], [LALE, 104], [PAPATYA, 184], [MAVI_CICEK, 222], [LALE, 280], [BALCICEK, 336], [PAPATYA, 428], [LALE, 470], [MAVI_CICEK, 530], [BALCICEK, 590], [LALE, 700], [PAPATYA, 762], [MAVI_CICEK, 800], [BALCICEK, 890], [LALE, 926], [PAPATYA, 1000]];
 
 // Yazıların sahnede kapladığı yerler, sahne pikseli olarak.
 function yaziAlanlari(kat) {
@@ -58,10 +59,13 @@ function sahneKur() {
   ON_SIRA.forEach(([c, a], i) => yer.damga(a, zemin + 29 + (i % 3) - c.length, c));
   YERLER.forEach((y) => y.ciz && yer.bas(y.x, zemin - 85, y.ciz()));
 
+  yer.bas(KUPA.x, zemin - 85, kupa());
+
   hedef = null;
   sahne = { w, W, h, kat, zemin, enKam, y: zemin + 14 - 38, ufuk: hazirla(ufuk), deniz: hazirla(deniz(w + Math.ceil(enKam * DENIZ_HIZ), h, zemin)), yer: hazirla(yer) };
   dugmeOrdek.style.width = dugmeOrdek.style.height = 40 * kat + "px"; dugmeOrdek.style.top = sahne.y * kat + "px";
   Object.assign(dugmeTepe.style, { width: TEPE_EN * kat + "px", height: 85 * kat + "px", top: (zemin - 85) * kat + "px" });
+  Object.assign(dugmeKupa.style, { width: KUPA.en * kat + "px", height: KUPA.boy * kat + "px", top: (zemin + 7 - KUPA.boy) * kat + "px" });
   dugmeIceri.style.top = (zemin + 17) * kat + "px";
   x = Math.max(0, Math.min(enSag(), x));
   kam = kamHedef();
@@ -100,6 +104,8 @@ function sahneCiz() {
   dugmeOrdek.style.left = (x - K) * sahne.kat + "px";
   dugmeTepe.style.left = (TEPE.x - K) * sahne.kat + "px";
   dugmeTepe.hidden = !tepeGorunur(); // ekranda değilken klavyeyle de seçilmesin
+  dugmeKupa.style.left = (KUPA.x - K) * sahne.kat + "px";
+  dugmeKupa.hidden = KUPA.x - K > sahne.w - 18 || KUPA.x + KUPA.en - K < 18;
   iceriGuncelle(K);
   if (balon.textContent) balonYerlestir();
 }
@@ -112,14 +118,16 @@ function iceriGuncelle(K) {
   dugmeIceri.style.left = ((y.kapi[0] + y.kapi[1]) / 2 - K) * sahne.kat + "px";
 }
 // Pencere, sayfadaki proje yazısının kopyasını gösterir. Esc'i ve klavye odağını <dialog> kendisi yönetir.
-dugmeIceri.addEventListener("click", () => {
-  const yazi = sec("#proje-" + dugmeIceri.dataset.proje);
+function pencereAc(proje) {
+  const yazi = sec("#proje-" + proje);
   sec("#pencere-baslik").textContent = yazi.querySelector("h2").textContent;
   sec("#pencere-yazi").replaceChildren(yazi.querySelector(".proje-yazi").cloneNode(true));
   hedef = null; tus = 0; balonKapat(); // ördek kapının önünde beklesin
   pencere.showModal();
   sec(".pencere-ic").scrollTop = 0;
-});
+}
+dugmeIceri.addEventListener("click", () => pencereAc(dugmeIceri.dataset.proje));
+dugmeKupa.addEventListener("click", () => pencereAc("datahunter"));
 sec("#kapat").addEventListener("click", () => pencere.close());
 pencere.addEventListener("click", (e) => { if (e.target === pencere) pencere.close(); }); // pencerenin dışına dokunma
 function durusSec(d) { durus = d; basla = an; }

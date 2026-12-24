@@ -9,8 +9,9 @@
 </head>
 <body>
   <header class="sahne">
-    <canvas id="sahne" role="img" aria-label="Deniz kıyısında uzun bir çimenlik. Sırayla TermiMind atölyesi, gorev-botu postanesi ve Hava tepesi var. Mavi gözlüklü, şallı sarı ördek Bitty aralarında yürüyor."></canvas>
+    <canvas id="sahne" role="img" aria-label="Deniz kıyısında uzun bir çimenlik. Sırayla TermiMind atölyesi, gorev-botu postanesi, Hava tepesi ve Kernel Bank var; yolun sonunda bir kupa duruyor. Mavi gözlüklü, şallı sarı ördek Bitty aralarında yürüyor."></canvas>
     <button type="button" id="tepe"></button>
+    <button type="button" id="kupa" aria-haspopup="dialog" aria-label="Kupa: DataHunter OSINT/CTF Yarışması"></button>
     <p id="hava" class="gizli" role="status"></p>
     <button type="button" id="ordek" aria-label="Bitty ile konuş"></button>
     <button type="button" id="iceri" aria-haspopup="dialog" hidden>İçeri bak</button>
@@ -24,15 +25,17 @@
 
   <!-- Proje yazılarının tek kaynağı burası; "İçeri bak" penceresi de bu metinleri gösterir. -->
   <main>
-    <section class="projeler" aria-label="Projeler">
+    <section class="projeler" aria-label="Projeler ve yarışma">
       <article id="proje-termimind">
         <h2>TermiMind</h2>
         <div class="proje-yazi">
           <p>Terminal hatalarını Türkçe açıklayan, bilgisayarında yerel çalışan asistan. Şifreleri modele gitmeden önce gizler, tehlikeli komutları yakalar. Hacktoberfest Elazığ 2026’da Nisanur Eltekin ile tek gecede geliştirdik.</p>
           <p>Benim kısmım: bağlam toplama, maskeleme, güvenlik kontrolü ve testler.</p>
           <p class="teknoloji">Python, Ollama, Gemma 4, pytest</p>
-          <p>Kod: <a href="https://github.com/nisaeltekin/TermiMind">https://github.com/nisaeltekin/TermiMind</a></p>
-          <p>Nisanur: <a href="https://github.com/nisaeltekin">https://github.com/nisaeltekin</a></p>
+          <p class="baglar">
+            <a href="https://github.com/nisaeltekin/TermiMind" target="_blank" rel="noopener">Kodu GitHub’da gör<span class="gizli">, TermiMind (yeni sekmede açılır)</span></a>
+            <a href="https://github.com/nisaeltekin" target="_blank" rel="noopener">Nisanur’un GitHub’ı<span class="gizli"> (yeni sekmede açılır)</span></a>
+          </p>
         </div>
       </article>
       <article id="proje-gorev-botu">
@@ -47,7 +50,21 @@
         <div class="proje-yazi">
           <p>Havaya göre arka planı canlanan, ne giyeceğini öneren Android uygulaması. 15 güne kadar tahmin ve 10 üzerinden spor puanı verir. KAMP+ Bilişim Kampı’nda geliştirdim.</p>
           <p class="teknoloji">Kotlin, Jetpack Compose, Open-Meteo</p>
-          <p>Kod: <a href="https://github.com/Sumeyraadiyaman/hava-kampplus-app">https://github.com/Sumeyraadiyaman/hava-kampplus-app</a></p>
+          <p class="baglar"><a href="https://github.com/Sumeyraadiyaman/hava-kampplus-app" target="_blank" rel="noopener">Kodu GitHub’da gör<span class="gizli">, Hava (yeni sekmede açılır)</span></a></p>
+        </div>
+      </article>
+      <article id="proje-kernel-bank">
+        <h2>Kernel Bank</h2>
+        <div class="proje-yazi">
+          <p>Banka personeli için müşteri, hesap ve para işlemlerini yöneten masaüstü uygulaması. Ürün önerisine kurallar karar verir, yerel yapay zekâ yalnızca bu kurallara uyan ürünleri yorumlar. Nesne Tabanlı Programlama dersi dönem projem.</p>
+          <p class="teknoloji">C#, .NET 10, DevExpress, Entity Framework Core, SQL Server</p>
+          <p class="baglar"><a href="https://github.com/Sumeyraadiyaman/BankaOtomasyonu" target="_blank" rel="noopener">Kodu GitHub’da gör<span class="gizli">, Kernel Bank (yeni sekmede açılır)</span></a></p>
+        </div>
+      </article>
+      <article id="proje-datahunter">
+        <h2>DataHunter OSINT/CTF Yarışması</h2>
+        <div class="proje-yazi">
+          <p>Okul kulübünün düzenlediği yarışmada takım arkadaşımla birinci olduk. 10 Mayıs 2026.</p>
         </div>
       </article>
     </section>

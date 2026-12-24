@@ -67,6 +67,7 @@ button:hover { background: #fff; }
 #sahne { cursor: pointer; }
 /* Tepe düğmesi klavye içindir; fareyle tıklamayı tepenin şeklini bilen tuval yakalar. */
 #tepe { position: absolute; margin: 0; padding: 0; border: 0; background: none; pointer-events: none; }
+#kupa { position: absolute; margin: 0; padding: 0; border: 0; background: none; }
 #iceri { position: absolute; margin: 0; padding: 0 14px; min-height: 44px; transform: translateX(-50%); white-space: nowrap; }
 .gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #balon {
@@ -89,8 +90,22 @@ button:hover { background: #fff; }
 .projeler { display: grid; gap: 64px; padding-inline: var(--kenar); }
 .projeler article { display: grid; grid-template-columns: 18rem minmax(0, 36rem); gap: 12px 32px; }
 .proje-yazi p + p { margin-top: 0.75rem; }
-.proje-yazi a { color: inherit; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
-.proje-yazi a:hover { text-decoration-thickness: 3px; }
+/* Bağlantı düğmeleri: dört kenarın gölgesi, köşeleri eksik piksel çerçeveyi oluşturur. */
+.baglar { display: flex; flex-wrap: wrap; gap: 20px; padding: 8px 4px 4px; }
+.baglar a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 4px 14px;
+  background: var(--gok);
+  box-shadow: 0 -4px var(--murekkep), 0 4px var(--murekkep), -4px 0 var(--murekkep), 4px 0 var(--murekkep);
+  color: inherit;
+  font: 600 1rem/1.2 "Instrument Sans", system-ui, sans-serif;
+  text-decoration: none;
+}
+.baglar a:hover { background: #fff; }
+.baglar a:focus-visible { outline-offset: 6px; }
 .teknoloji { font-weight: 600; }
 
 /* "İçeri bak" penceresi: köşeleri 4 piksellik basamaklarla kesilir. Dıştaki koyu kutu çerçevedir. */
