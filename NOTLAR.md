@@ -22,6 +22,7 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `index.html`
 | `js-yok.css` | JavaScript kapalıyken yazıları düz sayfa olarak gösterir |
 | `sahne.js` | Sahne, ördeğin hareketi, görüntünün takibi, düğmeler |
 | `raf.js`, `piksel/raf.js` | Rafların tıklama ve hareketleri; raf, kart ve kartpostal çizimleri |
+| `kopyala.js` | E-posta düğmesine basınca adresi panoya da kopyalar |
 | `raf-bitty.js` | Bitty'nin raflardaki yürüyüşü ve tepkileri. Balon yazıları baştaki `TEPKILER` listesinde |
 | `hava.js` | Hava, güneş ve rüzgâr. Rüzgârın gücü baştaki `RUZGAR` satırında |
 | `maskele.js` | Şifre gösteriminin kuralları: neyin gizleneceği, hangi komutun tehlikeli olduğu |
@@ -94,6 +95,6 @@ Sıra öneridir.
 
 1. Teknolojiler (tohum paketleri)
 2. Yayından önce `node araclar/yayin-kontrol.mjs`: CV yoksa ya da içinde telefon numarası varsa uyarır. Uyarı varken yayınlanmaz.
-3. Site yayında: https://sumeyra-adiyaman.vercel.app. Adres değişirse `index.html` içindeki canonical, og:url, og:image ve twitter:image da değişmeli.
+3. Site yayında: https://sumeyraadiyaman.com. Adres değişirse `index.html` içindeki canonical, og:url, og:image ve twitter:image da değişmeli.
 
 **Sümeyra'dan gerekenler:** Görev Botu'nun bağlantısı.

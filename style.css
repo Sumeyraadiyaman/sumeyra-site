@@ -200,7 +200,9 @@ h2 + .aciklama { margin-top: 8px; }
 .kart-arka .eposta { font-size: 1rem; }
 .kart-arka { display: grid; gap: 14px; align-self: stretch; align-content: start; padding-left: 24px; border-left: 4px solid var(--tahta-acik); }
 .kart-arka canvas { justify-self: end; }
-.kart-arka .baglar { flex-direction: column; gap: 16px; }
+.kart-arka .baglar { position: relative; flex-direction: column; gap: 16px; }
+/* "Adres kopyalandı": E-posta düğmesinin boş sağ yanında durur, düzende yer kaplamaz (kopyala.js) */
+.kopyalandi { position: absolute; top: 8px; right: 18px; line-height: 44px; font-size: 0.9375rem; white-space: nowrap; pointer-events: none; }
 /* Yer varsa adres pulun hizasına çıkar. */
 @media (min-width: 1340px), (min-width: 680px) and (max-width: 1000px) {
   .kart-arka { grid-template-columns: minmax(0, 1fr) auto; padding-left: 18px; }
