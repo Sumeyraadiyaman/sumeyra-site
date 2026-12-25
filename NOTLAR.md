@@ -9,7 +9,7 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `index.html`
 - **Dünya:** TermiMind atölyesi, gorev-botu postanesi, Hava tepesi, Kernel Bank ve yolun sonunda kupa. Görüntü ördeği yumuşakça izler.
 - **Hava:** tepeye tıklayınca güneş, yağmur, kar. Güneş denizin arkasından doğar; tulum, rüzgârölçer ve bulutlar aynı rüzgârla hareket eder.
 - **Bitty'nin menüsü:** Bitty'ye tıklayınca açılır: Projelerim, Hakkımda, GitHub, İletişim. Projeyi seçince Bitty oraya koşar, varınca pencere açılır. Aynı yazılara sayfanın üstündeki bağlantılarla da inilir.
-- **Bitty'nin rafları:** çimenin altındaki oda. Projeler, ders projeleri ve kupa raflarda birer nesne; tıklayınca yazısı pencerede açılır. Hakkımda öğrenci kartı, İletişim kartpostaldır. Bitty kupanın rafında oturur.
+- **Bitty'nin rafları:** çimenin altındaki oda. Projeler, ders projeleri ve kupa raflarda birer nesne; tıklayınca yazısı pencerede açılır. Hakkımda öğrenci kartı, İletişim kartpostaldır. Bitty raflarda gezer: fareyle ya da klavyeyle gelinen nesnenin yanına yürür, başka rafa bulutla geçer, nesneye göre tepki verir.
 - **Şifre gösterimi:** yalnızca TermiMind penceresinde. Gizli değer 0 ve 1'lere, sonra hep 5 çiçeğe dönüşür. Yazılan hiçbir şey kaydedilmez, tarayıcıdan çıkmaz.
 - **"İçeri bak" düğmesi:** ördek bir yerin önüne gelince çıkar, projenin yazısını piksel çerçeveli pencerede açar. Kupaya tıklayınca da aynı pencere açılır. Yazılar `index.html` içinde tek yerdedir (`.yazilar`); JavaScript kapalıysa sayfada düz yazı olarak görünür.
 - **Erişim:** mobil, klavye, hareket azaltma ayarı ve "Hareketi durdur" düğmesi.
@@ -22,6 +22,7 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `index.html`
 | `js-yok.css` | JavaScript kapalıyken yazıları düz sayfa olarak gösterir |
 | `sahne.js` | Sahne, ördeğin hareketi, görüntünün takibi, düğmeler |
 | `raf.js`, `piksel/raf.js` | Rafların tıklama ve hareketleri; raf, kart ve kartpostal çizimleri |
+| `raf-bitty.js` | Bitty'nin raflardaki yürüyüşü ve tepkileri. Balon yazıları baştaki `TEPKILER` listesinde |
 | `hava.js` | Hava, güneş ve rüzgâr. Rüzgârın gücü baştaki `RUZGAR` satırında |
 | `maskele.js` | Şifre gösteriminin kuralları: neyin gizleneceği, hangi komutun tehlikeli olduğu |
 | `testler/maskele.test.mjs` | Kuralların testleri. Çalıştırmak için: `node --test testler/maskele.test.mjs` |
@@ -69,6 +70,8 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `index.html`
 | Yürüyüş | 8 kare, kare başına 55 ms ve aynı anda tam 3 piksel (`YURU_MS`) |
 | Koşu: tuş 1 saniyeden uzun basılıyken ve menüden giderken | aynı kareler, kare başına 40 ms ve 3 piksel (`KOSU_MS`) |
 | Menüden uzağa gidiş | koşu, geçen bulut, son 8 adım; en fazla 3 saniye (`BULUT`) |
+| Raflarda yürüyüş | kare başına 32 ms ve tam 3 piksel (`RAF_ADIM_MS`) |
+| Raflar arası bulut | 4 kare, 130 ms (`POF_MS`) |
 | Çiçek açılması | 9 kare, 80 ms, son karede durur |
 | Güneş ışınları | 2 kare, 700 ms |
 | Rüzgâr tulumu, 4 kare | güneşte 316, yağmurda 140, karda 412 ms |

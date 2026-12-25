@@ -30,9 +30,3 @@ toprakKur(); addEventListener("resize", toprakKur);
   };
   dugme.addEventListener("pointerenter", ac); dugme.addEventListener("focus", ac);
 }
-
-// Rafta oturan Bitty arada göz kırpar.
-{
-  const c = sec(".oturan"), ciz = (kirp) => oturanBitty(kirp).ciz(c);
-  setInterval(() => { if (!durdu && !document.hidden) { ciz(true); setTimeout(ciz, 180, false); } }, 4200);
-}

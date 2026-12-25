@@ -76,7 +76,7 @@ button:hover { background: #fff; }
 #kupa { position: absolute; margin: 0; padding: 0; border: 0; background: none; }
 #iceri { position: absolute; margin: 0; padding: 0 14px; min-height: 44px; transform: translateX(-50%); white-space: nowrap; }
 .gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-#balon {
+#balon, .raf-balon {
   position: absolute;
   width: max-content;
   max-width: min(20rem, calc(100vw - 32px));
@@ -86,14 +86,15 @@ button:hover { background: #fff; }
   font: 24px/1.25 "Sumeyra Piksel", system-ui, sans-serif;
   pointer-events: none;
 }
-#balon:empty { visibility: hidden; }
+#balon:empty, .raf-balon:empty { visibility: hidden; }
 /* Balonun ucu: iki basamaklı piksel ok */
-#balon::before, #balon::after { content: ""; position: absolute; left: var(--uc, 50%); }
-#balon::before { top: 100%; width: 20px; height: 8px; margin-left: -10px; background: var(--murekkep); box-shadow: 0 4px 0 -4px var(--murekkep); }
-#balon::after { top: calc(100% - 4px); width: 12px; height: 8px; margin-left: -6px; background: var(--krem); }
+#balon::before, #balon::after, .raf-balon::before, .raf-balon::after { content: ""; position: absolute; left: var(--uc, 50%); }
+#balon::before, .raf-balon::before { top: 100%; width: 20px; height: 8px; margin-left: -10px; background: var(--murekkep); box-shadow: 0 4px 0 -4px var(--murekkep); }
+#balon::after, .raf-balon::after { top: calc(100% - 4px); width: 12px; height: 8px; margin-left: -6px; background: var(--krem); }
 
 /* Bitty'nin odası. Buradaki çizimlerin hepsi --kat büyüklüğünde piksellerle görünür. */
 main {
+  position: relative;
   --kat: 3;
   --tahta-boy: 40px; /* raf tahtasının yüksekliği */
   --tahta: #c9ab74;
@@ -117,6 +118,7 @@ main section { position: relative; scroll-margin-top: 32px; min-width: 0; }
 .raf { --en: 4; --boy: 38; --kat: 2; display: grid; grid-template-columns: repeat(var(--en), minmax(0, 1fr)); margin: 24px 0 0; padding: 0; list-style: none; }
 .raf.buyuk { --boy: 47; --kat: 3; }
 h2 + .aciklama { margin-top: 8px; }
+.aciklama + .raf { margin-top: 54px; } /* Bitty'nin balonu yazıyı örtmesin */
 #yarisma .raf { --en: 1; }
 .raf li { position: relative; display: grid; }
 .nesne { display: grid; grid-template-rows: calc(var(--boy) * var(--kat) * 1px) 1fr; justify-items: center; align-items: end; margin: 0; padding: 0; border: 0; background: none; }
@@ -146,12 +148,15 @@ h2 + .aciklama { margin-top: 8px; }
 .duruk .nesne canvas { animation: none; }
 @media (prefers-reduced-motion: reduce) { .nesne canvas { animation: none !important; } }
 
-/* Bitty kupanın rafında oturur, ayakları tahtanın önüne sarkar (gövdesi 35 satır). */
+/* Kupa solda durur, sağında Bitty'ye yer kalır. */
 #yarisma { --kat: 2; max-width: 22rem; }
 #yarisma .nesne { justify-items: start; }
 #yarisma .nesne canvas { left: 20px; }
 #yarisma .ad { justify-items: start; padding-left: 20px; }
-.oturan { position: absolute; right: 12px; bottom: calc(var(--tahta-boy) - 11px * var(--kat)); pointer-events: none; }
+/* Raflarda gezen Bitty ve kısa balonu (raf-bitty.js) */
+.raf-bitty { position: absolute; z-index: 2; pointer-events: none; }
+.ucuyor canvas { visibility: hidden; } /* kuş uçarken raftaki yeri boş kalır */
+.raf-balon { z-index: 3; padding: 1px 10px; white-space: nowrap; }
 
 /* Uzun metinler yalnızca pencerede açılır; JavaScript kapalıysa js-yok.css hepsini gösterir. */
 .yazilar { display: none; }
@@ -298,7 +303,7 @@ h2 + .aciklama { margin-top: 8px; }
 @media (max-width: 1240px) {
   .yan-yana { --tahta-boy: 58px; gap: 64px 40px; } /* uzun adlar iki satıra iner */
 }
-@media (max-width: 1100px) { .raf.buyuk { --kat: 2; } }
+@media (max-width: 1100px) { .raf.buyuk { --kat: 2; margin-top: 54px; } }
 @media (max-width: 1000px) {
   .yan-yana { --tahta-boy: 40px; grid-template-columns: minmax(0, 1fr); }
 }
@@ -306,7 +311,8 @@ h2 + .aciklama { margin-top: 8px; }
   h1 { font-size: 48px; }
   #pencere h2 { font-size: 24px; }
   main { gap: 56px; padding-bottom: 64px; }
-  .raf { --en: 2; row-gap: 32px; }
+  .raf, .aciklama + .raf { --en: 2; row-gap: 32px; margin-top: 54px; }
+  #yarisma .raf { margin-top: 0; }
   .raf li:nth-child(odd) .ad { border-left: 3px solid var(--murekkep); }
   .raf li:nth-child(even) .ad { width: 100%; border-right: 3px solid var(--murekkep); }
 }
@@ -320,6 +326,14 @@ h2 + .aciklama { margin-top: 8px; }
   .ust { gap: 0 12px; }
 }
 @media (max-width: 380px) {
+  /* Ortada Bitty'ye yer açılsın */
+  .raf li:nth-child(odd):not(:last-child) canvas { left: -3px; }
+  .raf li:nth-child(even) canvas { left: 3px; }
   .ust { gap: 0 10px; }
   .ust a { font-size: 0.9375rem; }
+}
+
+@media (max-width: 345px) {
+  .raf li:nth-child(odd):not(:last-child) canvas { left: -12px; }
+  .raf li:nth-child(even) canvas { left: 12px; }
 }

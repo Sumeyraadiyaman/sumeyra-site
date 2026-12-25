@@ -1,4 +1,4 @@
-// Bitty'nin odası: raflardaki nesneler, oturan Bitty, öğrenci kartı ve kartpostal çizimleri.
+// Bitty'nin odası: raflardaki nesneler, Bitty'nin raftaki tepkileri, öğrenci kartı ve kartpostal çizimleri.
 
 const daire = (g, mx, my, r, c) => { for (let y = -r; y <= r; y++) for (let x = -r; x <= r; x++) if (x * x + y * y <= r * r + r * 0.6) g.koy(mx + x, my + y, c); };
 const kose = (g, x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].forEach(([x, y]) => g.koy(x, y, ".")); // köşeleri yumuşatır
@@ -105,8 +105,8 @@ function robot() {
   return g;
 }
 
-// Flappy Bird: pembe kuş
-function kus() {
+// Flappy Bird: pembe kuş. kanatYukari: uçarken kanadın ikinci karesi
+function kus(kanatYukari) {
   const g = new Izgara(34, 28);
   daire(g, 16, 13, 11, "q"); g.kutu(3, 9, 8, 13, "q"); g.kutu(1, 7, 5, 10, "Q"); g.kutu(1, 11, 5, 13, "q");
   for (let y = 17; y <= 24; y++) for (let x = 5; x <= 27; x++) if (g.al(x, y) === "q") g.koy(x, y, y > 20 ? "Q" : "q");
@@ -115,19 +115,35 @@ function kus() {
   g.kutu(12, 25, 13, 26, "t"); g.kutu(18, 25, 19, 26, "t");
   g.disCizgi("K");
   daire(g, 21, 9, 4, "K"); daire(g, 21, 9, 3, "W"); g.kutu(22, 8, 23, 10, "K");
-  g.damga(4, 12, [".KKKKKKK..", "KpppppppK.", "KppppppppK", ".KpppppqK.", "..KKqqqK..", "....KKK..."]);
+  const k = [".KKKKKKK..", "KpppppppK.", "KppppppppK", ".KpppppqK.", "..KKqqqK..", "....KKK..."];
+  g.damga(4, kanatYukari ? 7 : 12, kanatYukari ? k.reverse() : k);
   return g;
 }
 
 const rafKupasi = () => parca(kupa(false), 0, 39, 36, 28);
 
-// Rafın kenarında oturan Bitty: gövde aynı, ayaklar aşağı sarkar.
-const OTURMA = 35; // bu satırdan aşağısı rafın önünde kalır
-function oturanBitty(kirp) {
-  const g = kirp ? gozKapat(ordekKopya()) : ordekKopya(), o = new Izgara(40, 46);
-  g.kutu(0, 35, 39, 39, "."); g.kutu(12, 35, 28, 35, "K"); o.bas(0, 0, g);
-  [14, 22].forEach((x) => { o.kutu(x, 35, x + 3, 41, "K"); o.kutu(x + 1, 35, x + 2, 41, "t"); o.kutu(x - 2, 41, x + 4, 44, "K"); o.kutu(x - 1, 42, x + 3, 43, "t"); o.koy(x - 1, 43, "i"); o.koy(x + 1, 43, "i"); });
-  return o;
+// Minik şemsiyeyle duran Bitty. kare: 0 kapalı, 1 yarı açık, 2 açık. Bitty 12. satırdan başlar.
+const SEMSIYE_PAY = 12;
+function semsiyeli(kare) {
+  const g = new Izgara(48, 40 + SEMSIYE_PAY), m = 31;
+  if (kare === 0) { g.kutu(m - 1, 6, m + 1, 14, "V"); g.kutu(m + 1, 6, m + 1, 14, "v"); }
+  else (kare === 1 ? [2, 4, 6, 7, 8, 8] : [3, 7, 10, 12, 13, 13]).forEach((yari, y) => {
+    for (let k = -yari; k <= yari; k++) if (y < 5 || Math.abs(k) % 5 !== 2) g.koy(m + k, y + 3, Math.abs(k) < yari / 3 ? "b" : k > 0 ? "v" : "V");
+  });
+  g.koy(m, 2, "V"); g.disCizgi("K");
+  g.kutu(m, kare ? 9 : 15, m, 25, "K");
+  g.bas(0, SEMSIYE_PAY, kanat(0));
+  return g;
+}
+const PARA = ["..KKK..", ".KYYyK.", "KYYOYyK", "KYYOYYK", "KYYOYYK", ".KYYYK.", "..KKK.."];
+const PARA_YAN = ["...K...", "..KyK..", "..KYK..", "..KYK..", "..KYK..", "..KYK..", "...K..."];
+
+// Bitty'yi örten bulut. boy: 0 küçük, 1 büyük
+function pofBulutu(boy) {
+  const g = new Izgara(48, 44);
+  (boy ? [[13, 28, 10], [24, 16, 11], [35, 28, 10], [24, 31, 11], [14, 17, 7], [35, 17, 7]] : [[17, 31, 6], [28, 27, 7], [35, 33, 5], [24, 34, 6]]).forEach(([x, y, r]) => daire(g, x, y, r, "W"));
+  g.p = g.p.map((r, k) => (r === "W" && [g.al(k % 48, ((k / 48) | 0) + 2)].includes(".") ? "u" : r));
+  return g.disCizgi("s");
 }
 
 // Öğrenci kartındaki vesikalık
@@ -165,4 +181,4 @@ function toprak(w) {
   return g;
 }
 
-const RAF_CIZIMLERI = { terminal, zarf, telefon, kasa, aycicegi, kamera, robot, kus, kupa: rafKupasi, bitty: () => oturanBitty(false), portre, kartResmi, pul };
+const RAF_CIZIMLERI = { terminal, zarf, telefon, kasa, aycicegi, kamera, robot, kus, kupa: rafKupasi, portre, kartResmi, pul };
