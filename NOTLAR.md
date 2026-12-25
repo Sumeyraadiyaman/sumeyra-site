@@ -58,7 +58,7 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `index.html`
 
 **Piksel boyutu**
 - Sahnedeki her şey aynı büyüklükte piksellerle çizilir. Kat, sahneyi üst bağlantılarla birlikte ekrana sığdıran en büyük tam sayıdır (2-6); 1200 px'ten geniş ekranda iki bina görünecek kadar küçülür.
-- Raflarda kat 4, 1240 px'ten dar ekranda 3 (`style.css` içinde `--kat`).
+- Projeler rafında kat 3 (1100 px'ten dar ekranda 2), diğer raflarda 2, kart ve kartpostalda 3 (`style.css` içinde `--kat`).
 - Duran ördek 40×40, yürüyüş karesi 48×48, çiçek açılma karesi 15×22 piksel.
 - Her hareket tam piksel adımlarla olur.
 
