@@ -173,6 +173,14 @@ h2 + .aciklama { margin-top: 8px; }
 .kart dt { display: inline; font-weight: 600; }
 .kart dd { display: inline; margin: 0; }
 .kart-cumle { grid-column: 1 / -1; }
+/* CV dosyası öğrenci kartının yanında, dar ekranda altında durur. index.html'de PDF gelene kadar yorum içindedir. */
+#hakkimda:has(.cv) { grid-template-columns: minmax(0, 1fr) auto; }
+#hakkimda:has(.cv) h2 { grid-column: 1 / -1; }
+@media (min-width: 1241px) { .kartlar:has(.cv) { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+.cv { display: grid; align-self: center; justify-items: center; gap: 14px; margin: 4px; color: inherit; font-weight: 600; font-size: 1rem; text-decoration: none; }
+.cv span { display: flex; align-items: center; min-height: 44px; padding: 4px 12px; background: var(--gok); box-shadow: var(--cerceve); white-space: nowrap; }
+.cv:hover span { background: #fff; }
+.cv:focus-visible { outline-offset: 8px; }
 .proje-yazi p + p.eposta { margin: 0; }
 /* Uçak postası kenarı: kırmızı, beyaz, mavi piksel bloklar */
 .kartpostal {
@@ -318,6 +326,7 @@ h2 + .aciklama { margin-top: 8px; }
 }
 @media (max-width: 480px) {
   .kart { grid-template-columns: minmax(0, 1fr); }
+  #hakkimda:has(.cv) { grid-template-columns: minmax(0, 1fr); }
   .kartpostal { grid-template-columns: minmax(0, 1fr); justify-items: center; }
   .kart-arka { justify-self: stretch; padding: 0; border: 0; }
   .kart-arka canvas { display: none; }

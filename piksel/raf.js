@@ -153,6 +153,19 @@ function portre() {
   return g;
 }
 
+// Üstünde "CV" yazan dosya: köşesi kıvrık bir kâğıt
+function cvDosyasi() {
+  const g = new Izgara(30, 36);
+  g.kutu(1, 1, 28, 34, "W"); g.kutu(27, 9, 28, 34, "a"); g.kutu(1, 33, 28, 34, "a");
+  for (let i = 0; i < 8; i++) { g.kutu(21 + i, 1, 28, 1 + i, "."); }
+  for (let i = 0; i < 8; i++) g.kutu(21, 1 + i, 20 + i, 1 + i, "h");
+  g.disCizgi("K");
+  for (let i = 0; i < 8; i++) g.koy(20, 1 + i, "K"); g.kutu(20, 9, 28, 9, "K");
+  g.damga(5, 12, [".ffff...ff..ff", "ffffff..ff..ff", "ff..ff..ff..ff", "ff......ff..ff", "ff......ff..ff", "ff..ff..ff..ff", "ffffff...ffff.", ".ffff.....ff.."]);
+  g.kutu(5, 23, 23, 23, "A"); g.kutu(5, 26, 23, 26, "A"); g.kutu(5, 29, 16, 29, "A");
+  return g;
+}
+
 // Kartpostalın resmi: deniz, güneş, çimen ve Bitty
 function kartResmi() {
   const g = new Izgara(66, 58), yer = 46;
@@ -181,4 +194,4 @@ function toprak(w) {
   return g;
 }
 
-const RAF_CIZIMLERI = { terminal, zarf, telefon, kasa, aycicegi, kamera, robot, kus, kupa: rafKupasi, portre, kartResmi, pul };
+const RAF_CIZIMLERI = { terminal, zarf, telefon, kasa, aycicegi, kamera, robot, kus, kupa: rafKupasi, portre, cv: cvDosyasi, kartResmi, pul };

@@ -93,4 +93,4 @@ Sıra öneridir.
 1. Teknolojiler (tohum paketleri)
 2. Vercel'de yayın. Adres belli olunca `index.html` içindeki `og:image` tam adres yapılmalı.
 
-**Sümeyra'dan gerekenler:** gorev-botu'nun bağlantısı.
+**Sümeyra'dan gerekenler:** gorev-botu'nun bağlantısı; CV (`sumeyra-adiyaman-cv.pdf`). Çizimi ve "CV’mi indir" düğmesi hazır, `index.html` içinde yorum olarak bekliyor.
