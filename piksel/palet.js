@@ -6,6 +6,8 @@ const RENK = {
   c: "#ffd35c", y: "#ffe99a", t: "#f28c38", i: "#d46a24", p: "#f7a8a0", j: "#8fb4dc", f: "#345f9f",
   // açılan çiçekler: M mavi yaprak, D lale gölgesi
   M: "#7cc0ec", D: "#9e2433",
+  // Flappy Bird kuşu: q pembe, Q gölgesi
+  q: "#ee8fb0", Q: "#cf5f88",
   // çatı, pencere, krem ve gri tonlar
   s: "#8ba6c1", S: "#66829f", h: "#abc2d7", T: "#2f4a63", d: "#27405a",
   b: "#fff6df", F: "#f3f7fb", W: "#ffffff", a: "#d3dde4", A: "#a3b2bd",

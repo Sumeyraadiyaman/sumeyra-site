@@ -83,4 +83,4 @@ function sifreKur(kap) {
   goz.observe(sonuc);
   yenile(false);
 }
-sifreKur(sec("#sifre"));
+

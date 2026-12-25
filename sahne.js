@@ -47,7 +47,7 @@ function yaziAlanlari(kat) {
 
 // Sahne, üst bağlantılarla birlikte ekrana sığar. Piksel boyutu (kat) buna yetecek en büyük tam sayıdır.
 const CATI = 88; // en yüksek çatının zeminden yüksekliği ve biraz boşluk
-const enAzDunya = (en) => (en < 1200 ? 180 : 450); // ekranda en az bu kadar dünya görünür: dar ekrana bir, geniş ekrana iki bina sığar
+const enAzDunya = (en) => (en < 1200 ? 180 : 420); // ekranda en az bu kadar dünya görünür: dar ekrana bir, geniş ekrana iki bina sığar
 const BOS_GOK = 40; // yazı ile çatılar arasında en çok bu kadar gökyüzü kalır
 const cimenBoyu = (kat) => Math.max(32, 17 + Math.ceil(52 / kat)); // "İçeri bak" düğmesi çimene sığar
 function sahneKur() {
@@ -129,8 +129,9 @@ function iceriGuncelle(K) {
 // Pencere, sayfadaki proje yazısının kopyasını gösterir. Esc'i ve klavye odağını <dialog> kendisi yönetir.
 function pencereAc(ad) {
   const yazi = sec("#" + ad);
-  sec("#pencere-baslik").textContent = yazi.querySelector("h2").textContent;
+  sec("#pencere-baslik").textContent = yazi.querySelector("h2, h3").textContent;
   sec("#pencere-yazi").replaceChildren(yazi.querySelector(".proje-yazi").cloneNode(true));
+  cizimleriYap(sec("#pencere-yazi")); // kopyalanan tuvaller boş gelir
   if (ad === "proje-termimind") { // şifre gösteriminin pencereye ait ayrı bir kopyası
     const d = document.createElement("div"); d.className = "sifre"; sec("#pencere-yazi").append(d); sifreKur(d);
   }
@@ -305,7 +306,7 @@ function sayacIlerle() {
 // --- Hareketi durdurma ve zamanlayıcı ---
 const dugme = sec("#hareket");
 function hareketAyarla(v) {
-  durdu = v; birak(); gecis = null; sonIs = an; durusSec("dur"); kam = kamHedef();
+  durdu = v; document.body.classList.toggle("duruk", v); birak(); gecis = null; sonIs = an; durusSec("dur"); kam = kamHedef();
   if (v) havaTamamla(); // güneş, bulut ve rüzgâr da durur
   dugme.textContent = v ? "Hareketi başlat" : "Hareketi durdur";
   sahneCiz();

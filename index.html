@@ -60,72 +60,151 @@
     </div>
   </header>
 
-  <!-- Proje yazılarının tek kaynağı burası; "İçeri bak" penceresi de bu metinleri gösterir. -->
   <main>
-    <section class="projeler" id="projeler" aria-label="Projeler ve yarışma">
-      <article id="proje-termimind">
-        <h2>TermiMind</h2>
-        <div class="proje-yazi">
-          <p>Terminal hatalarını Türkçe açıklayan, bilgisayarında yerel çalışan asistan. Şifreleri modele gitmeden önce gizler, tehlikeli komutları yakalar. Hacktoberfest Elazığ 2026’da Nisanur Eltekin ile tek gecede geliştirdik.</p>
-          <p>Benim kısmım: bağlam toplama, maskeleme, güvenlik kontrolü ve testler.</p>
-          <p class="teknoloji">Python, Ollama, Gemma 4, pytest</p>
-          <p class="baglar">
-            <a href="https://github.com/nisaeltekin/TermiMind" target="_blank" rel="noopener">Kodu GitHub’da gör<span class="gizli">, TermiMind (yeni sekmede açılır)</span></a>
-            <a href="https://github.com/nisaeltekin" target="_blank" rel="noopener">Nisanur’un GitHub’ı<span class="gizli"> (yeni sekmede açılır)</span></a>
-          </p>
-        </div>
-        <div class="sifre" id="sifre"></div>
-      </article>
-      <article id="proje-gorev-botu">
-        <h2>gorev-botu</h2>
-        <div class="proje-yazi">
-          <p>“Yarın 14:00 sunum” yazınca tarihi ve saati anlayıp görevi kaydeden Telegram botu. Hatırlatma yapar, günlük özet gönderir, üst üste çalıştığım günleri sayar.</p>
-          <p class="teknoloji">Python, PostgreSQL, Railway</p>
-        </div>
-      </article>
-      <article id="proje-hava">
-        <h2>Hava</h2>
-        <div class="proje-yazi">
-          <p>Havaya göre arka planı canlanan, ne giyeceğini öneren Android uygulaması. 15 güne kadar tahmin ve 10 üzerinden spor puanı verir. KAMP+ Bilişim Kampı’nda geliştirdim.</p>
-          <p class="teknoloji">Kotlin, Jetpack Compose, Open-Meteo</p>
-          <p class="baglar"><a href="https://github.com/Sumeyraadiyaman/hava-kampplus-app" target="_blank" rel="noopener">Kodu GitHub’da gör<span class="gizli">, Hava (yeni sekmede açılır)</span></a></p>
-        </div>
-      </article>
-      <article id="proje-kernel-bank">
-        <h2>Kernel Bank</h2>
-        <div class="proje-yazi">
-          <p>Banka personeli için müşteri, hesap ve para işlemlerini yöneten masaüstü uygulaması. Ürün önerisine kurallar karar verir, yerel yapay zekâ yalnızca bu kurallara uyan ürünleri yorumlar. Nesne Tabanlı Programlama dersi dönem projem.</p>
-          <p class="teknoloji">C#, .NET 10, DevExpress, Entity Framework Core, SQL Server</p>
-          <p class="baglar"><a href="https://github.com/Sumeyraadiyaman/BankaOtomasyonu" target="_blank" rel="noopener">Kodu GitHub’da gör<span class="gizli">, Kernel Bank (yeni sekmede açılır)</span></a></p>
-        </div>
-      </article>
-      <article id="proje-datahunter">
-        <h2>DataHunter OSINT/CTF Yarışması</h2>
-        <div class="proje-yazi">
-          <p>Okul kulübünün düzenlediği yarışmada takım arkadaşımla birinci olduk. 10 Mayıs 2026.</p>
-        </div>
-      </article>
+    <canvas id="toprak" aria-hidden="true"></canvas>
+
+    <!-- Bitty'nin rafları. Nesneye tıklayınca aşağıdaki .yazilar içindeki metin pencerede açılır.
+         Metinlerin tek kaynağı .yazilar'dır; JavaScript kapalıyken raf yerine onlar görünür. -->
+    <section id="projeler" aria-labelledby="projeler-baslik">
+      <h2 id="projeler-baslik">Projeler</h2>
+      <ul class="raf buyuk">
+        <li><button type="button" class="nesne" data-pencere="proje-termimind" aria-haspopup="dialog"><canvas data-cizim="terminal" aria-hidden="true"></canvas><span class="ad">TermiMind</span></button></li>
+        <li><button type="button" class="nesne" data-pencere="proje-gorev-botu" aria-haspopup="dialog"><canvas data-cizim="zarf" aria-hidden="true"></canvas><span class="ad">gorev-botu</span></button></li>
+        <li><button type="button" class="nesne" data-pencere="proje-hava" aria-haspopup="dialog"><canvas data-cizim="telefon" aria-hidden="true"></canvas><span class="ad">Hava</span></button></li>
+        <li><button type="button" class="nesne" data-pencere="proje-kernel-bank" aria-haspopup="dialog"><canvas data-cizim="kasa" aria-hidden="true"></canvas><span class="ad">Kernel Bank</span></button></li>
+      </ul>
+      <div class="yazilar">
+        <article id="proje-termimind">
+          <h3>TermiMind</h3>
+          <div class="proje-yazi">
+            <p>Terminal hatalarını Türkçe açıklayan, bilgisayarında yerel çalışan asistan. Şifreleri modele gitmeden önce gizler, tehlikeli komutları yakalar. Hacktoberfest Elazığ 2026’da Nisanur Eltekin ile tek gecede geliştirdik.</p>
+            <p>Benim kısmım: bağlam toplama, maskeleme, güvenlik kontrolü ve testler.</p>
+            <p class="teknoloji">Python, Ollama, Gemma 4, pytest</p>
+            <p class="baglar">
+              <a href="https://github.com/nisaeltekin/TermiMind" target="_blank" rel="noopener">Kodu GitHub’da gör<span class="gizli">, TermiMind (yeni sekmede açılır)</span></a>
+              <a href="https://github.com/nisaeltekin" target="_blank" rel="noopener">Nisanur’un GitHub’ı<span class="gizli"> (yeni sekmede açılır)</span></a>
+            </p>
+          </div>
+        </article>
+        <article id="proje-gorev-botu">
+          <h3>gorev-botu</h3>
+          <div class="proje-yazi">
+            <p>“Yarın 14:00 sunum” yazınca tarihi ve saati anlayıp görevi kaydeden Telegram botu. Hatırlatma yapar, günlük özet gönderir, üst üste çalıştığım günleri sayar.</p>
+            <p class="teknoloji">Python, PostgreSQL, Railway</p>
+          </div>
+        </article>
+        <article id="proje-hava">
+          <h3>Hava</h3>
+          <div class="proje-yazi">
+            <p>Havaya göre arka planı canlanan, ne giyeceğini öneren Android uygulaması. 15 güne kadar tahmin ve 10 üzerinden spor puanı verir. KAMP+ Bilişim Kampı’nda geliştirdim.</p>
+            <p class="teknoloji">Kotlin, Jetpack Compose, Open-Meteo</p>
+            <p class="baglar"><a href="https://github.com/Sumeyraadiyaman/hava-kampplus-app" target="_blank" rel="noopener">Kodu GitHub’da gör<span class="gizli">, Hava (yeni sekmede açılır)</span></a></p>
+          </div>
+        </article>
+        <article id="proje-kernel-bank">
+          <h3>Kernel Bank</h3>
+          <div class="proje-yazi">
+            <p>Banka personeli için müşteri, hesap ve para işlemlerini yöneten masaüstü uygulaması. Ürün önerisine kurallar karar verir, yerel yapay zekâ yalnızca bu kurallara uyan ürünleri yorumlar. Nesne Tabanlı Programlama dersi dönem projem.</p>
+            <p class="teknoloji">C#, .NET 10, DevExpress, Entity Framework Core, SQL Server</p>
+            <p class="baglar"><a href="https://github.com/Sumeyraadiyaman/BankaOtomasyonu" target="_blank" rel="noopener">Kodu GitHub’da gör<span class="gizli">, Kernel Bank (yeni sekmede açılır)</span></a></p>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section class="projeler" aria-label="Hakkımda ve iletişim">
-      <article id="hakkimda">
+    <div class="yan-yana">
+      <section id="dersler" aria-labelledby="dersler-baslik">
+        <h2 id="dersler-baslik">Ders Projeleri</h2>
+        <p class="aciklama">Nesne Tabanlı Programlama dersi</p>
+        <ul class="raf">
+        <li><button type="button" class="nesne" data-pencere="ders-cicek" aria-haspopup="dialog"><canvas data-cizim="aycicegi" aria-hidden="true"></canvas><span class="ad">Çiçek Tanıyıcı</span></button></li>
+        <li><button type="button" class="nesne" data-pencere="ders-yuz" aria-haspopup="dialog"><canvas data-cizim="kamera" aria-hidden="true"></canvas><span class="ad">Yüz Tanıma</span></button></li>
+        <li><button type="button" class="nesne" data-pencere="ders-chatbot" aria-haspopup="dialog"><canvas data-cizim="robot" aria-hidden="true"></canvas><span class="ad">Chatbot</span></button></li>
+        <li><button type="button" class="nesne" data-pencere="ders-kus" aria-haspopup="dialog"><canvas data-cizim="kus" aria-hidden="true"></canvas><span class="ad">Flappy Bird</span></button></li>
+        </ul>
+        <div class="yazilar">
+        <article id="ders-cicek">
+          <h3>Çiçek Tanıyıcı</h3>
+          <div class="proje-yazi">
+            <p>Fotoğraftaki çiçeğin 5 türden hangisi olduğunu tahmin eder. Test doğruluğu %91.</p>
+            <p class="teknoloji">C#, ML.NET</p>
+            <p class="baglar"><a href="https://github.com/Sumeyraadiyaman/YMH219-ImageClassifier" target="_blank" rel="noopener">Kodu GitHub’da gör<span class="gizli">, Çiçek Tanıyıcı (yeni sekmede açılır)</span></a></p>
+          </div>
+        </article>
+        <article id="ders-yuz">
+          <h3>Yüz Tanıma</h3>
+          <div class="proje-yazi">
+            <p>Kameradaki yüzleri bulur ve tanır. Gizlilik modunda yüzleri pikselleştirir.</p>
+            <p class="teknoloji">C#, OpenCV</p>
+            <p class="baglar"><a href="https://github.com/Sumeyraadiyaman/YMH219-FaceRecognition" target="_blank" rel="noopener">Kodu GitHub’da gör<span class="gizli">, Yüz Tanıma (yeni sekmede açılır)</span></a></p>
+          </div>
+        </article>
+        <article id="ders-chatbot">
+          <h3>Chatbot</h3>
+          <div class="proje-yazi">
+            <p>Bilgisayarda yerel çalışan yapay zekâ ile sohbet eder, önceki mesajları hatırlar.</p>
+            <p class="teknoloji">C#, Ollama</p>
+            <p class="baglar"><a href="https://github.com/Sumeyraadiyaman/YMH219-Chatbot" target="_blank" rel="noopener">Kodu GitHub’da gör<span class="gizli">, Chatbot (yeni sekmede açılır)</span></a></p>
+          </div>
+        </article>
+        <article id="ders-kus">
+          <h3>Flappy Bird</h3>
+          <div class="proje-yazi">
+            <p>Boruların arasından geçen pembe kuş oyunu.</p>
+            <p class="teknoloji">C#, Windows Forms</p>
+            <p class="baglar"><a href="https://github.com/Sumeyraadiyaman/YMH219-FlappyBird" target="_blank" rel="noopener">Kodu GitHub’da gör<span class="gizli">, Flappy Bird (yeni sekmede açılır)</span></a></p>
+          </div>
+        </article>
+        </div>
+      </section>
+      <section id="yarisma" aria-label="Yarışma">
+        <ul class="raf">
+        <li><button type="button" class="nesne" data-pencere="proje-datahunter" aria-haspopup="dialog"><canvas data-cizim="kupa" aria-hidden="true"></canvas><span class="ad">DataHunter</span></button></li>
+        </ul>
+        <canvas class="oturan" data-cizim="bitty" aria-hidden="true"></canvas>
+        <div class="yazilar">
+        <article id="proje-datahunter">
+          <h3>DataHunter OSINT/CTF Yarışması</h3>
+          <div class="proje-yazi">
+            <p>Okul kulübünün düzenlediği yarışmada takım arkadaşımla birinci olduk. 10 Mayıs 2026.</p>
+          </div>
+        </article>
+        </div>
+      </section>
+    </div>
+
+    <div class="yan-yana kartlar">
+      <section id="hakkimda">
         <h2>Hakkımda</h2>
-        <div class="proje-yazi">
-          <p>Merhaba, ben Sümeyra. Fırat Üniversitesi’nde 2. sınıf yazılım mühendisliği öğrencisiyim. En sevdiğim projeler, insanların gerçekten kullanabileceği küçük araçlar.</p>
+        <div class="proje-yazi kart">
+          <canvas data-cizim="portre" role="img" aria-label="Bitty’nin portresi"></canvas>
+          <div>
+            <p class="kart-ad">Sümeyra Adıyaman</p>
+            <dl>
+              <div><dt>Okul:</dt> <dd>Fırat Üniversitesi</dd></div>
+              <div><dt>Bölüm:</dt> <dd>Yazılım Mühendisliği, 2.&nbsp;sınıf</dd></div>
+              <div><dt>Şehir:</dt> <dd>Elazığ</dd></div>
+            </dl>
+          </div>
+          <p class="kart-cumle">En sevdiğim projeler, insanların gerçekten kullanabileceği küçük araçlar.</p>
         </div>
-      </article>
-      <article id="iletisim">
+      </section>
+      <section id="iletisim">
         <h2>İletişim</h2>
-        <div class="proje-yazi">
-          <p class="eposta">E-posta: sumeyraadiyamann@gmail.com</p>
-          <p class="baglar">
-            <a href="mailto:sumeyraadiyamann@gmail.com">E-posta</a>
-            <a href="https://www.linkedin.com/in/sumeyra-adiyaman/" target="_blank" rel="noopener">LinkedIn<span class="gizli"> (yeni sekmede açılır)</span></a>
-            <a href="https://github.com/Sumeyraadiyaman" target="_blank" rel="noopener">GitHub<span class="gizli"> (yeni sekmede açılır)</span></a>
-          </p>
+        <div class="proje-yazi kartpostal">
+          <canvas data-cizim="kartResmi" aria-hidden="true"></canvas>
+          <div class="kart-arka">
+            <canvas data-cizim="pul" aria-hidden="true"></canvas>
+            <p class="eposta">sumeyraadiyamann@gmail.com</p>
+            <p class="baglar">
+              <a href="mailto:sumeyraadiyamann@gmail.com">E-posta</a>
+              <a href="https://www.linkedin.com/in/sumeyra-adiyaman/" target="_blank" rel="noopener">LinkedIn<span class="gizli"> (yeni sekmede açılır)</span></a>
+              <a href="https://github.com/Sumeyraadiyaman" target="_blank" rel="noopener">GitHub<span class="gizli"> (yeni sekmede açılır)</span></a>
+            </p>
+          </div>
         </div>
-      </article>
-    </section>
+      </section>
+    </div>
   </main>
 
   <dialog id="pencere" aria-labelledby="pencere-baslik">
@@ -145,9 +224,11 @@
   <script src="piksel/acilma.js"></script>
   <script src="piksel/ordek.js"></script>
   <script src="piksel/gok.js"></script>
+  <script src="piksel/raf.js"></script>
   <script src="hava.js"></script>
   <script src="sahne.js"></script>
   <script src="maskele.js"></script>
   <script src="sifre.js"></script>
+  <script src="raf.js"></script>
 </body>
 </html>

@@ -41,9 +41,6 @@ h3 { font-size: 24px; }
 canvas { display: block; image-rendering: pixelated; }
 :focus-visible { outline: 4px solid var(--murekkep); outline-offset: 4px; }
 
-main > section { padding-block: 72px; }
-main > #projeler { padding-bottom: 0; }
-
 /* Sayfanın üstündeki küçük bağlantılar */
 .ust { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; padding-inline: var(--kenar); border-bottom: 4px solid var(--murekkep); }
 .ust a { display: flex; align-items: center; min-height: 44px; color: inherit; font-size: 1rem; font-weight: 600; text-underline-offset: 0.25em; }
@@ -95,10 +92,98 @@ button:hover { background: #fff; }
 #balon::before { top: 100%; width: 20px; height: 8px; margin-left: -10px; background: var(--murekkep); box-shadow: 0 4px 0 -4px var(--murekkep); }
 #balon::after { top: calc(100% - 4px); width: 12px; height: 8px; margin-left: -6px; background: var(--krem); }
 
-/* Projeler: sahnenin altındaki normal yazılar */
-.projeler { display: grid; gap: 64px; padding-inline: var(--kenar); }
-.projeler article { display: grid; grid-template-columns: 18rem minmax(0, 36rem); gap: 12px 32px; }
-#hakkimda, #iletisim { scroll-margin-top: 32px; }
+/* Bitty'nin odası. Buradaki çizimlerin hepsi --kat büyüklüğünde piksellerle görünür. */
+main {
+  --kat: 4;
+  --tahta-boy: 52px; /* raf tahtasının yüksekliği */
+  --tahta: #c9ab74;
+  --tahta-acik: #e9d6a8;
+  --cerceve: 0 -4px var(--murekkep), 0 4px var(--murekkep), -4px 0 var(--murekkep), 4px 0 var(--murekkep);
+  display: grid;
+  overflow-x: clip; /* toprak şeridi ekrandan birkaç piksel geniş olabilir */
+  gap: 88px;
+  padding-bottom: 88px;
+  /* döşeme */
+  border-bottom: 40px solid var(--tahta);
+  box-shadow: inset 0 -4px var(--murekkep);
+}
+main canvas { max-width: none; }
+#toprak { margin-bottom: -40px; }
+main > section, .yan-yana { width: min(100% - 2 * var(--kenar), 1200px); margin-inline: auto; }
+main section { position: relative; scroll-margin-top: 32px; min-width: 0; }
+.yan-yana { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 2.4fr); align-items: end; gap: 72px 56px; }
+
+/* Raf: her nesne kendi tahta parçasını taşır, yan yana gelince tek raf olur. */
+.raf { --en: 4; --boy: 46; display: grid; grid-template-columns: repeat(var(--en), minmax(0, 1fr)); margin: 32px 0 0; padding: 0; list-style: none; }
+.raf.buyuk { --boy: 50; }
+h2 + .aciklama { margin-top: 8px; }
+#yarisma .raf { --en: 1; }
+#dersler .raf { --boy: 40; }
+.raf li { position: relative; display: grid; }
+.nesne { display: grid; grid-template-rows: calc(var(--boy) * var(--kat) * 1px) 1fr; justify-items: center; align-items: end; margin: 0; padding: 0; border: 0; background: none; }
+.nesne:hover { background: none; }
+.nesne canvas { position: relative; }
+.ad {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  width: 100%;
+  min-height: var(--tahta-boy);
+  padding: 8px 6px;
+  border-block: 4px solid var(--murekkep);
+  background: linear-gradient(var(--tahta-acik) 4px, var(--tahta) 4px);
+  box-shadow: 0 8px var(--tahta-acik);
+  font: 24px/1 "Sumeyra Piksel", system-ui, sans-serif;
+}
+.nesne:hover .ad, .nesne:focus-visible .ad { background: var(--tahta-acik); }
+.nesne:focus-visible { z-index: 1; outline-offset: 4px; }
+.raf li:first-child .ad { border-left: 4px solid var(--murekkep); }
+.raf li:last-child .ad { border-right: 4px solid var(--murekkep); }
+.raf li:not(:last-child) .ad { width: calc(100% + 1px); justify-self: start; } /* parçaların arasında çizgi görünmesin */
+/* Nesne zıplar, piksel piksel */
+@keyframes zipla { 0%, 100% { transform: none; } 20%, 45% { transform: translateY(-8px); } 32% { transform: translateY(-12px); } 80% { transform: translateY(-4px); } }
+.nesne:hover canvas, .nesne:focus-visible canvas { animation: zipla 0.42s step-end; }
+.duruk .nesne canvas { animation: none; }
+@media (prefers-reduced-motion: reduce) { .nesne canvas { animation: none !important; } }
+
+/* Bitty kupanın rafında oturur, ayakları tahtanın önüne sarkar (gövdesi 35 satır). */
+#yarisma { max-width: 26rem; }
+#yarisma .nesne { justify-items: start; }
+#yarisma .nesne canvas { left: 20px; }
+#yarisma .ad { justify-items: start; padding-left: 20px; }
+.oturan { position: absolute; right: 12px; bottom: calc(var(--tahta-boy) - 11px * var(--kat)); pointer-events: none; }
+
+/* Uzun metinler yalnızca pencerede açılır; JavaScript kapalıysa js-yok.css hepsini gösterir. */
+.yazilar { display: none; }
+
+/* Öğrenci kartı ve kartpostal */
+.kartlar { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: start; }
+.kartlar section { display: grid; gap: 28px; }
+.kart, .kartpostal { background: #fff; box-shadow: var(--cerceve); margin: 4px; }
+.kart { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 20px 24px; padding: 28px 24px; border-top: 20px solid #8fb4dc; }
+.kart canvas { box-shadow: 0 0 0 4px var(--murekkep); }
+.kart-ad { font: 24px/1.1 "Sumeyra Piksel", system-ui, sans-serif; }
+.kart dl { margin: 12px 0 0; }
+.kart dl div { padding-block: 5px; border-bottom: 2px solid var(--tahta-acik); line-height: 1.35; }
+.kart dt { display: inline; font-weight: 600; }
+.kart dd { display: inline; margin: 0; }
+.kart-cumle { grid-column: 1 / -1; }
+.proje-yazi p + p.eposta { margin: 0; }
+/* Uçak postası kenarı: kırmızı, beyaz, mavi piksel bloklar */
+.kartpostal {
+  --serit: #cf3440 0 12px, #fff 12px 24px, #345f9f 24px 36px, #fff 36px 48px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 32px 24px;
+  background: repeating-linear-gradient(90deg, var(--serit)) top / 100% 8px no-repeat, repeating-linear-gradient(90deg, var(--serit)) bottom / 100% 8px no-repeat, #fff;
+}
+.kart-arka .eposta { font-size: 1rem; }
+.kart-arka { display: grid; gap: 14px; align-self: stretch; align-content: space-between; padding-left: 24px; border-left: 4px solid var(--tahta-acik); }
+.kart-arka canvas { justify-self: end; }
+.kart-arka .baglar { flex-direction: column; gap: 16px; }
 .proje-yazi p + p { margin-top: 0.75rem; }
 /* Bağlantı düğmeleri: dört kenarın gölgesi, köşeleri eksik piksel çerçeveyi oluşturur. */
 .baglar { display: flex; flex-wrap: wrap; gap: 20px; padding: 8px 4px 4px; }
@@ -141,13 +226,6 @@ button:hover { background: #fff; }
 .sifre-uyari strong { color: #a52638; }
 .sifre-not { margin-top: 12px; font-size: 1rem; }
 #pencere-yazi .sifre { margin-top: 32px; }
-/* Sayfada TermiMind yazısının yanında durur, dar ekranda altına iner. */
-.projeler .sifre { grid-column: -2; margin-top: 20px; }
-@media (min-width: 1100px) {
-  .projeler article:has(.sifre) { grid-template-columns: 18rem minmax(0, 1fr) minmax(0, 1fr); max-width: 90rem; }
-  .projeler .sifre { margin-top: 0; }
-}
-
 /* "İçeri bak" penceresi: köşeleri 4 piksellik basamaklarla kesilir. Dıştaki koyu kutu çerçevedir. */
 #pencere, .pencere-ic {
   clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0,
@@ -214,15 +292,33 @@ button:hover { background: #fff; }
 .eposta { overflow-wrap: anywhere; }
 @media (max-width: 360px) { .eposta { font-size: 1rem; } } /* adres tek satıra sığsın */
 
-@media (max-width: 900px) { .projeler article { grid-template-columns: minmax(0, 36rem); } }
+/* Pencerede açılan kart ve kartpostal: pencere zaten çerçevelidir. */
+#pencere { --kat: 4; --tahta-acik: #e9d6a8; }
+#pencere .kart, #pencere .kartpostal { margin: 0; padding: 4px; border: 0; background: none; box-shadow: none; }
+
+@media (max-width: 1240px) {
+  main { --kat: 3; }
+  .yan-yana { --tahta-boy: 72px; gap: 64px 40px; } /* uzun adlar iki satıra iner */
+  .kartlar { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1000px) {
+  .yan-yana { --tahta-boy: 52px; grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 700px) {
   h1 { font-size: 48px; }
   h2 { font-size: 36px; }
   #pencere h2 { font-size: 24px; }
-  .projeler { gap: 48px; }
-  main > section { padding-block: 48px; }
+  main { gap: 64px; padding-bottom: 64px; }
+  .raf { --en: 2; row-gap: 28px; }
+  .raf li:nth-child(odd) .ad { border-left: 4px solid var(--murekkep); }
+  .raf li:nth-child(even) .ad { width: 100%; border-right: 4px solid var(--murekkep); }
+  #pencere { --kat: 3; }
 }
 @media (max-width: 480px) {
+  .kart { grid-template-columns: minmax(0, 1fr); }
+  .kartpostal { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .kart-arka { justify-self: stretch; padding: 0; border: 0; }
+  .kart-arka canvas { display: none; }
   :root { --kenar: 16px; }
   h1 { font-size: 36px; }
   .ust { gap: 0 12px; }

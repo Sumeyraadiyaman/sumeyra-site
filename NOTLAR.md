@@ -9,8 +9,9 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `index.html`
 - **Dünya:** TermiMind atölyesi, gorev-botu postanesi, Hava tepesi, Kernel Bank ve yolun sonunda kupa. Görüntü ördeği yumuşakça izler.
 - **Hava:** tepeye tıklayınca güneş, yağmur, kar. Güneş denizin arkasından doğar; tulum, rüzgârölçer ve bulutlar aynı rüzgârla hareket eder.
 - **Bitty'nin menüsü:** Bitty'ye tıklayınca açılır: Projelerim, Hakkımda, GitHub, İletişim. Projeyi seçince Bitty oraya koşar, varınca pencere açılır. Aynı yazılara sayfanın üstündeki bağlantılarla da inilir.
-- **Şifre gösterimi:** TermiMind penceresinde ve alttaki yazının yanında. Gizli değer 0 ve 1'lere, sonra hep 5 çiçeğe dönüşür. Yazılan hiçbir şey kaydedilmez, tarayıcıdan çıkmaz.
-- **"İçeri bak" düğmesi:** ördek bir yerin önüne gelince çıkar, projenin yazısını piksel çerçeveli pencerede açar. Kupaya tıklayınca da aynı pencere açılır. Yazılar `index.html` içinde tek yerdedir, sahnenin altında da okunur.
+- **Bitty'nin rafları:** çimenin altındaki oda. Projeler, ders projeleri ve kupa raflarda birer nesne; tıklayınca yazısı pencerede açılır. Hakkımda öğrenci kartı, İletişim kartpostaldır. Bitty kupanın rafında oturur.
+- **Şifre gösterimi:** yalnızca TermiMind penceresinde. Gizli değer 0 ve 1'lere, sonra hep 5 çiçeğe dönüşür. Yazılan hiçbir şey kaydedilmez, tarayıcıdan çıkmaz.
+- **"İçeri bak" düğmesi:** ördek bir yerin önüne gelince çıkar, projenin yazısını piksel çerçeveli pencerede açar. Kupaya tıklayınca da aynı pencere açılır. Yazılar `index.html` içinde tek yerdedir (`.yazilar`); JavaScript kapalıysa sayfada düz yazı olarak görünür.
 - **Erişim:** mobil, klavye, hareket azaltma ayarı ve "Hareketi durdur" düğmesi.
 
 ## Hangi dosya ne işe yarıyor?
@@ -20,6 +21,7 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `index.html`
 | `index.html`, `style.css` | Sayfanın yazıları ve görünümü |
 | `js-yok.css` | JavaScript kapalıyken yazıları düz sayfa olarak gösterir |
 | `sahne.js` | Sahne, ördeğin hareketi, görüntünün takibi, düğmeler |
+| `raf.js`, `piksel/raf.js` | Rafların tıklama ve hareketleri; raf, kart ve kartpostal çizimleri |
 | `hava.js` | Hava, güneş ve rüzgâr. Rüzgârın gücü baştaki `RUZGAR` satırında |
 | `maskele.js` | Şifre gösteriminin kuralları: neyin gizleneceği, hangi komutun tehlikeli olduğu |
 | `testler/maskele.test.mjs` | Kuralların testleri. Çalıştırmak için: `node --test testler/maskele.test.mjs` |
@@ -55,7 +57,8 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `index.html`
 **Font:** başlıklar Sumeyra Piksel (12'nin katı boylarda net durur), uzun metinler Instrument Sans.
 
 **Piksel boyutu**
-- Sahnedeki her şey aynı büyüklükte piksellerle çizilir: 700 px'ten dar ekranda 2, 1500 px'ten dar ekranda 3, daha genişte 4 kat.
+- Sahnedeki her şey aynı büyüklükte piksellerle çizilir. Kat, sahneyi üst bağlantılarla birlikte ekrana sığdıran en büyük tam sayıdır (2-6); 1200 px'ten geniş ekranda iki bina görünecek kadar küçülür.
+- Raflarda kat 4, 1240 px'ten dar ekranda 3 (`style.css` içinde `--kat`).
 - Duran ördek 40×40, yürüyüş karesi 48×48, çiçek açılma karesi 15×22 piksel.
 - Her hareket tam piksel adımlarla olur.
 
@@ -76,7 +79,7 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `index.html`
 **Her zaman geçerli**
 - Çizimler özgün; marka logosu, sahte istatistik, yetenek yüzdesi ve emoji ikon yok.
 - Bulutlar ve güneş hiçbir genişlikte yazılara değmez. Kapıların önünde çiçek olmaz.
-- Bütün bilgiler oyun oynamadan, normal kaydırmayla okunabilir.
+- Uzun yazılar sayfada durmaz, nesneye tıklayınca açılır. Hiçbir bilgi için oyun oynamak gerekmez.
 - Sümeyra hakkında bilgi uydurulmaz, eksikse sorulur.
 - Küçük adımlarla ilerlenir, her adımda onay beklenir.
 

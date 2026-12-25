@@ -123,7 +123,7 @@ function banka() {
 }
 
 // Yolun sonundaki kupa: taş kaide üstünde, 53 satır yüksekliğinde.
-function kupa() {
+function kupa(kaide = true) {
   const g = new Izgara(36, 92), m = 17, Y = 91;
   // kulplar
   [[4, 9], [26, 31]].forEach(([a, b]) => { g.kutu(a, 43, b, 53, "Y"); g.kutu(a + 2, 45, b - 2, 51, "."); });
@@ -137,6 +137,7 @@ function kupa() {
   g.damga(m - 1, 44, [".KK.", "KKK.", ".KK.", ".KK.", ".KK.", "KKKK"]);
   // boyun ve ayak
   g.kutu(16, 59, 19, 62, "Y"); g.kutu(19, 59, 19, 62, "O"); g.kutu(12, 63, 23, 65, "Y"); g.kutu(12, 63, 14, 63, "y"); g.kutu(12, 65, 23, 65, "O");
+  if (!kaide) return g.disCizgi("K"); // raftaki kupa kaidesizdir
   // kaide ve üstündeki mavi çiçekli levha
   g.kutu(6, 67, 29, 70, "a"); g.kutu(6, 70, 29, 70, "S");
   g.kutu(8, 71, 27, 86, "A"); g.kutu(8, 71, 9, 86, "a"); g.kutu(26, 71, 27, 86, "S");

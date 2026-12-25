@@ -1,3 +1,9 @@
 /* JavaScript kapalıyken yüklenir: çizimler ve çalışmayacak düğmeler gizlenir, bütün yazılar normal akışta okunur. */
-#sahne, #hareket, .sahne button, #balon, .ipucu, .sifre { display: none; }
+canvas, #hareket, .sahne button, #balon, .ipucu, .raf { display: none; }
 .sahne-yazi { position: static; padding: 48px var(--kenar); }
+main { padding-top: 56px; }
+.yan-yana { grid-template-columns: minmax(0, 1fr); }
+.yazilar { display: grid; gap: 40px; max-width: 40rem; margin-top: 24px; }
+.yazilar h3 { margin-bottom: 8px; }
+.kart, .kartpostal { grid-template-columns: minmax(0, 1fr); }
+.kart-arka { padding: 0; border: 0; }
