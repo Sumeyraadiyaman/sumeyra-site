@@ -3,53 +3,150 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sümeyra Adıyaman, yazılım mühendisliği öğrencisi</title>
-  <link rel="preload" href="fonts/anybody-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <title>Sümeyra Adıyaman | Yazılım Mühendisliği Öğrencisi</title>
+  <meta name="description" content="Yazılım mühendisliği öğrencisiyim. Yapay zekâ ve siber güvenlikle ilgileniyorum.">
+  <meta name="theme-color" content="#fff6df">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="dokunma.png">
+  <!-- Yayın adresi belli olunca og:image tam adres olmalı: https://…/kapak.png -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Sümeyra Adıyaman | Yazılım Mühendisliği Öğrencisi">
+  <meta property="og:description" content="Yazılım mühendisliği öğrencisiyim. Yapay zekâ ve siber güvenlikle ilgileniyorum.">
+  <meta property="og:image" content="/kapak.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sümeyra Adıyaman, Yazılım Mühendisliği Öğrencisi. Deniz kıyısında sarı ördek Bitty, bir atölye ve küçük bir banka.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
+  <noscript><link rel="stylesheet" href="js-yok.css"></noscript>
 </head>
 <body>
-
-  <!-- Yıldızın çizimi burada bir kez durur, sayfanın her yerinde <use> ile çağrılır. -->
-  <svg width="0" height="0" class="star-source" aria-hidden="true" focusable="false">
-    <symbol id="star" viewBox="-54 -54 108 108">
-      <path id="star-arm" d="M-5 0 L-12 -46 H12 L5 0 Z"/>
-      <use href="#star-arm" transform="rotate(120)"/>
-      <use href="#star-arm" transform="rotate(180)"/>
-      <use href="#star-arm" transform="rotate(240)"/>
-      <use href="#star-arm" transform="rotate(300)"/>
-      <!-- Altıncı kol gövdeden ayrı durur: gizlenenin açığa çıkan parçası. -->
-      <path d="M-8.5 -23 L-12 -52 H12 L8.5 -23 Z" transform="rotate(60)"/>
-    </symbol>
-  </svg>
-
-  <main>
-    <section class="hero" aria-labelledby="name">
-      <h1 class="name" id="name">
-        <span class="name-line">Sümeyra</span>
-        <span class="name-line">Adıyaman<svg class="star name-star" aria-hidden="true"><use href="#star"/></svg></span>
-      </h1>
-
-      <div class="intro">
-        <svg class="star intro-star" aria-hidden="true"><use href="#star"/></svg>
-        <p class="intro-text">Fırat Üniversitesi’nde 2. sınıf yazılım mühendisliği öğrencisiyim. Yapay zekâ ve siber güvenlikle ilgileniyorum.</p>
-        <a class="intro-link" href="https://github.com/Sumeyraadiyaman">GitHub’daki projelerim</a>
+  <nav class="ust" aria-label="Sayfa">
+    <a href="#projeler">Projeler</a>
+    <a href="#hakkimda">Hakkımda</a>
+    <a href="#iletisim">İletişim</a>
+  </nav>
+  <header class="sahne">
+    <canvas id="sahne" role="img" aria-label="Deniz kıyısında uzun bir çimenlik. Sırayla TermiMind atölyesi, gorev-botu postanesi, Hava tepesi ve Kernel Bank var; yolun sonunda bir kupa duruyor. Mavi gözlüklü, şallı sarı ördek Bitty aralarında yürüyor."></canvas>
+    <button type="button" id="tepe"></button>
+    <button type="button" id="kupa" aria-haspopup="dialog" aria-label="Kupa: DataHunter OSINT/CTF Yarışması"></button>
+    <p id="hava" class="gizli" role="status"></p>
+    <button type="button" id="ordek" aria-haspopup="menu" aria-expanded="false" aria-label="Bitty ile konuş"></button>
+    <button type="button" id="iceri" aria-haspopup="dialog" hidden>İçeri bak</button>
+    <p id="balon" role="status"></p>
+    <div id="menu" hidden>
+      <p id="menu-baslik">Bitty</p>
+      <div role="menu" id="menu-ana" aria-label="Bitty">
+        <button type="button" role="menuitem" tabindex="-1" id="menu-projelerim" aria-haspopup="menu">Projelerim</button>
+        <button type="button" role="menuitem" tabindex="-1" data-pencere="hakkimda">Hakkımda</button>
+        <a role="menuitem" tabindex="-1" href="https://github.com/Sumeyraadiyaman" target="_blank" rel="noopener">GitHub<span class="gizli"> (yeni sekmede açılır)</span></a>
+        <button type="button" role="menuitem" tabindex="-1" data-pencere="iletisim">İletişim</button>
       </div>
+      <div role="menu" id="menu-projeler" aria-label="Projelerim" hidden>
+        <button type="button" role="menuitem" tabindex="-1" data-proje="termimind">TermiMind</button>
+        <button type="button" role="menuitem" tabindex="-1" data-proje="gorev-botu">gorev-botu</button>
+        <button type="button" role="menuitem" tabindex="-1" data-proje="hava">Hava</button>
+        <button type="button" role="menuitem" tabindex="-1" data-proje="kernel-bank">Kernel Bank</button>
+        <button type="button" role="menuitem" tabindex="-1" id="menu-geri">Geri</button>
+      </div>
+    </div>
+    <div class="sahne-yazi">
+      <h1>Sümeyra Adıyaman</h1>
+      <p>Yazılım mühendisliği öğrencisiyim. Yapay zekâ ve siber güvenlikle ilgileniyorum.</p>
+      <p class="ipucu">Ördeği sağ ve sol ok tuşlarıyla yürüt ya da gideceği yere dokun. Konuşmak için ördeğe, havayı değiştirmek için ileride tepeye tıkla.</p>
+      <button type="button" id="hareket">Hareketi durdur</button>
+    </div>
+  </header>
+
+  <!-- Proje yazılarının tek kaynağı burası; "İçeri bak" penceresi de bu metinleri gösterir. -->
+  <main>
+    <section class="projeler" id="projeler" aria-label="Projeler ve yarışma">
+      <article id="proje-termimind">
+        <h2>TermiMind</h2>
+        <div class="proje-yazi">
+          <p>Terminal hatalarını Türkçe açıklayan, bilgisayarında yerel çalışan asistan. Şifreleri modele gitmeden önce gizler, tehlikeli komutları yakalar. Hacktoberfest Elazığ 2026’da Nisanur Eltekin ile tek gecede geliştirdik.</p>
+          <p>Benim kısmım: bağlam toplama, maskeleme, güvenlik kontrolü ve testler.</p>
+          <p class="teknoloji">Python, Ollama, Gemma 4, pytest</p>
+          <p class="baglar">
+            <a href="https://github.com/nisaeltekin/TermiMind" target="_blank" rel="noopener">Kodu GitHub’da gör<span class="gizli">, TermiMind (yeni sekmede açılır)</span></a>
+            <a href="https://github.com/nisaeltekin" target="_blank" rel="noopener">Nisanur’un GitHub’ı<span class="gizli"> (yeni sekmede açılır)</span></a>
+          </p>
+        </div>
+        <div class="sifre" id="sifre"></div>
+      </article>
+      <article id="proje-gorev-botu">
+        <h2>gorev-botu</h2>
+        <div class="proje-yazi">
+          <p>“Yarın 14:00 sunum” yazınca tarihi ve saati anlayıp görevi kaydeden Telegram botu. Hatırlatma yapar, günlük özet gönderir, üst üste çalıştığım günleri sayar.</p>
+          <p class="teknoloji">Python, PostgreSQL, Railway</p>
+        </div>
+      </article>
+      <article id="proje-hava">
+        <h2>Hava</h2>
+        <div class="proje-yazi">
+          <p>Havaya göre arka planı canlanan, ne giyeceğini öneren Android uygulaması. 15 güne kadar tahmin ve 10 üzerinden spor puanı verir. KAMP+ Bilişim Kampı’nda geliştirdim.</p>
+          <p class="teknoloji">Kotlin, Jetpack Compose, Open-Meteo</p>
+          <p class="baglar"><a href="https://github.com/Sumeyraadiyaman/hava-kampplus-app" target="_blank" rel="noopener">Kodu GitHub’da gör<span class="gizli">, Hava (yeni sekmede açılır)</span></a></p>
+        </div>
+      </article>
+      <article id="proje-kernel-bank">
+        <h2>Kernel Bank</h2>
+        <div class="proje-yazi">
+          <p>Banka personeli için müşteri, hesap ve para işlemlerini yöneten masaüstü uygulaması. Ürün önerisine kurallar karar verir, yerel yapay zekâ yalnızca bu kurallara uyan ürünleri yorumlar. Nesne Tabanlı Programlama dersi dönem projem.</p>
+          <p class="teknoloji">C#, .NET 10, DevExpress, Entity Framework Core, SQL Server</p>
+          <p class="baglar"><a href="https://github.com/Sumeyraadiyaman/BankaOtomasyonu" target="_blank" rel="noopener">Kodu GitHub’da gör<span class="gizli">, Kernel Bank (yeni sekmede açılır)</span></a></p>
+        </div>
+      </article>
+      <article id="proje-datahunter">
+        <h2>DataHunter OSINT/CTF Yarışması</h2>
+        <div class="proje-yazi">
+          <p>Okul kulübünün düzenlediği yarışmada takım arkadaşımla birinci olduk. 10 Mayıs 2026.</p>
+        </div>
+      </article>
     </section>
 
-    <section class="mask" aria-labelledby="mask-title">
-      <h2 class="mask-title" id="mask-title">TermiMind’da şifreleri gizleyen kısım bana ait.</h2>
-      <dl class="mask-lines">
-        <div class="mask-row">
-          <dt>Yazılan</dt>
-          <dd class="mask-raw">DB_PASSWORD=kedi123</dd>
+    <section class="projeler" aria-label="Hakkımda ve iletişim">
+      <article id="hakkimda">
+        <h2>Hakkımda</h2>
+        <div class="proje-yazi">
+          <p>Merhaba, ben Sümeyra. Fırat Üniversitesi’nde 2. sınıf yazılım mühendisliği öğrencisiyim. Yapay zekâ ve siber güvenlikle ilgileniyorum. En sevdiğim projeler, insanların gerçekten kullanabileceği küçük araçlar.</p>
         </div>
-        <div class="mask-row">
-          <dt>Görünen</dt>
-          <dd class="mask-result">DB_PASSWORD=<span class="masked"><span class="sr-only">gizlendi</span><svg class="star" aria-hidden="true"><use href="#star"/></svg><svg class="star" aria-hidden="true"><use href="#star"/></svg><svg class="star" aria-hidden="true"><use href="#star"/></svg></span></dd>
+      </article>
+      <article id="iletisim">
+        <h2>İletişim</h2>
+        <div class="proje-yazi">
+          <p class="eposta">E-posta: sumeyraadiyamann@gmail.com</p>
+          <p class="baglar">
+            <a href="mailto:sumeyraadiyamann@gmail.com">E-posta</a>
+            <a href="https://www.linkedin.com/in/sumeyra-adiyaman/" target="_blank" rel="noopener">LinkedIn<span class="gizli"> (yeni sekmede açılır)</span></a>
+            <a href="https://github.com/Sumeyraadiyaman" target="_blank" rel="noopener">GitHub<span class="gizli"> (yeni sekmede açılır)</span></a>
+          </p>
         </div>
-      </dl>
+      </article>
     </section>
   </main>
 
+  <dialog id="pencere" aria-labelledby="pencere-baslik">
+    <div class="pencere-ic">
+      <div class="pencere-ust">
+        <h2 id="pencere-baslik"></h2>
+        <button type="button" id="kapat">Kapat</button>
+      </div>
+      <div id="pencere-yazi"></div>
+    </div>
+  </dialog>
+
+  <script src="piksel/palet.js"></script>
+  <script src="piksel/dunya.js"></script>
+  <script src="piksel/yerler.js"></script>
+  <script src="piksel/yuruyus.js"></script>
+  <script src="piksel/acilma.js"></script>
+  <script src="piksel/ordek.js"></script>
+  <script src="piksel/gok.js"></script>
+  <script src="hava.js"></script>
+  <script src="sahne.js"></script>
+  <script src="maskele.js"></script>
+  <script src="sifre.js"></script>
 </body>
 </html>

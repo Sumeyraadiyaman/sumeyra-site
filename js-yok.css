@@ -1,0 +1,3 @@
+/* JavaScript kapalıyken yüklenir: çizimler ve çalışmayacak düğmeler gizlenir, bütün yazılar normal akışta okunur. */
+#sahne, .sahne button, #balon, .ipucu, .sifre { display: none; }
+.sahne-yazi { position: static; padding: 48px var(--kenar); }

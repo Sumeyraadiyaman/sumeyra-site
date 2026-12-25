@@ -1,7 +1,7 @@
 # Notlar
 
 Sümeyra Adıyaman'ın portfolyo sitesi: ördeğin gezdiği küçük bir piksel dünya. Hedef kitle, staj ve iş için bakan kişiler.
-Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `deneme.html` dosyasına çift tıkla.
+Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `index.html` dosyasına çift tıkla.
 
 ## Ne yapıldı?
 
@@ -9,30 +9,33 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `deneme.html
 - **Dünya:** TermiMind atölyesi, gorev-botu postanesi, Hava tepesi, Kernel Bank ve yolun sonunda kupa. Görüntü ördeği yumuşakça izler.
 - **Hava:** tepeye tıklayınca güneş, yağmur, kar. Güneş denizin arkasından doğar; tulum, rüzgârölçer ve bulutlar aynı rüzgârla hareket eder.
 - **Bitty'nin menüsü:** Bitty'ye tıklayınca açılır: Projelerim, Hakkımda, GitHub, İletişim. Projeyi seçince Bitty oraya koşar, varınca pencere açılır. Aynı yazılara sayfanın üstündeki bağlantılarla da inilir.
-- **Şifre denemesi:** TermiMind penceresinde ve alttaki yazının yanında. Gizli değer 0 ve 1'lere, sonra hep 5 çiçeğe dönüşür. Yazılan hiçbir şey kaydedilmez, tarayıcıdan çıkmaz.
-- **"İçeri bak" düğmesi:** ördek bir yerin önüne gelince çıkar, projenin yazısını piksel çerçeveli pencerede açar. Kupaya tıklayınca da aynı pencere açılır. Yazılar `deneme.html` içinde tek yerdedir, sahnenin altında da okunur.
+- **Şifre gösterimi:** TermiMind penceresinde ve alttaki yazının yanında. Gizli değer 0 ve 1'lere, sonra hep 5 çiçeğe dönüşür. Yazılan hiçbir şey kaydedilmez, tarayıcıdan çıkmaz.
+- **"İçeri bak" düğmesi:** ördek bir yerin önüne gelince çıkar, projenin yazısını piksel çerçeveli pencerede açar. Kupaya tıklayınca da aynı pencere açılır. Yazılar `index.html` içinde tek yerdedir, sahnenin altında da okunur.
 - **Erişim:** mobil, klavye, hareket azaltma ayarı ve "Hareketi durdur" düğmesi.
 
 ## Hangi dosya ne işe yarıyor?
 
 | Dosya | Görevi |
 |---|---|
-| `deneme.html`, `deneme.css` | Deneme sayfasının yazıları ve görünümü |
-| `deneme.js` | Sahne, ördeğin hareketi, görüntünün takibi, düğmeler |
+| `index.html`, `style.css` | Sayfanın yazıları ve görünümü |
+| `js-yok.css` | JavaScript kapalıyken yazıları düz sayfa olarak gösterir |
+| `sahne.js` | Sahne, ördeğin hareketi, görüntünün takibi, düğmeler |
 | `hava.js` | Hava, güneş ve rüzgâr. Rüzgârın gücü baştaki `RUZGAR` satırında |
-| `maskele.js` | Şifre denemesinin kuralları: neyin gizleneceği, hangi komutun tehlikeli olduğu |
+| `maskele.js` | Şifre gösteriminin kuralları: neyin gizleneceği, hangi komutun tehlikeli olduğu |
 | `testler/maskele.test.mjs` | Kuralların testleri. Çalıştırmak için: `node --test testler/maskele.test.mjs` |
-| `sifre-deneme.js` | Şifre denemesinin görünümü ve çiçek açılışı |
+| `sifre.js` | Şifre gösteriminin görünümü ve çiçek açılışı |
 | `piksel/palet.js` | Bütün çizim renkleri ve çizim araçları |
 | `piksel/dunya.js` | Çiçekler, atölye, bulut, deniz, çimen |
 | `piksel/yerler.js` | Postane, Hava tepesi, Kernel Bank ve kupa |
 | `piksel/gok.js` | Güneş, bulut, rüzgâr tulumu, rüzgârölçer çizimleri |
 | `piksel/ordek.js` | Duran ördek ve duruşları |
 | `piksel/yuruyus.js` | Yürüyüşün 8 karesi. Görselden birebir, elle değiştirme |
-| `piksel/acilma.js` | Çiçek açılma kareleri. Birebir; şifre denemesinde kullanılır |
+| `piksel/acilma.js` | Çiçek açılma kareleri. Birebir; şifre gösteriminde kullanılır |
 | `araclar/font-yap.mjs` | Piksel başlık fontunu üretir (`fonts/sumeyra-piksel.ttf`) |
+| `araclar/gorsel-yap.mjs`, `araclar/kapak.html` | `favicon.png`, `dokunma.png` ve link paylaşılınca görünen `kapak.png` dosyalarını üretir |
+| `vercel.json` | Güvenlik başlıkları. Başka siteden dosya, satır içi stil veya betik eklenirse tarayıcı engeller |
+| `.vercelignore` | Yayına gitmeyecek dosyalar |
 | `fonts/` | Fontlar ve lisansları |
-| `index.html`, `style.css` | Eski "Yıldız" tasarımı; yeni ana sayfa bunların yerine geçecek |
 | `eski-yildiz/` | Eski tasarımın yedeği |
 
 ## Tasarım kuralları
@@ -82,7 +85,6 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `deneme.html
 Sıra öneridir.
 
 1. Teknolojiler (tohum paketleri)
-2. Deneme sayfasını gerçek ana sayfaya (`index.html`) dönüştürmek, son erişilebilirlik kontrolü
-3. Vercel'de yayın. Notlar, `araclar/`, `testler/` ve `eski-yildiz/` yayına girmesin.
+2. Vercel'de yayın. Adres belli olunca `index.html` içindeki `og:image` tam adres yapılmalı.
 
 **Sümeyra'dan gerekenler:** gorev-botu'nun bağlantısı.

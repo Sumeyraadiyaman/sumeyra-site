@@ -1,9 +1,7 @@
-// Deneme sayfasını kurar: sahneyi, yürüyen ördeği, çiçekleri ve renkleri çizer.
+// Sahneyi kurar: Bitty'nin hareketi, görüntünün takibi, menü ve pencereler.
 const sec = (s) => document.querySelector(s);
 const azHareket = matchMedia("(prefers-reduced-motion: reduce)");
 let durdu = azHareket.matches, an = 0, saat = 0; // an: saniyede 10 artan sayaç, saat: geçen milisaniye
-
-function kur(tuval, g, kat) { g.ciz(tuval); tuval.style.width = g.w * kat + "px"; tuval.style.height = g.h * kat + "px"; }
 
 // Her çizim bir kez hazırlanır, sonra hep o kopya kullanılır.
 const hazir = new Map();
@@ -127,8 +125,8 @@ function pencereAc(ad) {
   const yazi = sec("#" + ad);
   sec("#pencere-baslik").textContent = yazi.querySelector("h2").textContent;
   sec("#pencere-yazi").replaceChildren(yazi.querySelector(".proje-yazi").cloneNode(true));
-  if (ad === "proje-termimind") { // şifre denemesinin pencereye ait ayrı bir kopyası
-    const d = document.createElement("div"); d.className = "deneme"; sec("#pencere-yazi").append(d); sifreDenemesi(d);
+  if (ad === "proje-termimind") { // şifre gösteriminin pencereye ait ayrı bir kopyası
+    const d = document.createElement("div"); d.className = "sifre"; sec("#pencere-yazi").append(d); sifreKur(d);
   }
   birak(); balonKapat(); // ördek kapının önünde beklesin
   pencere.showModal();
@@ -204,7 +202,7 @@ function bulutGecisiCiz(ctx) {
   ctx.drawImage(b, Math.round(-PERDE_PAY - (1 - gelen) * (w + PERDE_PAY) + giden * (w + PERDE_PAY)), 0);
 }
 sec("#kapat").addEventListener("click", () => pencere.close());
-pencere.addEventListener("close", () => sec("#pencere-yazi").replaceChildren()); // denemeye yazılanlar da silinir
+pencere.addEventListener("close", () => sec("#pencere-yazi").replaceChildren()); // kutuya yazılanlar da silinir
 pencere.addEventListener("click", (e) => { if (e.target === pencere) pencere.close(); }); // pencerenin dışına dokunma
 function durusSec(d) { durus = d; basla = an; }
 
@@ -259,7 +257,7 @@ addEventListener("keydown", (e) => {
   if (menuAcik()) return menuTus(e);
   const y = YON[e.key];
   if (e.key === "Escape") balonKapat();
-  if (!y || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest(".serit, input, textarea")) return;
+  if (!y || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest("input")) return;
   e.preventDefault(); if (y !== tus) tusMs = 0; birak();
   if (!durdu) { tus = y; return; }
   const uzak = Math.min(9, y > 0 ? enSag() - x : x);
@@ -297,59 +295,17 @@ function sayacIlerle() {
   if (durus === "dur" && an - sonIs > 30) durusSec("laptop"); // 3 saniye durunca laptopunu açar
 }
 
-// --- Hareket şeridi ---
-const canli = [["Duruş", () => ["dur"]], ["Göz kırpma", (t) => [t % 16 < 3 ? "kirp" : "dur"]],
-  ["Sola yürüme", null, false], ["Sağa yürüme", null, true],
-  ["Kanat sallama", (t) => ["kanat", (t >> 2) % 2]], ["Laptop açma", (t) => ["laptop", [0, 1, 2, 2, 3, 2, 2, 3, 2, 1][(t >> 2) % 10]]]]
-  .map(([ad, sec_, yon], i) => {
-    const f = document.createElement("figure"), c = document.createElement("canvas"), t = document.createElement("figcaption");
-    c.setAttribute("aria-hidden", "true"); c.width = c.height = 48; c.style.width = c.style.height = "192px";
-    t.textContent = ad; f.append(c, t); sec(".serit").append(f);
-    // Hareket kapalıyken her kutuda o hareketi en iyi anlatan kare durur.
-    return { c, sec_, yon, sabit: [["dur"], ["kirp"], null, null, ["kanat", 0], ["laptop", 2]][i] };
-  });
-function seritCiz() {
-  canli.forEach(({ c, sec_, yon, sabit }) => {
-    const ctx = c.getContext("2d"); ctx.clearRect(0, 0, 48, 48);
-    if (sec_) ctx.drawImage(ordekCizimi(...(durdu ? sabit : sec_(an))), 4, 8);
-    else ctx.drawImage(yuruyusCizimi(durdu ? 0 : Math.floor(saat / YURU_MS) % 8, yon), 0, 0);
-  });
-}
-
-// --- Çiçekler ---
-function cicekleriCiz() {
-  const kat = innerWidth < 700 ? 4 : 8;
-  // 0, 1 ve mavi çiçeğin açılışının dokuz karesi
-  const a = new Izgara(148, 22);
-  a.damga(0, 15, SIFIR); a.damga(8, 15, BIR);
-  ACILMA.mavi.forEach((c, i) => a.damga(16 + i * 15, 0, c));
-  kur(sec("#acilis"), a, kat / 2);
-  const b = new Izgara(43, 11);
-  [LALE, PAPATYA, BALCICEK].forEach((c, i) => b.damga(i * 15, 11 - c.length, c));
-  kur(sec("#bahce"), b, kat);
-}
-cicekleriCiz();
-
-// --- Renkler ---
-[["u", "Bebek mavisi", "genis"], ["G", "Taze çimen", "genis"], ["b", "Krem", "genis"], ["K", "Yazı rengi", "genis"],
- ["j", "Şal", "orta"], ["f", "Şal çiçeği", "orta"], ["z", "Deniz", "orta"], ["R", "Yaprak", "orta"], ["Y", "Bal sarısı", "orta"], ["V", "Lale kırmızısı", "orta"]]
-  .forEach(([h, ad, sinif]) => {
-    const li = document.createElement("li"), s = document.createElement("span");
-    li.className = sinif; li.style.background = RENK[h]; li.style.color = "KfRV".includes(h) ? RENK.b : RENK.K;
-    li.append(ad); s.textContent = RENK[h]; li.append(s); sec("#renkler").append(li);
-  });
-
 // --- Hareketi durdurma ve zamanlayıcı ---
 const dugme = sec("#hareket");
 function hareketAyarla(v) {
   durdu = v; birak(); gecis = null; sonIs = an; durusSec("dur"); kam = kamHedef();
   if (v) havaTamamla(); // güneş, bulut ve rüzgâr da durur
   dugme.textContent = v ? "Hareketi başlat" : "Hareketi durdur";
-  sahneCiz(); seritCiz();
+  sahneCiz();
 }
 dugme.addEventListener("click", () => hareketAyarla(!durdu));
 azHareket.addEventListener("change", (e) => hareketAyarla(e.matches));
-addEventListener("resize", () => { sahneKur(); cicekleriCiz(); if (balon.textContent) balonYerlestir(); });
+addEventListener("resize", () => { sahneKur(); if (balon.textContent) balonYerlestir(); });
 sahneKur(); hareketAyarla(durdu);
 document.fonts.ready.then(sahneKur); // font gelince yazının gerçek genişliğine göre bulutlar yeniden yerleşir
 
@@ -359,7 +315,7 @@ requestAnimationFrame(function dongu(t) {
   const ms = Math.max(0, Math.min(t - once, KARE_MS)); once = t; // sekme uykudan dönünce sıçramasın
   if (balon.textContent && Date.now() > balonSon) { balonKapat(); if (durdu) { durusSec("dur"); sahneCiz(); } }
   if (durdu) return;
-  const eskiKare = Math.floor(saat / KARE_MS), eskiAdim = Math.floor(saat / YURU_MS);
+  const eskiKare = Math.floor(saat / KARE_MS);
   saat += ms; anMs += ms;
   const yeniKare = Math.floor(saat / KARE_MS) !== eskiKare;
   let ciz = gecisIlerle(ms);
@@ -369,5 +325,4 @@ requestAnimationFrame(function dongu(t) {
   if (hava && yeniKare && tepeGorunur()) ciz = true;
   if (anMs >= 100) { anMs -= 100; sayacIlerle(); ciz = true; }
   if (ciz) sahneCiz();
-  if (Math.floor(saat / YURU_MS) !== eskiAdim) seritCiz();
 });

@@ -6,16 +6,15 @@ const GIZLI_AD = "(?:password|passwd|pwd|parola|[şs][iıİ]\\u0307?fre|token|se
 const AD_EKI = "(?:[_.-][\\p{L}\\p{N}_.-]*|\\p{N}+|key|value|s[iı]|[iı]?[mn]|[iı]?m[iı]z)?";
 // Tırnaklı değer kapanış tırnağına kadar, tırnak kapanmamışsa sonuna kadar gizlenir.
 const TIRNAKLI = "\"(?:\\\\.|[^\"\\\\])*(?:\"[^\\s,;)}\\]&]*|\\\\?$)|'(?:\\\\.|[^'\\\\])*(?:'[^\\s,;)}\\]&]*|\\\\?$)";
-const SOZCUK = "(?:(?!&[\\w.-]+=)\\S)+";
+// Tırnaksız değer satırın sonuna kadar gizlenir: fazla gizlemek, eksik gizlemekten iyidir.
+const SATIR_SONU = "[^\\s\"'][^\\n]*";
 
 // Her kural [desen, grup]: desenin o grubu gizlenir. d bayrağı grubun yerini verir.
 const KURALLAR = [
-  // ad=değer
-  [new RegExp(`${GIZLI_AD}${AD_EKI}["']?\\s*={1,3}>?\\s*(${TIRNAKLI}|${SOZCUK})`, "dgiu"), 1],
-  // ad: değer. Boşluklu şifreler açıkta kalmasın diye satırın sonuna kadar gizlenir.
-  [new RegExp(`${GIZLI_AD}${AD_EKI}["']?\\s*:=?\\s*(${TIRNAKLI}|[^\\s"'][^\\n]*)`, "dgiu"), 1],
+  // ad=değer, ad: değer
+  [new RegExp(`${GIZLI_AD}${AD_EKI}["']?\\s*(?::=?|={1,3}>?)\\s*(${TIRNAKLI}|${SATIR_SONU})`, "dgiu"), 1],
   // --password değer
-  [new RegExp(`--[\\w-]*${GIZLI_AD}[\\w-]*\\s+(${TIRNAKLI}|(?!-)\\S+)`, "dgiu"), 1],
+  [new RegExp(`--[\\w-]*${GIZLI_AD}[\\w-]*\\s+(${TIRNAKLI}|(?!-)${SATIR_SONU})`, "dgiu"), 1],
   [/authorization["']?\s*[:=]\s*["']?(\S[^\n]*)/dgi, 1],
   [/\bbearer\s+([\w.~+/=-]{12,})/dgi, 1],
   // bağlantı içindeki şifre: kullanıcı:şifre@adres. ":8080/" gibi kapı numaraları şifre değildir.

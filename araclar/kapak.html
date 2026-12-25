@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<!-- Link paylaşılınca görünen kapak.png burada çizilir. Üretmek için: node araclar/gorsel-yap.mjs -->
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Kapak</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    body { position: relative; width: 1200px; height: 630px; overflow: hidden; }
+    canvas { position: absolute; width: 1200px; height: 632px; }
+    div { position: absolute; left: 48px; top: 32px; }
+    h1 { font-size: 72px; }
+    p { margin-top: 8px; font: 36px/1.1 "Sumeyra Piksel"; }
+  </style>
+</head>
+<body>
+  <canvas id="kapak"></canvas>
+  <div><h1>Sümeyra Adıyaman</h1><p>Yazılım Mühendisliği Öğrencisi</p></div>
+  <script src="../piksel/palet.js"></script>
+  <script src="../piksel/dunya.js"></script>
+  <script src="../piksel/yerler.js"></script>
+  <script src="../piksel/ordek.js"></script>
+  <script src="../piksel/gok.js"></script>
+  <script>
+    // 300 x 158 piksellik sahne, 4 kat büyütülür.
+    const g = new Izgara(300, 158), Z = 134;
+    g.kutu(0, 0, 299, 157, "u"); g.bas(252, 4, gunesCiz(0));
+    bulut(g, 190, 20, 1.25, "W", "x"); bulut(g, 126, 62, 1, "x", "u"); bulut(g, -14, 62, 1, "x", "u");
+    const d = deniz(300, 158, Z), c = cimen(300, 158, Z); g.bas(0, 0, d); g.bas(0, 0, c);
+    [[LALE, 126], [PAPATYA, 172]].forEach(([k, x]) => g.damga(x, Z + 5 - k.length, k));
+    g.bas(2, Z - 85, atolye()); g.bas(184, Z - 85, banka());
+    [[BALCICEK, 20], [MAVI_CICEK, 74], [LALE, 112], [MAVI_CICEK, 190], [BALCICEK, 236], [PAPATYA, 280]].forEach(([k, x]) => g.damga(x, Z + 22 - k.length, k));
+    g.bas(130, Z - 24, ordek("kanat"));
+    g.ciz(document.querySelector("#kapak"));
+  </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-// Hava, güneş ve rüzgâr. Çizimleri piksel/gok.js'tedir; deneme.js her karede burayı ilerletir.
+// Hava, güneş ve rüzgâr. Çizimleri piksel/gok.js'tedir; sahne.js her karede burayı ilerletir.
 
 // ---- TEK RÜZGÂR AYARI ---- güneşli, yağmurlu, karlı havada rüzgârın gücü (0: yok, 1: güçlü).
 // Tulum, rüzgârölçer ve bulutların hızı yalnızca bu sayıdan hesaplanır. Rüzgâr hep sağa eser.
