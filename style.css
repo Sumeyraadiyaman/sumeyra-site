@@ -95,6 +95,7 @@ button:hover { background: #fff; }
 /* Bitty'nin odası. Buradaki çizimlerin hepsi --kat büyüklüğünde piksellerle görünür. */
 main {
   position: relative;
+  z-index: 0; /* raftaki Bitty, sahneden açılan menünün altında kalsın */
   --kat: 3;
   --tahta-boy: 40px; /* raf tahtasının yüksekliği */
   --tahta: #c9ab74;
@@ -162,8 +163,14 @@ h2 + .aciklama { margin-top: 8px; }
 .yazilar { display: none; }
 
 /* Öğrenci kartı ve kartpostal */
-.kartlar { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: start; }
-.kartlar section { display: grid; gap: 28px; }
+.kartlar { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: stretch; }
+.kartlar section { display: grid; grid-template-rows: auto auto 1fr; gap: 28px; }
+#iletisim { grid-template-rows: auto 1fr; }
+@media (min-width: 1340px) {
+  .kartlar { grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr); }
+  .kartpostal > canvas { --kat: 4; }
+}
+@media (min-width: 1001px) and (max-width: 1120px) { .kartpostal > canvas { --kat: 2; } }
 .kart, .kartpostal { background: #fff; box-shadow: var(--cerceve); margin: 4px; }
 .kart { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; gap: 20px 24px; padding: 28px 24px; border-top: 20px solid #8fb4dc; }
 .kart canvas { box-shadow: 0 0 0 4px var(--murekkep); }
@@ -173,11 +180,9 @@ h2 + .aciklama { margin-top: 8px; }
 .kart dt { display: inline; font-weight: 600; }
 .kart dd { display: inline; margin: 0; }
 .kart-cumle { grid-column: 1 / -1; }
-/* CV dosyası öğrenci kartının yanında, dar ekranda altında durur. index.html'de PDF gelene kadar yorum içindedir. */
-#hakkimda:has(.cv) { grid-template-columns: minmax(0, 1fr) auto; }
-#hakkimda:has(.cv) h2 { grid-column: 1 / -1; }
-@media (min-width: 1241px) { .kartlar:has(.cv) { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
-.cv { display: grid; align-self: center; justify-items: center; gap: 14px; margin: 4px; color: inherit; font-weight: 600; font-size: 1rem; text-decoration: none; }
+/* CV dosyası öğrenci kartının altında; sütun kartpostalla aynı hizada biter. */
+.cv { display: flex; align-items: end; justify-self: start; gap: 24px; margin: 0 4px 4px; color: inherit; font-weight: 600; font-size: 1rem; text-decoration: none; }
+.cv canvas { --kat: 2; }
 .cv span { display: flex; align-items: center; min-height: 44px; padding: 4px 12px; background: var(--gok); box-shadow: var(--cerceve); white-space: nowrap; }
 .cv:hover span { background: #fff; }
 .cv:focus-visible { outline-offset: 8px; }
@@ -193,9 +198,16 @@ h2 + .aciklama { margin-top: 8px; }
   background: repeating-linear-gradient(90deg, var(--serit)) top / 100% 8px no-repeat, repeating-linear-gradient(90deg, var(--serit)) bottom / 100% 8px no-repeat, #fff;
 }
 .kart-arka .eposta { font-size: 1rem; }
-.kart-arka { display: grid; gap: 14px; align-self: stretch; align-content: space-between; padding-left: 24px; border-left: 4px solid var(--tahta-acik); }
+.kart-arka { display: grid; gap: 14px; align-self: stretch; align-content: start; padding-left: 24px; border-left: 4px solid var(--tahta-acik); }
 .kart-arka canvas { justify-self: end; }
 .kart-arka .baglar { flex-direction: column; gap: 16px; }
+/* Yer varsa adres pulun hizasına çıkar. */
+@media (min-width: 1340px), (min-width: 680px) and (max-width: 1000px) {
+  .kart-arka { grid-template-columns: minmax(0, 1fr) auto; padding-left: 18px; }
+  .kart-arka canvas { grid-area: 1 / 2; }
+  .kart-arka .eposta { grid-area: 1 / 1; align-self: end; margin-right: -14px; }
+  .kart-arka .baglar { grid-column: 1 / -1; }
+}
 .proje-yazi p + p { margin-top: 0.75rem; }
 /* Bağlantı düğmeleri: dört kenarın gölgesi, köşeleri eksik piksel çerçeveyi oluşturur. */
 .baglar { display: flex; flex-wrap: wrap; gap: 20px; padding: 8px 4px 4px; }
@@ -326,23 +338,25 @@ h2 + .aciklama { margin-top: 8px; }
 }
 @media (max-width: 480px) {
   .kart { grid-template-columns: minmax(0, 1fr); }
-  #hakkimda:has(.cv) { grid-template-columns: minmax(0, 1fr); }
   .kartpostal { grid-template-columns: minmax(0, 1fr); justify-items: center; }
   .kart-arka { justify-self: stretch; padding: 0; border: 0; }
   .kart-arka canvas { display: none; }
   :root { --kenar: 16px; }
   h1 { font-size: 36px; }
-  .ust { gap: 0 12px; }
+  .ust { gap: 0 10px; }
+  .ust a { font-size: 0.9375rem; }
+  #hareket { padding-inline: 6px; font-size: 0.75rem; }
 }
-@media (max-width: 380px) {
+@media (max-width: 400px) {
   /* Ortada Bitty'ye yer açılsın */
   .raf li:nth-child(odd):not(:last-child) canvas { left: -3px; }
   .raf li:nth-child(even) canvas { left: 3px; }
-  .ust { gap: 0 10px; }
-  .ust a { font-size: 0.9375rem; }
+  .ust { gap: 0 8px; }
+  .ust a { font-size: 0.875rem; }
 }
 
 @media (max-width: 345px) {
+  .kart-arka .eposta { font-size: 0.875rem; }
   .raf li:nth-child(odd):not(:last-child) canvas { left: -12px; }
   .raf li:nth-child(even) canvas { left: 12px; }
 }

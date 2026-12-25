@@ -36,6 +36,8 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `index.html`
 | `piksel/acilma.js` | Çiçek açılma kareleri. Birebir; şifre gösteriminde kullanılır |
 | `araclar/font-yap.mjs` | Piksel başlık fontunu üretir (`fonts/sumeyra-piksel.ttf`) |
 | `araclar/gorsel-yap.mjs`, `araclar/kapak.html` | `favicon.png`, `dokunma.png` ve link paylaşılınca görünen `kapak.png` dosyalarını üretir |
+| `sumeyra-adiyaman-cv.pdf` | "CV’mi indir" ile inen dosya. Yenisi aynı adla üstüne konur |
+| `araclar/yayin-kontrol.mjs` | Yayın öncesi CV kontrolü |
 | `vercel.json` | Güvenlik başlıkları. Başka siteden dosya, satır içi stil veya betik eklenirse tarayıcı engeller |
 | `.vercelignore` | Yayına gitmeyecek dosyalar |
 | `fonts/` | Fontlar ve lisansları |
@@ -91,6 +93,7 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `index.html`
 Sıra öneridir.
 
 1. Teknolojiler (tohum paketleri)
-2. Vercel'de yayın. Adres belli olunca `index.html` içindeki `og:image` tam adres yapılmalı.
+2. Yayından önce `node araclar/yayin-kontrol.mjs`: CV yoksa ya da içinde telefon numarası varsa uyarır. Uyarı varken yayınlanmaz.
+3. Vercel'de yayın. Adres belli olunca `index.html` içindeki `og:image` tam adres yapılmalı.
 
-**Sümeyra'dan gerekenler:** gorev-botu'nun bağlantısı; CV (`sumeyra-adiyaman-cv.pdf`). Çizimi ve "CV’mi indir" düğmesi hazır, `index.html` içinde yorum olarak bekliyor.
+**Sümeyra'dan gerekenler:** gorev-botu'nun bağlantısı.
