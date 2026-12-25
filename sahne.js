@@ -20,7 +20,7 @@ const KARE_MS = 80; // yağmur, kar gibi diğer hareketlerin karesi
 const KOSU_EN_COK = 70; // en çok bu kadar adım (2,8 saniye) koşarak gidilir, daha uzağı bulutla
 const BULUT = { basla: 500, gel: 600, dur: 150, git: 600, yuru: 1700, adim: 8 };
 const tuval = sec("#sahne"), dugmeOrdek = sec("#ordek"), balon = sec("#balon"), dugmeTepe = sec("#tepe"), dugmeIceri = sec("#iceri"), dugmeKupa = sec("#kupa"), pencere = sec("#pencere"), menu = sec("#menu"), menuAna = sec("#menu-ana"), menuProje = sec("#menu-projeler");
-let sahne, x = 14, sag = false, hedef = null, tus = 0, kare = 0, yuruMs = 0, anMs = 0;
+let sahne, x = 104, sag = false, hedef = null, tus = 0, kare = 0, yuruMs = 0, anMs = 0; // x: Bitty atölyenin kapısında başlar, "İçeri bak" hemen görünür
 let varinca = null, tusMs = 0, gecis = null, durus = "dur", basla = 0, sonIs = 0, balonSon = 0, kam = 0;
 
 // Dünyadaki yerler, soldan sağa. x: sol kenar, kapi: kapının ya da merdivenin aralığı, proje: sayfadaki yazısı.
@@ -39,18 +39,24 @@ const ON_SIRA = [[BALCICEK, 12], [MAVI_CICEK, 58], [LALE, 104], [PAPATYA, 184], 
 function yaziAlanlari(kat) {
   const t = tuval.getBoundingClientRect(), r = document.createRange();
   return [...document.querySelectorAll(".sahne-yazi > *")].map((o) => {
-    if (o.id === "hareket") r.selectNode(o); else r.selectNodeContents(o);
+    r.selectNodeContents(o);
     const k = r.getBoundingClientRect();
     return [(k.left - t.left) / kat, (k.top - t.top) / kat, (k.right - t.left) / kat, (k.bottom - t.top) / kat];
   });
 }
 
+// Sahne, üst bağlantılarla birlikte ekrana sığar. Piksel boyutu (kat) buna yetecek en büyük tam sayıdır.
+const CATI = 88; // en yüksek çatının zeminden yüksekliği ve biraz boşluk
+const enAzDunya = (en) => (en < 1200 ? 180 : 450); // ekranda en az bu kadar dünya görünür: dar ekrana bir, geniş ekrana iki bina sığar
+const BOS_GOK = 40; // yazı ile çatılar arasında en çok bu kadar gökyüzü kalır
+const cimenBoyu = (kat) => Math.max(32, 17 + Math.ceil(52 / kat)); // "İçeri bak" düğmesi çimene sığar
 function sahneKur() {
-  const en = document.documentElement.clientWidth, kat = en < 700 ? 2 : en < 1500 ? 3 : 4;
-  const w = Math.ceil(en / kat), W = Math.max(DUNYA_EN, w);
-  // Geniş ekranda yazı gökyüzünde durur; çatılar ona değmesin diye zemin gerektiği kadar aşağı iner.
-  const yaziAlt = en < 700 ? 0 : Math.max(...yaziAlanlari(kat).map((k) => k[3]));
-  const zemin = Math.max(en < 700 ? 116 : 146, Math.ceil(yaziAlt) + 91), h = zemin + (en < 700 ? 41 : 34); // telefonda alttaki düğmeye yer kalsın
+  const en = document.documentElement.clientWidth, yaziAlt = Math.max(...yaziAlanlari(1).map((k) => k[3]));
+  const ekran = sec("#olcu").offsetHeight - sec(".sahne").offsetTop;
+  let kat = 6;
+  while (kat > 2 && (en / kat < enAzDunya(en) || yaziAlt + (CATI + cimenBoyu(kat)) * kat > ekran)) kat--;
+  const w = Math.ceil(en / kat), W = Math.max(DUNYA_EN, w), alt = cimenBoyu(kat), enAz = Math.ceil(yaziAlt / kat) + CATI;
+  const zemin = Math.max(enAz, Math.min(enAz + BOS_GOK, Math.floor(ekran / kat) - alt)), h = zemin + alt;
   tuval.width = w; tuval.height = h; tuval.style.width = w * kat + "px"; tuval.style.height = h * kat + "px";
   const enKam = W - w, yasak = yaziAlanlari(kat), hazirla = (g) => { const c = document.createElement("canvas"); g.ciz(c); return c; };
 
@@ -141,7 +147,8 @@ const menuSatirlari = () => [...(menuAna.hidden ? menuProje : menuAna).children]
 function menuSayfa(projeler, satir = 0) {
   menuAna.hidden = projeler; menuProje.hidden = !projeler;
   sec("#menu-baslik").textContent = projeler ? "Projelerim" : "Bitty";
-  balonYerlestir(); menuSatirlari()[satir].focus();
+  balonYerlestir(); menuSatirlari()[satir].focus({ preventScroll: true });
+  menu.scrollIntoView({ block: "nearest" }); // telefonda menünün altı ekranın dışında kalmasın
 }
 function menuAc() { konus(); balonSon = Infinity; menu.hidden = false; dugmeOrdek.setAttribute("aria-expanded", "true"); menuSayfa(false); }
 function menuKapat(odakla) {

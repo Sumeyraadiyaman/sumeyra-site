@@ -45,16 +45,18 @@ main > section { padding-block: 72px; }
 main > #projeler { padding-bottom: 0; }
 
 /* Sayfanın üstündeki küçük bağlantılar */
-.ust { display: flex; flex-wrap: wrap; gap: 0 24px; padding-inline: var(--kenar); border-bottom: 4px solid var(--murekkep); }
+.ust { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; padding-inline: var(--kenar); border-bottom: 4px solid var(--murekkep); }
 .ust a { display: flex; align-items: center; min-height: 44px; color: inherit; font-size: 1rem; font-weight: 600; text-underline-offset: 0.25em; }
 .ust a:hover { text-decoration-thickness: 3px; }
 .ust a:focus-visible { outline-offset: -4px; }
 
-/* Sahne */
-.sahne { position: relative; background: var(--gok); overflow: clip; }
-.sahne-yazi { position: absolute; inset: 28px var(--kenar) auto; }
-.sahne-yazi p { max-width: 26rem; margin-top: 0.75rem; font-weight: 600; }
-.sahne-yazi .ipucu { max-width: 34rem; margin-top: 0.5rem; font-size: 1rem; font-weight: 400; }
+/* Sahne: yüksekliğini ve piksel boyutunu sahne.js ekrana göre seçer. Menü aşağı taşabilsin diye yalnızca yanlar kesilir. */
+.sahne { position: relative; z-index: 1; background: var(--gok); overflow: clip visible; }
+/* Telefonda adres çubuğu gizlenince değişmeyen ekran yüksekliği */
+#olcu { position: absolute; width: 0; height: 100vh; height: 100svh; visibility: hidden; pointer-events: none; }
+.sahne-yazi { position: absolute; inset: 20px var(--kenar) auto; pointer-events: none; }
+.sahne-yazi p { max-width: 34rem; margin-top: 0.5rem; font-weight: 600; line-height: 1.45; }
+.sahne-yazi .ipucu { margin-top: 0.25rem; font-size: 0.9375rem; font-weight: 400; }
 button {
   margin-top: 1rem;
   padding: 0.6rem 1rem;
@@ -65,6 +67,9 @@ button {
   cursor: pointer;
 }
 button:hover { background: #fff; }
+/* Köşedeki küçük düğme; dokunma alanı görünenden büyüktür. */
+#hareket { position: relative; margin: 0 0 0 auto; padding: 4px 8px; border-width: 2px; font-size: 0.8125rem; white-space: nowrap; }
+#hareket::after { content: ""; position: absolute; inset: -10px -8px; }
 
 /* Ördek sahnede çizilir; bu görünmez düğme tıklama ve klavye içindir. */
 #ordek { position: absolute; margin: 0; padding: 0; border: 0; background: none; }
@@ -181,6 +186,7 @@ button:hover { background: #fff; }
 /* Bitty'nin menüsü: eski bilgisayar menüsü gibi, seçili satır ters renkte. Çerçevesi bağlantı düğmeleriyle aynı. */
 #menu {
   position: absolute;
+  scroll-margin: 12px;
   width: 192px;
   background: var(--krem);
   box-shadow: 0 -4px var(--murekkep), 0 4px var(--murekkep), -4px 0 var(--murekkep), 4px 0 var(--murekkep);
@@ -212,8 +218,16 @@ button:hover { background: #fff; }
 @media (max-width: 700px) {
   h1 { font-size: 48px; }
   h2 { font-size: 36px; }
-  .sahne-yazi { position: static; padding: 28px var(--kenar) 16px; background: var(--gok); }
   #pencere h2 { font-size: 24px; }
   .projeler { gap: 48px; }
   main > section { padding-block: 48px; }
+}
+@media (max-width: 480px) {
+  :root { --kenar: 16px; }
+  h1 { font-size: 36px; }
+  .ust { gap: 0 12px; }
+}
+@media (max-width: 380px) {
+  .ust { gap: 0 10px; }
+  .ust a { font-size: 0.9375rem; }
 }
