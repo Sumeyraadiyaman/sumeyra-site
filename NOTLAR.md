@@ -94,6 +94,6 @@ Sıra öneridir.
 
 1. Teknolojiler (tohum paketleri)
 2. Yayından önce `node araclar/yayin-kontrol.mjs`: CV yoksa ya da içinde telefon numarası varsa uyarır. Uyarı varken yayınlanmaz.
-3. Vercel'de yayın. Adres belli olunca `index.html` içindeki `og:image` tam adres yapılmalı.
+3. Site yayında: https://sumeyra-adiyaman.vercel.app. Adres değişirse `index.html` içindeki canonical, og:url, og:image ve twitter:image da değişmeli.
 
 **Sümeyra'dan gerekenler:** Görev Botu'nun bağlantısı.

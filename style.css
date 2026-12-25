@@ -336,11 +336,14 @@ h2 + .aciklama { margin-top: 8px; }
   .raf li:nth-child(odd) .ad { border-left: 3px solid var(--murekkep); }
   .raf li:nth-child(even) .ad { width: 100%; border-right: 3px solid var(--murekkep); }
 }
-@media (max-width: 480px) {
-  .kart { grid-template-columns: minmax(0, 1fr); }
+/* Dar ekranda resim üstte, e-posta tek satırda */
+@media (max-width: 679px) {
   .kartpostal { grid-template-columns: minmax(0, 1fr); justify-items: center; }
   .kart-arka { justify-self: stretch; padding: 0; border: 0; }
   .kart-arka canvas { display: none; }
+}
+@media (max-width: 480px) {
+  .kart { grid-template-columns: minmax(0, 1fr); }
   :root { --kenar: 16px; }
   h1 { font-size: 36px; }
   .ust { gap: 0 10px; }
