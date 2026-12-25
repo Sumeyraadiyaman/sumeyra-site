@@ -25,10 +25,10 @@ let varinca = null, tusMs = 0, gecis = null, durus = "dur", basla = 0, sonIs = 0
 
 // Dünyadaki yerler, soldan sağa. x: sol kenar, kapi: kapının ya da merdivenin aralığı, proje: sayfadaki yazısı.
 const YERLER = [
-  { ad: "TermiMind atölyesi", proje: "termimind", x: 70, en: 116, kapi: [137, 161], ciz: atolye },
-  { ad: "gorev-botu postanesi", proje: "gorev-botu", x: 320, en: 120, kapi: [384, 406], ciz: postane },
-  { ad: "Hava tepesi", proje: "hava", x: 570, en: TEPE_EN, kapi: [640, 664] },
-  { ad: "Kernel Bank", proje: "kernel-bank", x: 790, en: 112, kapi: [832, 860], ciz: banka },
+  { ad: "TermiMind atölyesi", proje: "termimind", x: 70, kapi: [137, 161], ciz: atolye },
+  { ad: "gorev-botu postanesi", proje: "gorev-botu", x: 320, kapi: [384, 406], ciz: postane },
+  { ad: "Hava tepesi", proje: "hava", x: 570, kapi: [640, 664] },
+  { ad: "Kernel Bank", proje: "kernel-bank", x: 790, kapi: [832, 860], ciz: banka },
 ];
 const TEPE = YERLER[2], KUPA = { x: 948, en: 36, boy: 53 }, DUNYA_EN = 1030;
 // Sabit çiçekler. Arka sıra ördeğin gövdesinin hizasında biter, ön sıra ayaklarının altında başlar.
