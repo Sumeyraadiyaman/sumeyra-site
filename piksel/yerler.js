@@ -1,8 +1,10 @@
-// gorev-botu postanesi, Hava tepesi, Kernel Bank ve kupa. Atölye gibi 92 satır yüksekliğinde, aynı renklerle çizilir.
+// Görev Botu postanesi, Hava tepesi, Kernel Bank ve kupa. Atölye gibi 92 satır yüksekliğinde, aynı renklerle çizilir.
 
 Object.assign(KUCUK, {
   g: ["....", "....", ".###", "#..#", "#..#", "#..#", ".###", "...#", "###."],
+  G: [".###.", "#...#", "#....", "#.###", "#...#", "#...#", ".###."],
   o: ["....", "....", ".##.", "#..#", "#..#", "#..#", ".##."],
+  ö: ["#..#", "....", ".##.", "#..#", "#..#", "#..#", ".##."],
   v: [".....", ".....", "#...#", "#...#", ".#.#.", ".#.#.", "..#.."],
   b: ["#...", "#...", "###.", "#..#", "#..#", "#..#", "###."],
   t: [".#.", ".#.", "###", ".#.", ".#.", ".#.", ".##"],
@@ -14,7 +16,6 @@ Object.assign(KUCUK, {
   l: ["#", "#", "#", "#", "#", "#", "#"],
   k: ["#...", "#...", "#..#", "#.#.", "##..", "#.#.", "#..#"],
   " ": ["..", "..", "..", "..", "..", "..", ".."],
-  "-": ["...", "...", "...", "...", "###", "...", "..."],
 });
 
 // Postane: üçgen çatılı, alınlığında zarf olan bir yapı. Yanında posta kutusu ve görev panosu var.
@@ -44,7 +45,7 @@ function postane() {
   // tabela
   g.kutu(38, 42, 38, 46, "K"); g.kutu(82, 42, 82, 46, "K");
   g.kutu(29, 45, 92, 57, "K"); g.kutu(30, 46, 91, 56, "O"); g.kutu(30, 46, 91, 46, "o");
-  yaz(g, "gorev-botu", 33, 47, "K");
+  yaz(g, "Görev Botu", 32, 47, "K");
   // pencere: içeride mektup gözleri
   g.kutu(26, 61, 59, 81, "K"); g.kutu(27, 62, 58, 80, "W"); g.kutu(29, 64, 56, 78, "d");
   [38, 47].forEach((x) => g.kutu(x, 64, x, 78, "O")); g.kutu(29, 71, 56, 71, "O");

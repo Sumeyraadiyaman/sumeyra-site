@@ -26,7 +26,7 @@ let varinca = null, tusMs = 0, gecis = null, durus = "dur", basla = 0, sonIs = 0
 // Dünyadaki yerler, soldan sağa. x: sol kenar, kapi: kapının ya da merdivenin aralığı, proje: sayfadaki yazısı.
 const YERLER = [
   { ad: "TermiMind atölyesi", proje: "termimind", x: 70, kapi: [137, 161], ciz: atolye },
-  { ad: "gorev-botu postanesi", proje: "gorev-botu", x: 320, kapi: [384, 406], ciz: postane },
+  { ad: "Görev Botu postanesi", proje: "gorev-botu", x: 320, kapi: [384, 406], ciz: postane },
   { ad: "Hava tepesi", proje: "hava", x: 570, kapi: [640, 664] },
   { ad: "Kernel Bank", proje: "kernel-bank", x: 790, kapi: [832, 860], ciz: banka },
 ];

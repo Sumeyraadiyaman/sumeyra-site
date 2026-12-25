@@ -6,7 +6,7 @@ Düz HTML, CSS ve JavaScript; paket veya kurulum yok. Görmek için `index.html`
 ## Ne yapıldı?
 
 - **Ördek (adı Bitty):** yürüme, göz kırpma, kanat sallama, laptop açma. Ok tuşları, dokunma ve tıklamayla çalışır.
-- **Dünya:** TermiMind atölyesi, gorev-botu postanesi, Hava tepesi, Kernel Bank ve yolun sonunda kupa. Görüntü ördeği yumuşakça izler.
+- **Dünya:** TermiMind atölyesi, Görev Botu postanesi, Hava tepesi, Kernel Bank ve yolun sonunda kupa. Görüntü ördeği yumuşakça izler.
 - **Hava:** tepeye tıklayınca güneş, yağmur, kar. Güneş denizin arkasından doğar; tulum, rüzgârölçer ve bulutlar aynı rüzgârla hareket eder.
 - **Bitty'nin menüsü:** Bitty'ye tıklayınca açılır: Projelerim, Hakkımda, GitHub, İletişim. Projeyi seçince Bitty oraya koşar, varınca pencere açılır. Aynı yazılara sayfanın üstündeki bağlantılarla da inilir.
 - **Bitty'nin rafları:** çimenin altındaki oda. Projeler, ders projeleri ve kupa raflarda birer nesne; tıklayınca yazısı pencerede açılır. Hakkımda öğrenci kartı, İletişim kartpostaldır. Bitty raflarda gezer: fareyle ya da klavyeyle gelinen nesnenin yanına yürür, başka rafa bulutla geçer, nesneye göre tepki verir.
@@ -96,4 +96,4 @@ Sıra öneridir.
 2. Yayından önce `node araclar/yayin-kontrol.mjs`: CV yoksa ya da içinde telefon numarası varsa uyarır. Uyarı varken yayınlanmaz.
 3. Vercel'de yayın. Adres belli olunca `index.html` içindeki `og:image` tam adres yapılmalı.
 
-**Sümeyra'dan gerekenler:** gorev-botu'nun bağlantısı.
+**Sümeyra'dan gerekenler:** Görev Botu'nun bağlantısı.

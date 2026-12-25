@@ -19,7 +19,7 @@ function terminal(kare = 8) {
   return g.disCizgi("K");
 }
 
-// gorev-botu: onay işaretli zarf
+// Görev Botu: onay işaretli zarf
 function zarf() {
   const g = new Izgara(48, 38);
   g.kutu(1, 5, 46, 36, "x"); g.kutu(1, 34, 46, 36, "u"); g.kutu(44, 5, 46, 36, "u");
